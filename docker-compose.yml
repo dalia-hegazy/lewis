@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: lewis-db
+    environment:
+      POSTGRES_USER: lewis
+      POSTGRES_PASSWORD: lewis_dev_password
+      POSTGRES_DB: lewis
+    ports:
+      - "5432:5432"
+    volumes:
+      - lewis_pgdata:/var/lib/postgresql/data
+volumes:
+  lewis_pgdata:
