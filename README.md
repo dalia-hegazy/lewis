@@ -11,6 +11,11 @@ npm run db:up                 # starts Postgres in Docker
 npx prisma generate           # creates the Prisma client
 npx prisma migrate deploy     # applies prisma/migrations
 npm run start:dev             # http://localhost:3000
+npx prisma migrate deploy      # applies 0002_catalog
+npx prisma generate
+npx prisma db seed             # only if the admin row is missing
+npm run db:dummy               # loads the demo catalog (re-runnable)
+npx prisma studio              # check the tables
 ```
 Tests: `npm test`
 
@@ -19,14 +24,4 @@ Tests: `npm test`
 - The initial migration is hand-written so the design's CHECK constraints are kept. Prisma can't express them, so don't let `prisma migrate dev` regenerate it blindly.
 - `staff.totp_cipher` is nullable until the OTP decision is made (the design has it NOT NULL).
 
-## Push to a private GitHub repo
-```bash
-git init -b main
-git add .
-git commit -m "chore: initial NestJS + Prisma setup"
-# GitHub CLI:
-gh repo create lewis-backend --private --source=. --push
-# or create an empty PRIVATE repo on github.com, then:
-# git remote add origin git@github.com:<you>/lewis-backend.git
-# git push -u origin main
-```
+`
