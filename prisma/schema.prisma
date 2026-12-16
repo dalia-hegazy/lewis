@@ -18,11 +18,14 @@ model Staff {
   // Design has this NOT NULL (TOTP). Nullable here until the OTP decision is made.
   totpCipher   Bytes?         @map("totp_cipher")
   lastStep     BigInt?        @map("last_step")
+  // E.164, where the SMS sign-in code is sent.
+  phone        String?        @db.VarChar(20)
   role         String
   enabled      Boolean        @default(false)
   authEpoch    Int            @default(1) @map("auth_epoch")
   sessions     StaffSession[]
 
+  otpChallenges     OtpChallenge[]
   editionsCreated   Edition[]    @relation("EditionCreatedBy")
   editionsPublished Edition[]    @relation("EditionPublishedBy")
   assets            Asset[]
@@ -272,4 +275,30 @@ model WorkItem {
   @@index([state, dueAt], map: "work_item_ix1")
   @@index([leaseUntil], map: "work_item_ix2")
   @@map("work_item")
+}
+
+// SMS sign-in code. Only the keyed hash of the code is stored.
+model OtpChallenge {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  staffId    String    @map("staff_id") @db.Uuid
+  codeHash   Bytes     @map("code_hash")
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  attempts   Int       @default(0)
+  consumedAt DateTime? @map("consumed_at") @db.Timestamptz(6)
+
+  staff Staff @relation(fields: [staffId], references: [id])
+
+  @@index([staffId, createdAt(sort: Desc)], map: "otp_challenge_ix1")
+  @@map("otp_challenge")
+}
+
+// Failed sign-in steps, used for throttling. bucket = sha256("login|ip") or sha256("ip").
+model AuthFailure {
+  id     String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  bucket String   @db.Char(64)
+  atTime DateTime @default(now()) @map("at_time") @db.Timestamptz(6)
+
+  @@index([bucket, atTime], map: "auth_failure_ix1")
+  @@map("auth_failure")
 }
