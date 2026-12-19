@@ -1,14 +1,16 @@
 import { Injectable, Logger } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { createHash } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 export interface AuditEntry {
   actorId: string | null;
   action: string;
-  /** e.g. `staff:<uuid>` or `login:<hash prefix>`. Never raw passwords or codes. */
+  /** Opaque typed reference, e.g. `staff:<uuid>`, `sale:<uuid>`. Never raw passwords, codes or PII. */
   subject: string;
-  outcome: 'success' | 'failure' | 'no_phone' | 'send_failed';
+  outcome: string;
   requestId: string;
+  digest?: string | null;
 }
 
 export const loginSubject = (login: string) =>
@@ -20,20 +22,31 @@ export class AuditService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  /** Audit trouble must never break the sign-in flow itself, so it is only logged. */
+  /** Security evidence outside a business transaction. Failure is logged, never breaks sign-in. */
   async record(e: AuditEntry): Promise<void> {
     try {
-      await this.prisma.auditEvent.create({
-        data: {
-          actorId: e.actorId,
-          action: e.action,
-          subject: e.subject,
-          outcome: e.outcome,
-          requestId: e.requestId,
-        },
-      });
+      await this.prisma.auditEvent.create({ data: this.row(e) });
     } catch (err) {
-      this.logger.error(`Could not write audit event ${e.action} (request ${e.requestId})`, String(err));
+      this.logger.error(
+        `Could not write audit event ${e.action} (request ${e.requestId})`,
+        String(err),
+      );
     }
+  }
+
+  /** D021: commit the business change and its audit entry together. */
+  async recordTx(tx: Prisma.TransactionClient, e: AuditEntry): Promise<void> {
+    await tx.auditEvent.create({ data: this.row(e) });
+  }
+
+  private row(e: AuditEntry) {
+    return {
+      actorId: e.actorId,
+      action: e.action.slice(0, 80),
+      subject: e.subject.slice(0, 140),
+      outcome: e.outcome.slice(0, 40),
+      requestId: e.requestId,
+      digest: e.digest ?? null,
+    };
   }
 }
