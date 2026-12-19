@@ -6,7 +6,6 @@ import { PrismaService } from '../prisma/prisma.service.js';
 export interface AuditEntry {
   actorId: string | null;
   action: string;
-  /** Opaque typed reference, e.g. `staff:<uuid>`, `sale:<uuid>`. Never raw passwords, codes or PII. */
   subject: string;
   outcome: string;
   requestId: string;
@@ -21,8 +20,6 @@ export class AuditService {
   private readonly logger = new Logger('Audit');
 
   constructor(private readonly prisma: PrismaService) {}
-
-  /** Security evidence outside a business transaction. Failure is logged, never breaks sign-in. */
   async record(e: AuditEntry): Promise<void> {
     try {
       await this.prisma.auditEvent.create({ data: this.row(e) });
@@ -34,7 +31,6 @@ export class AuditService {
     }
   }
 
-  /** D021: commit the business change and its audit entry together. */
   async recordTx(tx: Prisma.TransactionClient, e: AuditEntry): Promise<void> {
     await tx.auditEvent.create({ data: this.row(e) });
   }
