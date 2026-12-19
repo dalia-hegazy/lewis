@@ -22,7 +22,6 @@ const TITLES: Record<number, [string, string]> = {
   429: ['rate_limited', 'Too many requests'],
 };
 
-
 @Catch()
 export class ProblemFilter implements ExceptionFilter {
   private readonly logger = new Logger('Errors');
@@ -46,7 +45,10 @@ export class ProblemFilter implements ExceptionFilter {
       [code, title] = TITLES[status] ?? ['http_error', 'Request failed'];
     } else if (isHttpLike(exception)) {
       status = exception.status ?? exception.statusCode ?? 400;
-      [code, title] = TITLES[status] ?? ['malformed_request', 'Malformed request'];
+      [code, title] = TITLES[status] ?? [
+        'malformed_request',
+        'Malformed request',
+      ];
     } else {
       this.logger.error(
         `Unhandled error on ${req.method} ${req.originalUrl} (request ${requestId})`,
@@ -55,19 +57,24 @@ export class ProblemFilter implements ExceptionFilter {
     }
 
     if (status >= 500 && status !== 500) {
-      this.logger.error(`${status} on ${req.method} ${req.originalUrl} (request ${requestId})`);
+      this.logger.error(
+        `${status} on ${req.method} ${req.originalUrl} (request ${requestId})`,
+      );
     }
 
     for (const [k, v] of Object.entries(headers ?? {})) res.setHeader(k, v);
     res.setHeader('Cache-Control', 'no-store');
-    res.status(status).type('application/problem+json').json({
-      type: `urn:lewis:problem:${code}`,
-      title,
-      status,
-      code,
-      requestId,
-      ...(fields ? { fields } : {}),
-    });
+    res
+      .status(status)
+      .type('application/problem+json')
+      .json({
+        type: `urn:lewis:problem:${code}`,
+        title,
+        status,
+        code,
+        requestId,
+        ...(fields ? { fields } : {}),
+      });
   }
 }
 

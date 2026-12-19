@@ -34,7 +34,11 @@ export function setupSwagger(app: INestApplication, cfg: AuthConfig) {
         'printed in the server log (SMS_PROVIDER=console). The page then sends the cookie and CSRF token for you.',
     )
     .setVersion('1.0')
-    .addCookieAuth(cfg.sessionCookie, { type: 'apiKey', in: 'cookie', name: cfg.sessionCookie }, 'staff')
+    .addCookieAuth(
+      cfg.sessionCookie,
+      { type: 'apiKey', in: 'cookie', name: cfg.sessionCookie },
+      'staff',
+    )
     .build();
   SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, doc), {
     jsonDocumentUrl: 'docs-json',
