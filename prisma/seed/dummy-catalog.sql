@@ -14,7 +14,12 @@ DELETE FROM grouping WHERE edition_id IN (SELECT id FROM edition WHERE approval_
 DELETE FROM content_block WHERE edition_id IN (SELECT id FROM edition WHERE approval_ref='DEMO-SEED');
 DELETE FROM edition WHERE approval_ref='DEMO-SEED';
 DELETE FROM asset WHERE source_key LIKE 'demo/%';
-DELETE FROM piece WHERE sku LIKE 'DEMO-%';
+-- Keep demo pieces that something else already points at (stock, carts, favourites): they are reused below.
+DELETE FROM piece p WHERE p.sku LIKE 'DEMO-%'
+  AND NOT EXISTS (SELECT 1 FROM stock x WHERE x.piece_id = p.id)
+  AND NOT EXISTS (SELECT 1 FROM cart_line x WHERE x.piece_id = p.id)
+  AND NOT EXISTS (SELECT 1 FROM wish x WHERE x.piece_id = p.id)
+  AND NOT EXISTS (SELECT 1 FROM listing x WHERE x.piece_id = p.id);
 DELETE FROM gold_rate WHERE batch_id IN (SELECT id FROM quote_batch WHERE provider='demo');
 DELETE FROM quote_batch WHERE provider='demo';
 
@@ -75,7 +80,8 @@ INSERT INTO piece (sku) VALUES
   ('DEMO-E-201'),
   ('DEMO-PC-101'),
   ('DEMO-BR-103'),
-  ('DEMO-N-301');
+  ('DEMO-N-301')
+ON CONFLICT (sku) DO NOTHING;
 
 -- 5) listings (karat and weight_mg are NULL on the 'incomplete' demo piece)
 INSERT INTO listing (edition_id, piece_id, slug, title, description, specs, karat, weight_mg, available)
