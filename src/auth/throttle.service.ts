@@ -20,7 +20,11 @@ export class ThrottleService {
     };
   }
 
-  async assertAllowed(login: string, ip: string, now = new Date()): Promise<void> {
+  async assertAllowed(
+    login: string,
+    ip: string,
+    now = new Date(),
+  ): Promise<void> {
     const b = this.buckets(login, ip);
     const since = new Date(now.getTime() - this.cfg.throttleWindowMs);
     let retryMs = 0;
@@ -36,14 +40,20 @@ export class ThrottleService {
         select: { atTime: true },
       });
       if (recent.length >= max) {
-        const lifts = recent[max - 1].atTime.getTime() + this.cfg.throttleWindowMs;
+        const lifts =
+          recent[max - 1].atTime.getTime() + this.cfg.throttleWindowMs;
         retryMs = Math.max(retryMs, lifts - now.getTime());
       }
     }
-    if (retryMs > 0) throw Problems.rateLimited(retryMs / 1000, 'login_throttled');
+    if (retryMs > 0)
+      throw Problems.rateLimited(retryMs / 1000, 'login_throttled');
   }
 
-  async recordFailure(login: string, ip: string, now = new Date()): Promise<void> {
+  async recordFailure(
+    login: string,
+    ip: string,
+    now = new Date(),
+  ): Promise<void> {
     const b = this.buckets(login, ip);
     await this.prisma.authFailure.createMany({
       data: [
@@ -53,11 +63,15 @@ export class ThrottleService {
     });
     if (Math.random() < 0.02) {
       const cutoff = new Date(now.getTime() - 24 * 60 * 60_000);
-      await this.prisma.authFailure.deleteMany({ where: { atTime: { lt: cutoff } } });
+      await this.prisma.authFailure.deleteMany({
+        where: { atTime: { lt: cutoff } },
+      });
     }
   }
 
   async clear(login: string, ip: string): Promise<void> {
-    await this.prisma.authFailure.deleteMany({ where: { bucket: this.buckets(login, ip).pair } });
+    await this.prisma.authFailure.deleteMany({
+      where: { bucket: this.buckets(login, ip).pair },
+    });
   }
 }

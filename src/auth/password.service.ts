@@ -10,7 +10,10 @@ export class PasswordService implements OnModuleInit {
     this.dummyHash = await argon2.hash(randomBytes(24).toString('hex'));
   }
 
-  async verify(storedHash: string | null | undefined, plain: string): Promise<boolean> {
+  async verify(
+    storedHash: string | null | undefined,
+    plain: string,
+  ): Promise<boolean> {
     try {
       const ok = await argon2.verify(storedHash ?? this.dummyHash, plain);
       return storedHash ? ok : false;

@@ -11,12 +11,16 @@ export class OtpService {
   }
 
   hash(challengeId: string, code: string): Buffer {
-    return createHmac('sha256', this.cfg.secret).update(`otp:${challengeId}:${code}`).digest();
+    return createHmac('sha256', this.cfg.secret)
+      .update(`otp:${challengeId}:${code}`)
+      .digest();
   }
 
   matches(challengeId: string, code: string, storedHash: Uint8Array): boolean {
     const candidate = this.hash(challengeId, code);
     const stored = Buffer.from(storedHash);
-    return stored.length === candidate.length && timingSafeEqual(stored, candidate);
+    return (
+      stored.length === candidate.length && timingSafeEqual(stored, candidate)
+    );
   }
 }
