@@ -20,7 +20,9 @@ function createSmsSender(cfg: AuthConfig): SmsSender {
     case 'console':
       return new ConsoleSmsSender();
     default:
-      throw new Error(`Unknown SMS_PROVIDER "${cfg.smsProvider}". Add its adapter in auth.module.ts.`);
+      throw new Error(
+        `Unknown SMS_PROVIDER "${cfg.smsProvider}". Add its adapter in auth.module.ts.`,
+      );
   }
 }
 
@@ -31,9 +33,25 @@ function createSmsSender(cfg: AuthConfig): SmsSender {
     { provide: AUTH_CONFIG, useFactory: () => loadAuthConfig() },
     { provide: SMS_SENDER, inject: [AUTH_CONFIG], useFactory: createSmsSender },
     { provide: APP_GUARD, useClass: CsrfGuard },
-    AuthService, AuditService, CookieService, CsrfService, OtpService,
-    PasswordService, ThrottleService, StaffAuthGuard, RolesGuard,
+    AuthService,
+    AuditService,
+    CookieService,
+    CsrfService,
+    OtpService,
+    PasswordService,
+    ThrottleService,
+    StaffAuthGuard,
+    RolesGuard,
   ],
-  exports: [AUTH_CONFIG, AuthService, CookieService, StaffAuthGuard, RolesGuard],
+  exports: [
+    AUTH_CONFIG,
+    SMS_SENDER,
+    AuditService,
+    AuthService,
+    CookieService,
+    CsrfService,
+    StaffAuthGuard,
+    RolesGuard,
+  ],
 })
 export class AuthModule {}
