@@ -16,7 +16,10 @@ export class CookieService {
   }
 
   setSession(res: Response, token: string, expiresAt: Date) {
-    res.cookie(this.cfg.sessionCookie, token, { ...this.base(), expires: expiresAt });
+    res.cookie(this.cfg.sessionCookie, token, {
+      ...this.base(),
+      expires: expiresAt,
+    });
   }
 
   clearSession(res: Response) {

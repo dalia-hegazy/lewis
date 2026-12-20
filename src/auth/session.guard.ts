@@ -1,4 +1,9 @@
-import { CanActivate, ExecutionContext, Inject, Injectable } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  Inject,
+  Injectable,
+} from '@nestjs/common';
 import type { Response } from 'express';
 import { Problems } from '../common/problem.js';
 import type { AppRequest } from '../common/request-context.js';
@@ -20,7 +25,8 @@ export class StaffAuthGuard implements CanActivate {
     const res = http.getResponse<Response>();
 
     const token: unknown = req.cookies?.[this.cfg.sessionCookie];
-    const staff = typeof token === 'string' ? await this.auth.authenticate(token) : null;
+    const staff =
+      typeof token === 'string' ? await this.auth.authenticate(token) : null;
     if (!staff) {
       if (token !== undefined) this.cookies.clearSession(res); // drop a dead cookie
       throw Problems.unauthenticated();

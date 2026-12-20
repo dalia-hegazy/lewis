@@ -7,7 +7,6 @@ import { CookieService } from './cookie.service.js';
 
 const SECRET_RE = /^[A-Za-z0-9_-]{43}$/; // 32 random bytes, base64url
 
-
 @Injectable()
 export class CsrfService {
   constructor(
@@ -36,7 +35,12 @@ export class CsrfService {
   verify(req: AppRequest): boolean {
     const secret = this.secretFrom(req);
     const header = req.headers['x-csrftoken'];
-    if (!secret || typeof header !== 'string' || header.length === 0 || header.length > 128) {
+    if (
+      !secret ||
+      typeof header !== 'string' ||
+      header.length === 0 ||
+      header.length > 128
+    ) {
       return false;
     }
     const raw = Buffer.from(header, 'base64url');
