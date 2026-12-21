@@ -50,6 +50,8 @@ function createSmsSender(cfg: AuthConfig): SmsSender {
     AuthService,
     CookieService,
     CsrfService,
+    PasswordService,
+    ThrottleService,
     StaffAuthGuard,
     RolesGuard,
   ],
