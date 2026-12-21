@@ -1,7 +1,3 @@
-// Mirrors design v2.0: storefront tables (D148–D152) + commerce/identity tables (D154–D165).
-// CHECK constraints can't be expressed in Prisma, so they live in the
-// hand-written migration SQL. Don't regenerate that migration blindly.
-
 generator client {
   provider   = "prisma-client-js"
   engineType = "client"
@@ -16,10 +12,8 @@ model Staff {
   id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   login        String         @unique @db.VarChar(80)
   passwordHash String         @map("password_hash")
-  // Design has this NOT NULL (TOTP). Nullable here until the OTP decision is made.
   totpCipher   Bytes?         @map("totp_cipher")
   lastStep     BigInt?        @map("last_step")
-  // E.164, where the SMS sign-in code is sent.
   phone        String?        @db.VarChar(20)
   role         String
   enabled      Boolean        @default(false)
@@ -53,11 +47,6 @@ model StaffSession {
   @@map("staff_session")
 }
 
-// ---------------------------------------------------------------------------
-// Storefront versioning: one draft and one live edition at a time (partial unique
-// index edition_ix1 lives in the migration SQL, Prisma cannot express it).
-// ---------------------------------------------------------------------------
-
 model Edition {
   id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   state         String
@@ -82,7 +71,6 @@ model Edition {
   @@map("edition")
 }
 
-// Permanent SKU, survives across editions. `blocked` is the emergency withdrawal flag.
 model Piece {
   id      String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   sku     String  @unique @db.VarChar(48)
@@ -98,7 +86,6 @@ model Piece {
   @@map("piece")
 }
 
-// A category or a collection inside one edition.
 model Grouping {
   id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   editionId String @map("edition_id") @db.Uuid
@@ -114,7 +101,6 @@ model Grouping {
   @@map("grouping")
 }
 
-// The display copy of one piece inside one edition.
 model Listing {
   id          String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   editionId   String  @map("edition_id") @db.Uuid
@@ -144,7 +130,6 @@ model Listing {
   @@map("listing")
 }
 
-// Joins a listing to a grouping. Both composite FKs force the same edition.
 model Membership {
   id         String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   editionId  String @map("edition_id") @db.Uuid
@@ -159,7 +144,6 @@ model Membership {
   @@map("membership")
 }
 
-// Private source file plus its render manifest.
 model Asset {
   id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   sourceKey    String   @unique @map("source_key")
@@ -179,7 +163,6 @@ model Asset {
   @@map("asset")
 }
 
-// Ordered view (angle 1 to 3) of a listing.
 model Photo {
   id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   listingId String @map("listing_id") @db.Uuid
@@ -196,7 +179,6 @@ model Photo {
   @@map("photo")
 }
 
-// Money is stored in minor units (piastres). NULL fee = unknown, 0 = waived.
 model PriceRule {
   id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   listingId       String    @unique @map("listing_id") @db.Uuid
@@ -212,7 +194,6 @@ model PriceRule {
   @@map("price_rule")
 }
 
-// Homepage and contact copy. Only the slots allowed by the DB CHECK are accepted.
 model ContentBlock {
   id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   editionId String @map("edition_id") @db.Uuid
@@ -225,7 +206,6 @@ model ContentBlock {
   @@map("content_block")
 }
 
-// One validated fetch from the gold price provider.
 model QuoteBatch {
   id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   provider    String   @db.VarChar(80)
@@ -241,7 +221,6 @@ model QuoteBatch {
   @@map("quote_batch")
 }
 
-// EGP per gram, per karat. Never overwritten: new observations are new rows.
 model GoldRate {
   id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   batchId    String   @map("batch_id") @db.Uuid
@@ -257,7 +236,6 @@ model GoldRate {
   @@map("gold_rate")
 }
 
-// Append-only security and business evidence.
 model AuditEvent {
   id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   actorId   String?  @map("actor_id") @db.Uuid
@@ -276,7 +254,6 @@ model AuditEvent {
   @@map("audit_event")
 }
 
-// Transactional job queue (rate fetches, image processing, ...).
 model WorkItem {
   id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   kind        String    @db.VarChar(48)
@@ -293,7 +270,6 @@ model WorkItem {
   @@map("work_item")
 }
 
-// SMS sign-in code. Only the keyed hash of the code is stored.
 model OtpChallenge {
   id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   staffId    String    @map("staff_id") @db.Uuid
@@ -302,7 +278,6 @@ model OtpChallenge {
   expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
   attempts   Int       @default(0)
   consumedAt DateTime? @map("consumed_at") @db.Timestamptz(6)
-  /// login | step_up
   purpose    String    @default("login")
 
   staff Staff @relation(fields: [staffId], references: [id])
@@ -311,7 +286,6 @@ model OtpChallenge {
   @@map("otp_challenge")
 }
 
-// Failed sign-in steps, used for throttling. bucket = sha256("login|ip") or sha256("ip").
 model AuthFailure {
   id     String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   bucket String   @db.Char(64)
@@ -320,10 +294,6 @@ model AuthFailure {
   @@index([bucket, atTime], map: "auth_failure_ix1")
   @@map("auth_failure")
 }
-
-// ===========================================================================
-// Design v2.0 additions (migration 0004_v2_commerce). CHECK rules live in SQL.
-// ===========================================================================
 
 model CoinRate {
   id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
@@ -348,6 +318,10 @@ model Buyer {
   verifiedAt  DateTime? @map("verified_at") @db.Timestamptz(6)
   status      String    @default("active")
   epoch       Int       @default(1)
+  passwordHash      String?   @map("password_hash")
+  passwordChangedAt DateTime? @map("password_changed_at") @db.Timestamptz(6)
+  phoneHash         Bytes?    @unique(map: "buyer_phone_uq") @map("phone_hash")
+  phoneCipher       Bytes?    @map("phone_cipher")
 
   sessions BuyerSession[]
   carts    Cart[]
@@ -629,6 +603,7 @@ model Challenge {
   attempts      Int       @default(0)
   expiresAt     DateTime  @map("expires_at") @db.Timestamptz(6)
   usedAt        DateTime? @map("used_at") @db.Timestamptz(6)
+  payloadCipher Bytes?    @map("payload_cipher")
 
   session BuyerSession @relation(fields: [sessionId], references: [id])
   sale    Sale?        @relation(fields: [saleId], references: [id])
