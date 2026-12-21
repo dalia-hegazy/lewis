@@ -3,7 +3,13 @@ import request from 'supertest';
 import { loginSubject } from '../src/auth/audit.service.js';
 import { StaffOnly } from '../src/auth/decorators.js';
 import {
-  Client, createStaff, createTestApp, PASSWORD, useTestEnvironment, type Res, type TestApp,
+  Client,
+  createStaff,
+  createTestApp,
+  PASSWORD,
+  useTestEnvironment,
+  type Res,
+  type TestApp,
 } from './helpers.js';
 
 useTestEnvironment();
@@ -11,23 +17,41 @@ useTestEnvironment();
 // Routes that exist only in tests, to prove the guards work for future controllers.
 @Controller('test')
 class GuardProbeController {
-  @Get('any') @StaffOnly() any() { return { ok: true }; }
-  @Get('publisher') @StaffOnly('publisher') publisher() { return { ok: true }; }
-  @Get('editor') @StaffOnly('editor') editor() { return { ok: true }; }
-  @Post('write') @StaffOnly('editor') write() { return { ok: true }; }
+  @Get('any') @StaffOnly() any() {
+    return { ok: true };
+  }
+  @Get('publisher') @StaffOnly('publisher') publisher() {
+    return { ok: true };
+  }
+  @Get('editor') @StaffOnly('editor') editor() {
+    return { ok: true };
+  }
+  @Post('write') @StaffOnly('editor') write() {
+    return { ok: true };
+  }
 }
 
 let t: TestApp;
-beforeAll(async () => { t = await createTestApp({ controllers: [GuardProbeController] }); });
-afterAll(async () => { await t.close(); });
+beforeAll(async () => {
+  t = await createTestApp({ controllers: [GuardProbeController] });
+});
+afterAll(async () => {
+  await t.close();
+});
 
 const expectProblem = (res: request.Response, status: number, code: string) => {
   expect(res.status).toBe(status);
   expect(res.headers['content-type']).toMatch(/application\/problem\+json/);
-  expect(res.body).toMatchObject({ status, code, type: `urn:lewis:problem:${code}` });
+  expect(res.body).toMatchObject({
+    status,
+    code,
+    type: `urn:lewis:problem:${code}`,
+  });
   expect(res.body.requestId).toBe(res.headers['x-request-id']);
   expect(Object.keys(res.body).sort()).toEqual(
-    ['code', 'requestId', 'status', 'title', 'type'].concat(res.body.fields ? ['fields'] : []).sort(),
+    ['code', 'requestId', 'status', 'title', 'type']
+      .concat(res.body.fields ? ['fields'] : [])
+      .sort(),
   );
 };
 
@@ -50,38 +74,75 @@ describe('CSRF token', () => {
   it('rejects unsafe requests without a token, with a bad token, or with a foreign Origin', async () => {
     const c = new Client(t);
     const body = { login: 'x', password: 'y' };
-    expectProblem(await c.exec(c.rawPost('/api/v1/sessions/otp-requests').send(body)), 403, 'csrf_rejected');
+    expectProblem(
+      await c.exec(c.rawPost('/api/v1/sessions/otp-requests').send(body)),
+      403,
+      'csrf_rejected',
+    );
     await c.csrf();
     expectProblem(
-      await c.exec(c.rawPost('/api/v1/sessions/otp-requests').set('X-CSRFToken', 'AAAA').send(body)),
-      403, 'csrf_rejected',
+      await c.exec(
+        c
+          .rawPost('/api/v1/sessions/otp-requests')
+          .set('X-CSRFToken', 'AAAA')
+          .send(body),
+      ),
+      403,
+      'csrf_rejected',
     );
     const token = await c.csrf();
     expectProblem(
-      await c.exec(c.rawPost('/api/v1/sessions/otp-requests')
-        .set('X-CSRFToken', token).set('Origin', 'https://evil.example').send(body)),
-      403, 'csrf_rejected',
+      await c.exec(
+        c
+          .rawPost('/api/v1/sessions/otp-requests')
+          .set('X-CSRFToken', token)
+          .set('Origin', 'https://evil.example')
+          .send(body),
+      ),
+      403,
+      'csrf_rejected',
     );
     expectProblem(
-      await c.exec(c.rawPost('/api/v1/sessions/otp-requests')
-        .set('X-CSRFToken', token).set('Sec-Fetch-Site', 'cross-site').send(body)),
-      403, 'csrf_rejected',
+      await c.exec(
+        c
+          .rawPost('/api/v1/sessions/otp-requests')
+          .set('X-CSRFToken', token)
+          .set('Sec-Fetch-Site', 'cross-site')
+          .send(body),
+      ),
+      403,
+      'csrf_rejected',
     );
   });
 
   it('accepts the trusted Origin', async () => {
     const c = new Client(t);
     const token = await c.csrf();
-    (await c.exec(c.rawPost('/api/v1/sessions/otp-requests')
-      .set('X-CSRFToken', token).set('Origin', 'http://localhost:3000')
-      .send({ login: 'nobody', password: 'x' }))).expect(202);
+    (
+      await c.exec(
+        c
+          .rawPost('/api/v1/sessions/otp-requests')
+          .set('X-CSRFToken', token)
+          .set('Origin', 'http://localhost:3000')
+          .send({ login: 'nobody', password: 'x' }),
+      )
+    ).expect(202);
   });
 
   it('rejects a token that belongs to another browser', async () => {
-    const a = new Client(t); const b = new Client(t);
+    const a = new Client(t);
+    const b = new Client(t);
     const tokenOfA = await a.csrf();
     await b.csrf();
-    expectProblem(await b.post('/api/v1/sessions/otp-requests', { login: 'x', password: 'y' }, tokenOfA), 403, 'csrf_rejected');
+    expectProblem(
+      await b.post(
+        '/api/v1/sessions/otp-requests',
+        { login: 'x', password: 'y' },
+        tokenOfA,
+      ),
+      403,
+      'csrf_rejected',
+    );
   });
 });
 
@@ -90,7 +151,12 @@ describe('OTP request (step 1)', () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
     const before = t.sms.sent.length;
-    const res = (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+    const res = (
+      await c.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
     expect(res.body).toEqual({ expiresInSeconds: 300 });
     expect(t.sms.sent.length).toBe(before + 1);
     expect(t.sms.sent.at(-1)!.to).toBe('+201000000001');
@@ -111,7 +177,9 @@ describe('OTP request (step 1)', () => {
     for (const body of cases) {
       const c = new Client(t);
       const before = t.sms.sent.length;
-      const res = (await c.post('/api/v1/sessions/otp-requests', body)).expect(202);
+      const res = (await c.post('/api/v1/sessions/otp-requests', body)).expect(
+        202,
+      );
       bodies.push(res.body);
       expect(t.sms.sent.length).toBe(before);
     }
@@ -121,9 +189,16 @@ describe('OTP request (step 1)', () => {
   it('stores only a hash, never the code', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
-    (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+    (
+      await c.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
     const code = t.sms.lastCode();
-    const row = await t.prisma.otpChallenge.findFirstOrThrow({ where: { staffId: s.id } });
+    const row = await t.prisma.otpChallenge.findFirstOrThrow({
+      where: { staffId: s.id },
+    });
     expect(Buffer.from(row.codeHash).toString('utf8')).not.toContain(code);
     expect(row.codeHash.length).toBe(32);
     expect(row.expiresAt.getTime() - row.createdAt.getTime()).toBe(300_000);
@@ -132,16 +207,36 @@ describe('OTP request (step 1)', () => {
   it('a new code invalidates the previous one', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
-    (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+    (
+      await c.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
     const first = t.sms.lastCode();
     let second = first;
     for (let i = 0; i < 5 && second === first; i++) {
-      (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+      (
+        await c.post('/api/v1/sessions/otp-requests', {
+          login: s.login,
+          password: PASSWORD,
+        })
+      ).expect(202);
       second = t.sms.lastCode();
     }
-    const res = await c.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: first });
+    const res = await c.post('/api/v1/sessions', {
+      login: s.login,
+      password: PASSWORD,
+      otp: first,
+    });
     expectProblem(res, 401, 'invalid_credentials');
-    await (await c.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: second })).expect(200);
+    await (
+      await c.post('/api/v1/sessions', {
+        login: s.login,
+        password: PASSWORD,
+        otp: second,
+      })
+    ).expect(200);
   });
 
   it('enforces the resend cooldown and the per-window cap with Retry-After', async () => {
@@ -151,8 +246,16 @@ describe('OTP request (step 1)', () => {
     try {
       const s = await createStaff(t2.prisma);
       const c = new Client(t2);
-      (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
-      const res = await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD });
+      (
+        await c.post('/api/v1/sessions/otp-requests', {
+          login: s.login,
+          password: PASSWORD,
+        })
+      ).expect(202);
+      const res = await c.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      });
       expectProblem(res, 429, 'otp_cooldown');
       expect(Number(res.headers['retry-after'])).toBeGreaterThan(0);
       expect(Number(res.headers['retry-after'])).toBeLessThanOrEqual(60);
@@ -166,9 +269,17 @@ describe('OTP request (step 1)', () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
     for (let i = 0; i < 5; i++) {
-      (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+      (
+        await c.post('/api/v1/sessions/otp-requests', {
+          login: s.login,
+          password: PASSWORD,
+        })
+      ).expect(202);
     }
-    const res = await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD });
+    const res = await c.post('/api/v1/sessions/otp-requests', {
+      login: s.login,
+      password: PASSWORD,
+    });
     expectProblem(res, 429, 'otp_rate_limited');
     expect(Number(res.headers['retry-after'])).toBeGreaterThan(0);
   });
@@ -177,14 +288,24 @@ describe('OTP request (step 1)', () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
     const original = t.sms.send.bind(t.sms);
-    t.sms.send = async () => { throw new Error('provider down'); };
+    t.sms.send = async () => {
+      throw new Error('provider down');
+    };
     try {
-      const res = (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+      const res = (
+        await c.post('/api/v1/sessions/otp-requests', {
+          login: s.login,
+          password: PASSWORD,
+        })
+      ).expect(202);
       expect(res.body).toEqual({ expiresInSeconds: 300 });
     } finally {
       t.sms.send = original;
     }
-    const audit = await t.prisma.auditEvent.findFirst({ where: { actorId: s.id, action: 'otp_request' }, orderBy: { atTime: 'desc' } });
+    const audit = await t.prisma.auditEvent.findFirst({
+      where: { actorId: s.id, action: 'otp_request' },
+      orderBy: { atTime: 'desc' },
+    });
     expect(audit?.outcome).toBe('send_failed');
   });
 });
@@ -193,7 +314,9 @@ describe('Sign-in (step 2) — B07', () => {
   it('signs in, sets a hardened session cookie, rotates the CSRF secret, returns role and expiry', async () => {
     const s = await createStaff(t.prisma, { role: 'editor' });
     const c = new Client(t);
-    const csrfBefore = (await c.get('/api/v1/csrf-token')).headers['set-cookie'];
+    const csrfBefore = (await c.get('/api/v1/csrf-token')).headers[
+      'set-cookie'
+    ];
     const res = await c.signIn(s.login);
     expect(res.status).toBe(200);
     expect(res.headers['cache-control']).toBe('no-store');
@@ -212,9 +335,13 @@ describe('Sign-in (step 2) — B07', () => {
     expect(session).not.toMatch(/Domain=/i);
     expect(session.split(';')[0].length).toBeGreaterThan(40);
     expect(cookies.some((x) => x.startsWith('__Host-csrf='))).toBe(true);
-    expect(String(csrfBefore)).not.toEqual(cookies.find((x) => x.startsWith('__Host-csrf=')));
+    expect(String(csrfBefore)).not.toEqual(
+      cookies.find((x) => x.startsWith('__Host-csrf=')),
+    );
 
-    const row = await t.prisma.staffSession.findFirstOrThrow({ where: { staffId: s.id } });
+    const row = await t.prisma.staffSession.findFirstOrThrow({
+      where: { staffId: s.id },
+    });
     expect(row.epoch).toBe(1);
     // the raw token is not stored
     const token = session.split(';')[0].split('=')[1];
@@ -229,27 +356,69 @@ describe('Sign-in (step 2) — B07', () => {
 
     // wrong password
     let c = new Client(t);
-    (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+    (
+      await c.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
     const code = t.sms.lastCode();
-    results.push(await c.post('/api/v1/sessions', { login: s.login, password: 'nope', otp: code }));
+    results.push(
+      await c.post('/api/v1/sessions', {
+        login: s.login,
+        password: 'nope',
+        otp: code,
+      }),
+    );
     // wrong code
     c = new Client(t);
-    (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
-    results.push(await c.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: code === '000000' ? '111111' : '000000' }));
+    (
+      await c.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
+    results.push(
+      await c.post('/api/v1/sessions', {
+        login: s.login,
+        password: PASSWORD,
+        otp: code === '000000' ? '111111' : '000000',
+      }),
+    );
     // unknown login
     c = new Client(t);
-    results.push(await c.post('/api/v1/sessions', { login: 'ghost', password: PASSWORD, otp: '123456' }));
+    results.push(
+      await c.post('/api/v1/sessions', {
+        login: 'ghost',
+        password: PASSWORD,
+        otp: '123456',
+      }),
+    );
     // disabled account
     c = new Client(t);
-    results.push(await c.post('/api/v1/sessions', { login: disabled.login, password: PASSWORD, otp: '123456' }));
+    results.push(
+      await c.post('/api/v1/sessions', {
+        login: disabled.login,
+        password: PASSWORD,
+        otp: '123456',
+      }),
+    );
     // no code requested at all
     const s2 = await createStaff(t.prisma);
     c = new Client(t);
-    results.push(await c.post('/api/v1/sessions', { login: s2.login, password: PASSWORD, otp: '123456' }));
+    results.push(
+      await c.post('/api/v1/sessions', {
+        login: s2.login,
+        password: PASSWORD,
+        otp: '123456',
+      }),
+    );
 
     for (const r of results) {
       expectProblem(r, 401, 'invalid_credentials');
-      expect(r.headers['set-cookie']?.toString() ?? '').not.toMatch(/__Host-staff=/);
+      expect(r.headers['set-cookie']?.toString() ?? '').not.toMatch(
+        /__Host-staff=/,
+      );
     }
     expect(new Set(results.map((r) => r.body.title)).size).toBe(1);
   });
@@ -257,77 +426,186 @@ describe('Sign-in (step 2) — B07', () => {
   it('a code works exactly once', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
-    (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+    (
+      await c.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
     const code = t.sms.lastCode();
-    await (await c.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: code })).expect(200);
-    expectProblem(await c.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: code }), 401, 'invalid_credentials');
+    await (
+      await c.post('/api/v1/sessions', {
+        login: s.login,
+        password: PASSWORD,
+        otp: code,
+      })
+    ).expect(200);
+    expectProblem(
+      await c.post('/api/v1/sessions', {
+        login: s.login,
+        password: PASSWORD,
+        otp: code,
+      }),
+      401,
+      'invalid_credentials',
+    );
   });
 
   it('two parallel submissions of one valid code create only one session', async () => {
     const s = await createStaff(t.prisma);
-    const a = new Client(t); const b = new Client(t);
-    await (await a.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+    const a = new Client(t);
+    const b = new Client(t);
+    await (
+      await a.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
     const code = t.sms.lastCode();
     const [ta, tb] = [await a.csrf(), await b.csrf()];
     const [ra, rb] = await Promise.all([
-      a.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: code }, ta),
-      b.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: code }, tb),
+      a.post(
+        '/api/v1/sessions',
+        { login: s.login, password: PASSWORD, otp: code },
+        ta,
+      ),
+      b.post(
+        '/api/v1/sessions',
+        { login: s.login, password: PASSWORD, otp: code },
+        tb,
+      ),
     ]);
     expect([ra.status, rb.status].sort()).toEqual([200, 401]);
-    expect(await t.prisma.staffSession.count({ where: { staffId: s.id } })).toBe(1);
+    expect(
+      await t.prisma.staffSession.count({ where: { staffId: s.id } }),
+    ).toBe(1);
   });
 
   it('kills a code after 5 wrong guesses, even if the right one comes next', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
-    (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+    (
+      await c.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
     const code = t.sms.lastCode();
     const wrong = code === '000000' ? '111111' : '000000';
     for (let i = 0; i < 4; i++) {
-      expect((await c.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: wrong })).status).toBe(401);
+      expect(
+        (
+          await c.post('/api/v1/sessions', {
+            login: s.login,
+            password: PASSWORD,
+            otp: wrong,
+          })
+        ).status,
+      ).toBe(401);
     }
     // 5th wrong attempt triggers the throttle for this login+ip (5 failures), so use a new ip for the final check
     const c2 = new Client(t);
-    const row = await t.prisma.otpChallenge.findFirstOrThrow({ where: { staffId: s.id, consumedAt: null } });
+    const row = await t.prisma.otpChallenge.findFirstOrThrow({
+      where: { staffId: s.id, consumedAt: null },
+    });
     expect(row.attempts).toBe(4);
-    await t.prisma.otpChallenge.update({ where: { id: row.id }, data: { attempts: 5 } });
-    expectProblem(await c2.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: code }), 401, 'invalid_credentials');
+    await t.prisma.otpChallenge.update({
+      where: { id: row.id },
+      data: { attempts: 5 },
+    });
+    expectProblem(
+      await c2.post('/api/v1/sessions', {
+        login: s.login,
+        password: PASSWORD,
+        otp: code,
+      }),
+      401,
+      'invalid_credentials',
+    );
   });
 
   it('rejects an expired code', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
-    (await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+    (
+      await c.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
     const code = t.sms.lastCode();
     await t.prisma.otpChallenge.updateMany({
       where: { staffId: s.id },
-      data: { createdAt: new Date(Date.now() - 600_000), expiresAt: new Date(Date.now() - 1000) },
+      data: {
+        createdAt: new Date(Date.now() - 600_000),
+        expiresAt: new Date(Date.now() - 1000),
+      },
     });
-    expectProblem(await c.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: code }), 401, 'invalid_credentials');
+    expectProblem(
+      await c.post('/api/v1/sessions', {
+        login: s.login,
+        password: PASSWORD,
+        otp: code,
+      }),
+      401,
+      'invalid_credentials',
+    );
   });
 
   it('login is case-insensitive and trims whitespace', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
-    await (await c.post('/api/v1/sessions/otp-requests', { login: `  ${s.login.toUpperCase()} `, password: PASSWORD })).expect(202);
-    await (await c.post('/api/v1/sessions', { login: s.login.toUpperCase(), password: PASSWORD, otp: t.sms.lastCode() })).expect(200);
+    await (
+      await c.post('/api/v1/sessions/otp-requests', {
+        login: `  ${s.login.toUpperCase()} `,
+        password: PASSWORD,
+      })
+    ).expect(202);
+    await (
+      await c.post('/api/v1/sessions', {
+        login: s.login.toUpperCase(),
+        password: PASSWORD,
+        otp: t.sms.lastCode(),
+      })
+    ).expect(200);
   });
 
   it('validates input: 422 with fields for bad or undeclared fields, 400 for broken JSON', async () => {
     const c = new Client(t);
     const token = await c.csrf();
-    let res = await c.post('/api/v1/sessions', { login: 'a', password: 'b', otp: '12' }, token);
+    let res = await c.post(
+      '/api/v1/sessions',
+      { login: 'a', password: 'b', otp: '12' },
+      token,
+    );
     expectProblem(res, 422, 'validation_failed');
     expect(res.body.fields.otp).toBeTruthy();
-    res = await c.post('/api/v1/sessions', { login: 'a', password: 'b', otp: '123456', admin: true }, token);
+    res = await c.post(
+      '/api/v1/sessions',
+      { login: 'a', password: 'b', otp: '123456', admin: true },
+      token,
+    );
     expectProblem(res, 422, 'validation_failed');
     expect(res.body.fields.admin).toBeTruthy();
-    res = await c.post('/api/v1/sessions', { login: 'a'.repeat(81), password: 'b', otp: '123456' }, token);
+    res = await c.post(
+      '/api/v1/sessions',
+      { login: 'a'.repeat(81), password: 'b', otp: '123456' },
+      token,
+    );
     expect(res.body.fields.login).toBeTruthy();
-    res = await c.post('/api/v1/sessions', { login: 123, password: 'b', otp: '123456' } as object, token);
+    res = await c.post(
+      '/api/v1/sessions',
+      { login: 123, password: 'b', otp: '123456' } as object,
+      token,
+    );
     expect(res.status).toBe(422);
-    res = await c.exec(c.rawPost('/api/v1/sessions').set('X-CSRFToken', token)
-      .set('Content-Type', 'application/json').send('{"login": '));
+    res = await c.exec(
+      c
+        .rawPost('/api/v1/sessions')
+        .set('X-CSRFToken', token)
+        .set('Content-Type', 'application/json')
+        .send('{"login": '),
+    );
     expectProblem(res, 400, 'malformed_request');
   });
 });
@@ -338,45 +616,119 @@ describe('Throttling', () => {
     const c = new Client(t);
     const token = await c.csrf();
     for (let i = 0; i < 5; i++) {
-      expectProblem(await c.post('/api/v1/sessions', { login: s.login, password: 'wrong', otp: '123456' }, token), 401, 'invalid_credentials');
+      expectProblem(
+        await c.post(
+          '/api/v1/sessions',
+          { login: s.login, password: 'wrong', otp: '123456' },
+          token,
+        ),
+        401,
+        'invalid_credentials',
+      );
     }
-    const locked = await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD }, token);
+    const locked = await c.post(
+      '/api/v1/sessions/otp-requests',
+      { login: s.login, password: PASSWORD },
+      token,
+    );
     expectProblem(locked, 429, 'login_throttled');
     const retry = Number(locked.headers['retry-after']);
     expect(retry).toBeGreaterThan(14 * 60);
     expect(retry).toBeLessThanOrEqual(15 * 60);
-    expectProblem(await c.post('/api/v1/sessions', { login: s.login, password: PASSWORD, otp: '123456' }, token), 429, 'login_throttled');
+    expectProblem(
+      await c.post(
+        '/api/v1/sessions',
+        { login: s.login, password: PASSWORD, otp: '123456' },
+        token,
+      ),
+      429,
+      'login_throttled',
+    );
     // another ip is not locked out of this account
     const other = new Client(t);
-    await (await other.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD })).expect(202);
+    await (
+      await other.post('/api/v1/sessions/otp-requests', {
+        login: s.login,
+        password: PASSWORD,
+      })
+    ).expect(202);
   });
 
   it('wrong passwords at the OTP-request step also count', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
     const token = await c.csrf();
-    for (let i = 0; i < 5; i++) await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: 'wrong' }, token);
-    expectProblem(await c.post('/api/v1/sessions/otp-requests', { login: s.login, password: PASSWORD }, token), 429, 'login_throttled');
+    for (let i = 0; i < 5; i++)
+      await c.post(
+        '/api/v1/sessions/otp-requests',
+        { login: s.login, password: 'wrong' },
+        token,
+      );
+    expectProblem(
+      await c.post(
+        '/api/v1/sessions/otp-requests',
+        { login: s.login, password: PASSWORD },
+        token,
+      ),
+      429,
+      'login_throttled',
+    );
   });
 
   it('the lock lifts once old failures leave the window', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
     const token = await c.csrf();
-    for (let i = 0; i < 5; i++) await c.post('/api/v1/sessions', { login: s.login, password: 'wrong', otp: '123456' }, token);
-    expect((await c.post('/api/v1/sessions', { login: s.login, password: 'wrong', otp: '123456' }, token)).status).toBe(429);
-    await t.prisma.authFailure.updateMany({ data: { atTime: new Date(Date.now() - 16 * 60_000) } });
-    expect((await c.post('/api/v1/sessions', { login: s.login, password: 'wrong', otp: '123456' }, token)).status).toBe(401);
+    for (let i = 0; i < 5; i++)
+      await c.post(
+        '/api/v1/sessions',
+        { login: s.login, password: 'wrong', otp: '123456' },
+        token,
+      );
+    expect(
+      (
+        await c.post(
+          '/api/v1/sessions',
+          { login: s.login, password: 'wrong', otp: '123456' },
+          token,
+        )
+      ).status,
+    ).toBe(429);
+    await t.prisma.authFailure.updateMany({
+      data: { atTime: new Date(Date.now() - 16 * 60_000) },
+    });
+    expect(
+      (
+        await c.post(
+          '/api/v1/sessions',
+          { login: s.login, password: 'wrong', otp: '123456' },
+          token,
+        )
+      ).status,
+    ).toBe(401);
   });
 
   it('a successful sign-in clears that account’s failures', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
     const token = await c.csrf();
-    for (let i = 0; i < 3; i++) await c.post('/api/v1/sessions', { login: s.login, password: 'wrong', otp: '123456' }, token);
+    for (let i = 0; i < 3; i++)
+      await c.post(
+        '/api/v1/sessions',
+        { login: s.login, password: 'wrong', otp: '123456' },
+        token,
+      );
     expect((await c.signIn(s.login)).status).toBe(200);
     for (let i = 0; i < 4; i++) {
-      expect((await c.post('/api/v1/sessions', { login: s.login, password: 'wrong', otp: '123456' })).status).toBe(401);
+      expect(
+        (
+          await c.post('/api/v1/sessions', {
+            login: s.login,
+            password: 'wrong',
+            otp: '123456',
+          })
+        ).status,
+      ).toBe(401);
     }
   });
 });
@@ -395,9 +747,21 @@ describe('Session — B08 / B09', () => {
   it('rejects missing, malformed and unknown cookies with 401', async () => {
     const c = new Client(t);
     expectProblem(await c.get('/api/v1/session'), 401, 'unauthenticated');
-    expectProblem(await request(t.app.getHttpServer()).get('/api/v1/session').set('Cookie', '__Host-staff=garbage'), 401, 'unauthenticated');
+    expectProblem(
+      await request(t.app.getHttpServer())
+        .get('/api/v1/session')
+        .set('Cookie', '__Host-staff=garbage'),
+      401,
+      'unauthenticated',
+    );
     const fake = 'A'.repeat(43);
-    expectProblem(await request(t.app.getHttpServer()).get('/api/v1/session').set('Cookie', `__Host-staff=${fake}`), 401, 'unauthenticated');
+    expectProblem(
+      await request(t.app.getHttpServer())
+        .get('/api/v1/session')
+        .set('Cookie', `__Host-staff=${fake}`),
+      401,
+      'unauthenticated',
+    );
   });
 
   it('checks the account on EVERY call: disabled, epoch bump, expiry, revocation', async () => {
@@ -409,19 +773,34 @@ describe('Session — B08 / B09', () => {
       return { s, c };
     };
     let x = await mk();
-    await t.prisma.staff.update({ where: { id: x.s.id }, data: { enabled: false } });
+    await t.prisma.staff.update({
+      where: { id: x.s.id },
+      data: { enabled: false },
+    });
     expectProblem(await x.c.get('/api/v1/session'), 401, 'unauthenticated');
 
     x = await mk();
-    await t.prisma.staff.update({ where: { id: x.s.id }, data: { authEpoch: { increment: 1 } } });
+    await t.prisma.staff.update({
+      where: { id: x.s.id },
+      data: { authEpoch: { increment: 1 } },
+    });
     expectProblem(await x.c.get('/api/v1/session'), 401, 'unauthenticated');
 
     x = await mk();
-    await t.prisma.staffSession.updateMany({ where: { staffId: x.s.id }, data: { expiresAt: new Date(Date.now() - 1000), createdAt: new Date(Date.now() - 60_000) } });
+    await t.prisma.staffSession.updateMany({
+      where: { staffId: x.s.id },
+      data: {
+        expiresAt: new Date(Date.now() - 1000),
+        createdAt: new Date(Date.now() - 60_000),
+      },
+    });
     expectProblem(await x.c.get('/api/v1/session'), 401, 'unauthenticated');
 
     x = await mk();
-    await t.prisma.staffSession.updateMany({ where: { staffId: x.s.id }, data: { revokedAt: new Date() } });
+    await t.prisma.staffSession.updateMany({
+      where: { staffId: x.s.id },
+      data: { revokedAt: new Date() },
+    });
     expectProblem(await x.c.get('/api/v1/session'), 401, 'unauthenticated');
   });
 
@@ -429,7 +808,10 @@ describe('Session — B08 / B09', () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
     await c.signIn(s.login);
-    await t.prisma.staffSession.updateMany({ where: { staffId: s.id }, data: { revokedAt: new Date() } });
+    await t.prisma.staffSession.updateMany({
+      where: { staffId: s.id },
+      data: { revokedAt: new Date() },
+    });
     const res = await c.get('/api/v1/session');
     expect(String(res.headers['set-cookie'])).toMatch(/__Host-staff=;/);
   });
@@ -438,7 +820,11 @@ describe('Session — B08 / B09', () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
     await c.signIn(s.login);
-    expectProblem(await c.exec(c.rawDelete('/api/v1/session')), 403, 'csrf_rejected');
+    expectProblem(
+      await c.exec(c.rawDelete('/api/v1/session')),
+      403,
+      'csrf_rejected',
+    );
     (await c.get('/api/v1/session')).expect(200); // still signed in
 
     const res = await c.del('/api/v1/session');
@@ -446,7 +832,9 @@ describe('Session — B08 / B09', () => {
     const cookies = String(res.headers['set-cookie']);
     expect(cookies).toMatch(/__Host-staff=;/);
     expect(cookies).toMatch(/__Host-csrf=/);
-    const row = await t.prisma.staffSession.findFirstOrThrow({ where: { staffId: s.id } });
+    const row = await t.prisma.staffSession.findFirstOrThrow({
+      where: { staffId: s.id },
+    });
     expect(row.revokedAt).not.toBeNull();
     expectProblem(await c.get('/api/v1/session'), 401, 'unauthenticated');
 
@@ -459,10 +847,21 @@ describe('Session — B08 / B09', () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
     const login = await c.signIn(s.login);
-    const cookie = (login.headers['set-cookie'] as unknown as string[]).find((x) => x.startsWith('__Host-staff='))!.split(';')[0];
-    await request(t.app.getHttpServer()).get('/api/v1/session').set('Cookie', cookie).expect(200);
+    const cookie = (login.headers['set-cookie'] as unknown as string[])
+      .find((x) => x.startsWith('__Host-staff='))!
+      .split(';')[0];
+    await request(t.app.getHttpServer())
+      .get('/api/v1/session')
+      .set('Cookie', cookie)
+      .expect(200);
     await c.del('/api/v1/session').then((r) => expect(r.status).toBe(204));
-    expectProblem(await request(t.app.getHttpServer()).get('/api/v1/session').set('Cookie', cookie), 401, 'unauthenticated');
+    expectProblem(
+      await request(t.app.getHttpServer())
+        .get('/api/v1/session')
+        .set('Cookie', cookie),
+      401,
+      'unauthenticated',
+    );
   });
 });
 
@@ -475,7 +874,11 @@ describe('Roles', () => {
   };
 
   it('anonymous gets 401; roles are exact, not inherited', async () => {
-    expectProblem(await new Client(t).get('/api/v1/test/any'), 401, 'unauthenticated');
+    expectProblem(
+      await new Client(t).get('/api/v1/test/any'),
+      401,
+      'unauthenticated',
+    );
     const editor = await as('editor');
     const publisher = await as('publisher');
     (await editor.get('/api/v1/test/any')).expect(200);
@@ -488,7 +891,11 @@ describe('Roles', () => {
 
   it('writes need CSRF on top of the role', async () => {
     const editor = await as('editor');
-    expectProblem(await editor.exec(editor.rawPost('/api/v1/test/write')), 403, 'csrf_rejected');
+    expectProblem(
+      await editor.exec(editor.rawPost('/api/v1/test/write')),
+      403,
+      'csrf_rejected',
+    );
     expect((await editor.post('/api/v1/test/write', {})).status).toBe(201);
   });
 });
@@ -497,7 +904,11 @@ describe('Audit trail', () => {
   it('records sign-in outcomes without secrets', async () => {
     const s = await createStaff(t.prisma);
     const c = new Client(t);
-    await c.post('/api/v1/sessions', { login: s.login, password: 'wrong', otp: '123456' });
+    await c.post('/api/v1/sessions', {
+      login: s.login,
+      password: 'wrong',
+      otp: '123456',
+    });
     await c.signIn(s.login);
     await c.del('/api/v1/session');
     // A wrong-password failure is filed under the hashed login, since the account was not proven.
@@ -506,7 +917,14 @@ describe('Audit trail', () => {
       orderBy: { atTime: 'asc' },
     });
     const summary = rows.map((r) => `${r.action}:${r.outcome}`);
-    expect(summary).toEqual(expect.arrayContaining(['login:failure', 'otp_request:success', 'login:success', 'logout:success']));
+    expect(summary).toEqual(
+      expect.arrayContaining([
+        'login:failure',
+        'otp_request:success',
+        'login:success',
+        'logout:success',
+      ]),
+    );
     const dump = JSON.stringify(rows);
     expect(dump).not.toContain(PASSWORD);
     expect(dump).not.toContain(t.sms.lastCode());
@@ -528,15 +946,26 @@ describe('Errors and headers', () => {
 
   it('every response gets a distinct request id', async () => {
     const c = new Client(t);
-    const [a, b] = [await c.get('/api/v1/csrf-token'), await c.get('/api/v1/csrf-token')];
+    const [a, b] = [
+      await c.get('/api/v1/csrf-token'),
+      await c.get('/api/v1/csrf-token'),
+    ];
     expect(a.headers['x-request-id']).not.toBe(b.headers['x-request-id']);
   });
 
   it('CORS allows only the configured origin and never "*"', async () => {
-    const ok = await request(t.app.getHttpServer()).options('/api/v1/sessions').set('Origin', 'http://localhost:3000').set('Access-Control-Request-Method', 'POST');
-    expect(ok.headers['access-control-allow-origin']).toBe('http://localhost:3000');
+    const ok = await request(t.app.getHttpServer())
+      .options('/api/v1/sessions')
+      .set('Origin', 'http://localhost:3000')
+      .set('Access-Control-Request-Method', 'POST');
+    expect(ok.headers['access-control-allow-origin']).toBe(
+      'http://localhost:3000',
+    );
     expect(ok.headers['access-control-allow-credentials']).toBe('true');
-    const bad = await request(t.app.getHttpServer()).options('/api/v1/sessions').set('Origin', 'https://evil.example').set('Access-Control-Request-Method', 'POST');
+    const bad = await request(t.app.getHttpServer())
+      .options('/api/v1/sessions')
+      .set('Origin', 'https://evil.example')
+      .set('Access-Control-Request-Method', 'POST');
     expect(bad.headers['access-control-allow-origin']).toBeUndefined();
   });
 });

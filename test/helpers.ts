@@ -7,16 +7,30 @@ import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/app.setup.js';
 import { SMS_SENDER, type SmsSender } from '../src/auth/sms/sms-sender.js';
+import {
+  EMAIL_SENDER,
+  type EmailSender,
+  type OutgoingEmail,
+} from '../src/platform/messaging/email-sender.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 
 /** Safety: these tests write to the database, so they only run against a DB named *test*. */
 export function useTestEnvironment() {
   // Vitest does not load .env into process.env by itself. Existing variables are not overridden.
-  try { process.loadEnvFile('.env'); } catch { /* no .env file: rely on the real environment */ }
+  try {
+    process.loadEnvFile('.env');
+  } catch {
+    /* no .env file: rely on the real environment */
+  }
   const url = process.env.TEST_DATABASE_URL;
-  if (!url) throw new Error('Set TEST_DATABASE_URL to a dedicated test database (its name must contain "test").');
+  if (!url)
+    throw new Error(
+      'Set TEST_DATABASE_URL to a dedicated test database (its name must contain "test").',
+    );
   if (!/\/[^/?]*test[^/?]*(\?|$)/i.test(url)) {
-    throw new Error('Refusing to run: TEST_DATABASE_URL must point to a database whose name contains "test".');
+    throw new Error(
+      'Refusing to run: TEST_DATABASE_URL must point to a database whose name contains "test".',
+    );
   }
   process.env.DATABASE_URL = url;
   process.env.NODE_ENV = 'test';
@@ -26,11 +40,23 @@ export function useTestEnvironment() {
   process.env.ALLOWED_ORIGINS = 'http://localhost:3000';
   process.env.TRUST_PROXY = '1'; // lets each test pick its own client IP via X-Forwarded-For
   process.env.OTP_RESEND_COOLDOWN_SECONDS = '0';
+  process.env.RATE_LIMITS_DISABLED = 'true';
+  process.env.PAYMENT_PROVIDER = 'mock';
+  process.env.GOLD_FEED_PROVIDER = 'mock';
+  process.env.WORKERS_IN_PROCESS = 'false';
+  process.env.CHECKOUT_ENABLED = 'true';
+  process.env.TAX_MODE = 'zero_test';
   // The tests assume the documented defaults, so ignore any tuning from your .env.
   for (const k of [
-    'SESSION_TTL_MINUTES', 'OTP_TTL_SECONDS', 'OTP_MAX_ATTEMPTS', 'OTP_MAX_REQUESTS_PER_WINDOW',
-    'THROTTLE_WINDOW_MINUTES', 'LOGIN_MAX_FAILURES', 'LOGIN_IP_MAX_FAILURES',
-  ]) delete process.env[k];
+    'SESSION_TTL_MINUTES',
+    'OTP_TTL_SECONDS',
+    'OTP_MAX_ATTEMPTS',
+    'OTP_MAX_REQUESTS_PER_WINDOW',
+    'THROTTLE_WINDOW_MINUTES',
+    'LOGIN_MAX_FAILURES',
+    'LOGIN_IP_MAX_FAILURES',
+  ])
+    delete process.env[k];
 }
 
 export class FakeSms implements SmsSender {
@@ -45,33 +71,66 @@ export class FakeSms implements SmsSender {
   }
 }
 
+export class FakeEmail implements EmailSender {
+  sent: OutgoingEmail[] = [];
+  async send(mail: OutgoingEmail) {
+    this.sent.push(mail);
+    return { providerRef: `fake-${this.sent.length}` };
+  }
+  lastCode(to?: string): string {
+    const mail = [...this.sent].reverse().find((m) => !to || m.to === to);
+    const m = mail?.text.match(/\b(\d{6})\b/);
+    if (!m) throw new Error('No email code was sent');
+    return m[1];
+  }
+}
+
 export interface TestApp {
   app: INestApplication;
   prisma: PrismaService;
   sms: FakeSms;
+  email: FakeEmail;
   close(): Promise<void>;
 }
 
-export async function createTestApp(extra: { controllers?: any[] } = {}): Promise<TestApp> {
+export async function createTestApp(
+  extra: { controllers?: any[] } = {},
+): Promise<TestApp> {
   const sms = new FakeSms();
+  const email = new FakeEmail();
   const mod = await Test.createTestingModule({
     imports: [AppModule],
     controllers: extra.controllers ?? [],
   })
     .overrideProvider(SMS_SENDER)
     .useValue(sms)
+    .overrideProvider(EMAIL_SENDER)
+    .useValue(email)
     .compile();
-  const app = mod.createNestApplication<NestExpressApplication>();
+  const app = mod.createNestApplication<NestExpressApplication>({
+    rawBody: true,
+  });
   configureApp(app);
   await app.init();
-  return { app, prisma: app.get(PrismaService), sms, close: () => app.close() };
+  return {
+    app,
+    prisma: app.get(PrismaService),
+    sms,
+    email,
+    close: () => app.close(),
+  };
 }
 
 export const PASSWORD = 'Correct-Horse-Battery-9';
 
 export async function createStaff(
   prisma: PrismaService,
-  over: Partial<{ role: string; enabled: boolean; phone: string | null; authEpoch: number }> = {},
+  over: Partial<{
+    role: string;
+    enabled: boolean;
+    phone: string | null;
+    authEpoch: number;
+  }> = {},
 ) {
   const login = `t-${randomUUID().slice(0, 12)}`;
   const staff = await prisma.staff.create({
@@ -88,14 +147,17 @@ export async function createStaff(
 }
 
 let ipCounter = 1;
-export const uniqueIp = () => `10.${(ipCounter >> 8) & 255}.${ipCounter & 255}.${(ipCounter++ % 250) + 1}`;
+export const uniqueIp = () =>
+  `10.${(ipCounter >> 8) & 255}.${ipCounter & 255}.${(ipCounter++ % 250) + 1}`;
 
 export type Res = request.Response & { expect(status: number): Res };
 const withExpect = (res: request.Response): Res => {
   const r = res as Res;
   r.expect = (status: number) => {
     if (res.status !== status) {
-      throw new Error(`expected ${status}, got ${res.status}: ${JSON.stringify(res.body)}`);
+      throw new Error(
+        `expected ${status}, got ${res.status}: ${JSON.stringify(res.body)}`,
+      );
     }
     return r;
   };
@@ -147,9 +209,15 @@ export class Client {
     return this.t.app.getHttpServer();
   }
   /** Raw request builders for tests that need to set odd headers. Call `.send()` via run(). */
-  rawPost(path: string) { return this.prep(request(this.server()).post(path)); }
-  rawDelete(path: string) { return this.prep(request(this.server()).delete(path)); }
-  exec(r: request.Test) { return this.run(r); }
+  rawPost(path: string) {
+    return this.prep(request(this.server()).post(path));
+  }
+  rawDelete(path: string) {
+    return this.prep(request(this.server()).delete(path));
+  }
+  exec(r: request.Test) {
+    return this.run(r);
+  }
 
   get(path: string) {
     return this.run(this.prep(request(this.server()).get(path)));
@@ -161,15 +229,36 @@ export class Client {
   }
   async post(path: string, body: object, token?: string) {
     const t = token ?? (await this.csrf());
-    return this.run(this.prep(request(this.server()).post(path)).set('X-CSRFToken', t).send(body));
+    return this.run(
+      this.prep(request(this.server()).post(path))
+        .set('X-CSRFToken', t)
+        .send(body),
+    );
+  }
+  /** Any verb with extra headers (If-Match, Idempotency-Key). CSRF is added for unsafe verbs. */
+  async send(
+    method: 'post' | 'put' | 'delete' | 'get',
+    path: string,
+    body?: object,
+    headers: Record<string, string> = {},
+  ) {
+    const token = method !== 'get' ? await this.csrf() : undefined; // before prep(): it sets the cookie
+    let r = this.prep(request(this.server())[method](path));
+    if (token) r = r.set('X-CSRFToken', token);
+    for (const [k, v] of Object.entries(headers)) r = r.set(k, v);
+    return this.run(body ? r.send(body) : r);
   }
   async del(path: string, token?: string) {
     const t = token ?? (await this.csrf());
-    return this.run(this.prep(request(this.server()).delete(path)).set('X-CSRFToken', t));
+    return this.run(
+      this.prep(request(this.server()).delete(path)).set('X-CSRFToken', t),
+    );
   }
   /** Full happy path: password -> SMS -> code -> session. */
   async signIn(login: string, password = PASSWORD) {
-    (await this.post('/api/v1/sessions/otp-requests', { login, password })).expect(202);
+    (
+      await this.post('/api/v1/sessions/otp-requests', { login, password })
+    ).expect(202);
     const code = this.t.sms.lastCode();
     return this.post('/api/v1/sessions', { login, password, otp: code });
   }

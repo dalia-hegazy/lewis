@@ -8,7 +8,11 @@ import { ProblemFilter } from './common/problem.filter.js';
 import { requestIdMiddleware } from './common/request-context.js';
 import { setupSwagger } from './common/swagger.js';
 
-function flatten(errors: ValidationError[], prefix = '', out: Record<string, string> = {}) {
+function flatten(
+  errors: ValidationError[],
+  prefix = '',
+  out: Record<string, string> = {},
+) {
   for (const e of errors) {
     if (Object.keys(out).length >= 30) break;
     const key = prefix + e.property;
@@ -32,7 +36,9 @@ export function configureApp(app: NestExpressApplication): void {
   app.setGlobalPrefix('api/v1');
   app.set('trust proxy', parseTrustProxy(process.env.TRUST_PROXY));
   if (cfg.production && !process.env.TRUST_PROXY) {
-    new Logger('Config').warn('TRUST_PROXY is not set. Behind a proxy, req.ip will be wrong.');
+    new Logger('Config').warn(
+      'TRUST_PROXY is not set. Behind a proxy, req.ip will be wrong.',
+    );
   }
   app.use(requestIdMiddleware);
 
@@ -46,7 +52,12 @@ export function configureApp(app: NestExpressApplication): void {
   app.enableCors({
     origin: cfg.allowedOrigins,
     credentials: true,
-    allowedHeaders: ['Content-Type', 'X-CSRFToken', 'If-Match'],
+    allowedHeaders: [
+      'Content-Type',
+      'X-CSRFToken',
+      'If-Match',
+      'Idempotency-Key',
+    ],
     exposedHeaders: ['ETag', 'Retry-After', 'X-Request-Id'],
     maxAge: 600,
   });
@@ -54,7 +65,7 @@ export function configureApp(app: NestExpressApplication): void {
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
-      forbidNonWhitelisted: true, // design: reject undeclared write fields
+      forbidNonWhitelisted: true, 
       transform: true,
       stopAtFirstError: true,
       exceptionFactory: (errors) => Problems.validation(flatten(errors)),
