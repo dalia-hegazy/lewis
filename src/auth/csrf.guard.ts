@@ -1,4 +1,5 @@
 import {
+  applyDecorators,
   CanActivate,
   ExecutionContext,
   Inject,
@@ -6,7 +7,9 @@ import {
   SetMetadata,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { ApiExtension } from '@nestjs/swagger';
 import { Problems } from '../common/problem.js';
+import { CSRF_EXEMPT_EXTENSION } from '../common/swagger.js';
 import type { AppRequest } from '../common/request-context.js';
 import { AUTH_CONFIG, type AuthConfig } from './auth.config.js';
 import { CsrfService } from './csrf.service.js';
@@ -15,10 +18,14 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 const SKIP_KEY = 'lewis:skip-csrf';
 
 /**
- * Only for routes that carry no cookie authority: anonymous estimates (B06) and
- * provider callbacks (X11/N22), which authenticate with their own signature.
+ * Only for routes that carry no cookie authority: anonymous estimates (B06), provider callbacks
+ * (X11/N22) that authenticate with their own signature, and the development payment simulator.
  */
-export const SkipCsrf = () => SetMetadata(SKIP_KEY, true);
+export const SkipCsrf = () =>
+  applyDecorators(
+    SetMetadata(SKIP_KEY, true),
+    ApiExtension(CSRF_EXEMPT_EXTENSION, true),
+  );
 
 @Injectable()
 export class CsrfGuard implements CanActivate {
