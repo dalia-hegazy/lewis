@@ -2,6 +2,9 @@ import { ApiProperty } from '@nestjs/swagger';
 import { STAFF_ROLES, type StaffRole } from '../../common/request-context.js';
 
 export class SessionDto {
+  @ApiProperty({ example: 'admin' })
+  login!: string;
+
   @ApiProperty({ enum: STAFF_ROLES })
   role!: StaffRole;
 
