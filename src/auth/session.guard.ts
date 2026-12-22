@@ -28,7 +28,7 @@ export class StaffAuthGuard implements CanActivate {
     const staff =
       typeof token === 'string' ? await this.auth.authenticate(token) : null;
     if (!staff) {
-      if (token !== undefined) this.cookies.clearSession(res); // drop a dead cookie
+      if (token !== undefined) this.cookies.clearSession(res);
       throw Problems.unauthenticated();
     }
     req.staff = staff;
