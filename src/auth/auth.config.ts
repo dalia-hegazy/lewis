@@ -16,6 +16,7 @@ export interface AuthConfig {
   insecureDevCookies: boolean;
   allowedOrigins: string[];
   sessionCookie: string;
+  buyerCookie: string;
   csrfCookie: string;
 }
 
@@ -106,6 +107,7 @@ export function loadAuthConfig(
     insecureDevCookies,
     allowedOrigins,
     sessionCookie: insecureDevCookies ? 'staff' : '__Host-staff',
+    buyerCookie: insecureDevCookies ? 'buyer' : '__Host-buyer',
     csrfCookie: insecureDevCookies ? 'csrf' : '__Host-csrf',
   };
 }
