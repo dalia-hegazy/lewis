@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New password — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="au">
+<div class="au-w">
+<div class="au-art" aria-hidden="true"><img src="img/look3.jpg" alt="" style="object-position:74% center"><div class="au-q"><p>Almost <em>there.</em></p><span>Lewis Fine Jewelry &middot; Egypt &amp; USA</span></div></div>
+<main class="au-p">
+<div class="au-top"><a class="logo" href="index.html" aria-label="Lewis Jewelry home"><span><b>LEWIS</b><small>Fine Jewelry</small></span></a><a class="au-back" href="login.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Back to sign in</span></a></div>
+
+<div class="au-f">
+<section class="step" id="s1">
+<p class="eyebrow">Reset password</p>
+<h1>Choose a new <em>password</em></h1>
+<p class="au-sub">For the account on <b id="num"></b>.</p>
+<form class="au-form" id="f" novalidate>
+<div class="fld" id="fPw"><span><label for="pw">New password</label></span>
+<div class="pw"><input id="pw" type="password" autocomplete="new-password" aria-describedby="rules pwM" required><button type="button" aria-label="Show password" aria-pressed="false"><svg class="s" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="h" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+<ul class="rules" id="rules"><li data-r="len">8+ characters</li><li data-r="let">A letter</li><li data-r="num">A number</li></ul>
+<p class="msg" id="pwM">Your password needs all three.</p></div>
+<div class="fld" id="fPw2"><span><label for="pw2">Confirm new password</label></span>
+<div class="pw"><input id="pw2" type="password" autocomplete="new-password" aria-describedby="pw2M" required><button type="button" aria-label="Show password" aria-pressed="false"><svg class="s" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="h" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+<p class="msg" id="pw2M">Passwords don&rsquo;t match.</p><p class="good">Passwords match</p></div>
+<button class="btn solid" type="submit" id="go"><span class="spin" aria-hidden="true"></span>Save new password</button>
+</form>
+</section>
+
+<section class="step au-done" id="s2" hidden>
+<div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<p class="eyebrow">All set</p>
+<h1>Password <em>changed</em></h1>
+<p class="au-sub">Sign in with your phone number or email and your new password.</p>
+<a class="btn solid" href="login.html?reset=1" id="toIn">Sign in</a>
+</section>
+
+<section class="step au-done" id="s0" hidden>
+<p class="eyebrow">Reset password</p>
+<h1>This link has <em>expired</em></h1>
+<p class="au-sub">For your security, start again and we&rsquo;ll send you a new code.</p>
+<a class="btn solid" href="forgot.html">Start again</a>
+</section>
+</div>
+<div class="au-foot"><span>&copy; 2026 Lewis Jewelry</span><span><a href="contact.html">Need help?</a></span></div>
+</main>
+</div>
+<script src="js/auth.js"></script>
+<script>
+(function(){
+var pd=AU.pending();
+// opened directly (preview): use the sample account
+if(!pd||pd.purpose!=='reset'){if(/[?&]expired/.test(location.search)){$('#s1').hidden=true;$('#s0').hidden=false;return}pd={purpose:'reset',phone:'+201000000001',known:true,ok:true,sent:Date.now()}}
+if(!pd.ok){$('#s1').hidden=true;$('#s0').hidden=false;return}
+$('#num').textContent=AU.mask(pd.phone);
+var f=$('#f'),pw=$('#pw'),pw2=$('#pw2');
+function rules(){var r=AU.pwRules(pw.value);$$('#rules li').forEach(function(li){li.classList.toggle('ok',r[li.dataset.r])})}
+function match(){var m=pw2.value&&pw2.value===pw.value;$('#fPw2').classList.toggle('match',!!m);if(m)AU.ok($('#fPw2'))}
+pw.addEventListener('input',function(){rules();if(AU.pwOk(pw.value))AU.ok($('#fPw'));if(pw2.value)match()});
+pw2.addEventListener('input',match);
+f.addEventListener('submit',function(e){e.preventDefault();var bad=[];
+  if(!AU.pwOk(pw.value)){AU.err($('#fPw'),pw.value?'Your password needs all three.':'Create a new password.');bad.push(pw)}
+  if(!pw2.value){AU.err($('#fPw2'),'Type your new password again.');bad.push(pw2)}else if(pw2.value!==pw.value){AU.err($('#fPw2'),'Passwords don\u2019t match.');bad.push(pw2)}
+  if(bad.length){bad[0].focus();return}
+  AU.busy($('#go'),true);
+  setTimeout(function(){var u=AU.users();u.forEach(function(x){if(x.phone===pd.phone){x.pw=pw.value;x.verified=true}});AU.saveUsers(u);AU.pending(null);AU.session(null);AU.clearTries('lwTriesIn');
+    $('#s1').hidden=true;$('#s2').hidden=false;$('#toIn').focus()},700);
+});
+pw.focus();
+})();
+</script>
+</body>
+</html>

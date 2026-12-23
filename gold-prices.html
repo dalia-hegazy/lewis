@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold prices today — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<style>
+.gh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end}
+.obs{border:1px solid var(--line);border-radius:4px;background:#fff;padding:24px 26px}
+.obs-t{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.obs-t span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.obs strong{display:block;font:500 34px/1.05 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.obs .ago{margin-top:4px;font-size:13px;color:var(--muted)}
+.obs dl{margin:18px 0 0;padding-top:16px;border-top:1px solid #EFE6D6;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px}
+.obs dt{color:var(--muted)}.obs dd{margin:0;color:var(--ink)}
+.dpw{margin-top:28px;display:flex;justify-content:flex-end}
+.bd{margin-top:28px;border-top:1px solid var(--ink)}
+.bd-r{display:grid;grid-template-columns:150px minmax(0,1.2fr) repeat(2,minmax(0,1fr)) 110px 150px;align-items:center;gap:20px;padding:24px 20px;border-bottom:1px solid var(--line);transition:background .3s}
+.bd-r:not(.bd-hd):hover{background:#FDFBF8}
+.bd-hd{padding-top:14px;padding-bottom:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.bd-hd span:nth-child(n+3){text-align:right}
+.bd-k{font:500 46px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;background:linear-gradient(100deg,#7A5A12,#B8902F 45%,#D8C29A 60%,#9C7A2E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bd-u b{display:block;font-weight:500;font-size:14px}.bd-u span{display:block;margin-top:4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bd-v{text-align:right;font:500 24px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bd-v small{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.bd-v.buy{color:#4B4337;font-size:20px}.bd-v.fup{animation:fup 1.6s}.bd-v.fdn{animation:fdn 1.6s}@keyframes fup{0%,40%{color:#3F6B4E;transform:translateY(-2px)}}@keyframes fdn{0%,40%{color:#9A3B2E;transform:translateY(2px)}}
+.bd-c{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ok)}.bd-c.dn{color:var(--bad)}
+.bd-s{display:flex;justify-content:flex-end}.bd-s svg{overflow:visible}
+.bd-r.hot{background:#17130F;color:#FAF7F2;border-bottom-color:#17130F}.bd-r.hot:hover{background:#17130F}
+.bd-r.hot .bd-k{background:linear-gradient(100deg,#C2A46E,#F1E2BE 50%,#C2A46E);-webkit-background-clip:text;background-clip:text}
+.bd-r.hot .bd-u span,.bd-r.hot .bd-v small{color:#CDB98A}.bd-r.hot .bd-v.buy{color:#E8DCC4}.bd-r.hot .bd-c{color:#A9C9A1}
+.bd-tag{display:inline-block;margin-top:8px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#17130F;background:#D8C29A;padding:4px 8px}
+.bd.off .bd-v,.bd.off .bd-c{color:var(--muted)!important}
+.bd.stale .bd-v:not(.buy){color:#7A6A50}.bd.stale .bd-r.hot .bd-v:not(.buy){color:#D9CDB4}
+.bd-f{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--muted)}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ex div{padding:30px;border:1px solid var(--line);border-radius:4px;background:#FDFBF8}
+.ex h3{font-size:28px}.ex p{margin-top:10px;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.ex b{color:var(--ink);font-weight:600}
+.band{margin-top:clamp(56px,7vw,96px);padding:clamp(48px,6vw,80px) var(--pad);background:linear-gradient(115deg,#F3ECDD 0%,#EADFC8 55%,#E4D4B4 100%)}
+.band-in{max-width:1296px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.band p{margin-top:12px;color:var(--muted);font-size:16px;line-height:1.7;max-width:520px}
+.bd-v{white-space:nowrap}.bd-v small{white-space:nowrap}
+@media(min-width:1024px) and (max-width:1280px){.bd-r{grid-template-columns:110px minmax(0,1fr) repeat(2,minmax(0,1.1fr)) 90px 120px;gap:14px;padding:22px 14px}.bd-k{font-size:38px}.bd-v{font-size:20px}.bd-v.buy{font-size:17px}.bd-v small{letter-spacing:.06em;font-size:10px}}
+@media(max-width:1023px){
+ .gh{grid-template-columns:minmax(0,1fr)}.dpw{justify-content:flex-start}
+ .bd-hd{display:none}
+ .bd-r{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"k u s" "v v b" "c c c";gap:14px 16px;padding:22px 16px}
+ .bd-k{grid-area:k;font-size:40px}.bd-u{grid-area:u}.bd-s{grid-area:s}.bd-v{grid-area:v;text-align:left}.bd-v.buy{grid-area:b;text-align:right}.bd-c{grid-area:c;text-align:left}
+ .ex{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){.bd-r{grid-template-areas:"k u" "v b" "c c";grid-template-columns:auto minmax(0,1fr)}.bd-s{display:none}}
+</style>
+</head>
+<body data-page="prices">
+<main>
+<section class="ph"><div class="wrap">
+<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Gold prices</span></nav>
+<div class="gh">
+<div><p class="eyebrow">The gold market board</p><h1 class="h1">Gold prices <em>today</em></h1><p class="lead">What we sell and buy gold for, per gram, by karat. Every price on the site follows this board.</p></div>
+<div class="obs" id="obs"></div>
+</div>
++
+
+<div id="warn" style="margin-top:8px"></div>
+<div class="bd" id="bd" role="table" aria-label="Gold prices by karat"></div>
+<div class="bd-f"><span>EGP per gram (Pound: per 8 g coin). Gold value only &mdash; making charge is shown on every piece.</span><span>Sample prices for this design.</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap ex">
+<div><h3>Sell or buy?</h3><p><b>We sell</b> is what a gram costs in a new piece. <b>We buy</b> is what we pay for your gold when you sell or trade it in. The gap covers testing and refining.</p></div>
+<div><h3>What&rsquo;s not included</h3><p>These are gold-only prices. A piece also has a fixed <b>making charge</b> and sometimes <b>extras</b> like stones. Each product page shows all three.</p></div>
+<div><h3>How fresh is it?</h3><p>The board refreshes <b>every minute</b> from the market. If the feed stops and the rate gets more than <b>15 minutes</b> old we mark it <b>out of date</b>, and the store confirms the price before you pay.</p></div>
+</div></section>
+
+<section class="band"><div class="band-in">
+<div><p class="eyebrow">Plan your budget</p><h2 class="h2">What can your budget <em>buy?</em></h2><p>Enter an amount and see the grams of gold it reaches at today&rsquo;s rate, and the pieces in range.</p></div>
+<div class="row"><a class="btn solid" href="calculator.html">Open the calculator</a><a class="btn" href="tel:+201117999070">Sell your gold &middot; call us</a></div>
+</div></section>
+</main>
+<script src="js/lewis.js"></script>
+<script>
+(function(){
+function spark(v,dn){var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),w=120,h=34,pts=v.map(function(x,i){return (i*w/(v.length-1)).toFixed(1)+','+(h-(x-mn)/(mx-mn||1)*h).toFixed(1)}).join(' ');var c=dn?'#9A3B2E':'#B8902F';return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+w+'" cy="'+pts.split(' ').pop().split(',')[1]+'" r="3" fill="'+c+'"/></svg>'}
+function render(){
+  var st=LW.state(),ob=LW.observedAt(),off=st==='off';
+  $('#obs').innerHTML='<div class="obs-t"><span>Last update</span><span class="fr '+st+'">'+LW.STATE_TXT[st]+'</span></div>'
+   +(off?'<strong>No rate right now</strong><p class="ago">The rate feed is not answering. Showing no prices is safer than old ones.</p>':'<strong>'+LW.dayhm(ob)+'</strong><p class="ago">Refreshes every minute &middot; next in <b id="nx">60</b>s</p>')
+   +'<dl><dt>Source</dt><dd>'+LW.RATES.source+'</dd><dt>Basis</dt><dd>'+LW.RATES.basis+'</dd><dt>Updates</dt><dd>Every minute, during market hours</dd></dl>';
+  $('#warn').innerHTML=st==='fresh'?'':'<div class="banner'+(off?' bad':'')+'" style="margin-top:20px"><span class="bi">!</span><div>'+(off?'<b>Prices are unavailable right now.</b> We hide them rather than show old numbers. Call the store for today&rsquo;s price.':'<b>These prices are out of date</b> (observed '+LW.ago(ob)+'). Product prices are shown as estimates until the next update. The store confirms the price before you pay.')+'</div><a class="btn sm" href="tel:'+LW.PHONE+'">Call the store</a></div>';
+  var bd=$('#bd');bd.className='bd'+(st!=='fresh'?' '+st:'');
+  bd.innerHTML='<div class="bd-r bd-hd" role="row"><span role="columnheader">Karat</span><span role="columnheader">Purity &amp; use</span><span role="columnheader">We sell</span><span role="columnheader">We buy</span><span role="columnheader">Today</span><span role="columnheader">7 days</span></div>'
+   +LW.RATES.list.map(function(r){var dn=r.ch<0;return '<div class="bd-r'+(r.hot?' hot':'')+'" role="row"><div role="cell"><div class="bd-k">'+r.k+'</div>'+(r.hot?'<span class="bd-tag">Most bought</span>':'')+'</div>'
+     +'<div class="bd-u" role="cell"><b>'+r.p+'</b><span>'+r.use+'</span></div>'
+     +'<div class="bd-v'+fl(r)+'" role="cell">'+(off?'&mdash;':'EGP '+LW.f(r.sell))+'<small>We sell &middot; per '+(r.coin?'coin':'gram')+'</small></div>'
+     +'<div class="bd-v buy'+fl(r)+'" role="cell">'+(off?'&mdash;':'EGP '+LW.f(r.buy))+'<small>We buy &middot; per '+(r.coin?'coin':'gram')+'</small></div>'
+     +'<div class="bd-c'+(dn?' dn':'')+'" role="cell">'+(off?'&mdash;':(dn?'&#9660; ':'&#9650; ')+Math.abs(r.ch)+' today')+'</div>'
+     +'<div class="bd-s" role="cell">'+(off?'':spark(r.wk,dn))+'</div></div>'}).join('');
+}
+var flash=false;function fl(r){var d=LW.RATES.last[r.k];return flash&&d?(d<0?' fdn':' fup'):''}
+document.addEventListener('lw:rates',function(){flash=true;render();flash=false;nx=60});
+var nx=60;setInterval(function(){nx=Math.max(0,nx-1);var e=$('#nx');if(e)e.textContent=nx},1000);
+render();
+})();
+</script>
+</body>
+</html>

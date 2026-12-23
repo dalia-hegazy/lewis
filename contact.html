@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit &amp; contact — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<style>
+.qk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.qk a{display:flex;align-items:center;gap:18px;padding:24px 26px;border:1px solid var(--line);border-radius:4px;background:#fff;transition:border-color .3s,box-shadow .3s,background .3s}
+.qk a:hover{border-color:#C9A13F;box-shadow:0 14px 30px rgba(23,19,15,.07)}
+.qk a.main{background:var(--ink);color:#FAF6EE;border-color:var(--ink)}.qk a.main:hover{background:#2A2318}
+.qk .ci{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid #D8C29A;color:var(--bronze)}
+.qk a.main .ci{border-color:#5A4A2A;color:var(--gl)}
+.qk b{display:block;font:500 24px/1.1 'Cormorant Garamond',serif}
+.qk span{display:block;margin-top:4px;font-size:13px;color:var(--muted)}.qk a.main span{color:#CDB98A}
+.qk em{margin-left:auto;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}.qk a.main em{color:var(--gl)}
+.st{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.map{position:relative;min-height:420px;background:#EFE7D6;overflow:hidden}
+.map svg.m{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:54%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.map .pin span{background:var(--ink);color:#FAF6EE;padding:8px 12px;border-radius:3px;font-size:12px;letter-spacing:.06em;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.map .pin i{width:14px;height:14px;margin-top:6px;border-radius:50%;background:#B8902F;box-shadow:0 0 0 6px rgba(184,144,47,.25),0 0 0 14px rgba(184,144,47,.12)}
+.map .ml{position:absolute;left:16px;bottom:16px;padding:6px 10px;background:rgba(250,246,238,.92);border-radius:3px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sd{padding:clamp(28px,3.5vw,44px)}
+.sd h2{font-size:clamp(34px,3.4vw,46px);line-height:1.05}
+.sd .open{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--ok)}
+.sd .open::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.sd .open.cl{color:var(--bad)}
+.sd dl{margin:24px 0 0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px 18px;font-size:14.5px;line-height:1.6}
+.sd dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.sd dd{margin:0}.sd dd a{color:var(--gd);font-weight:600}
+.sd .row{margin-top:28px}
+.cpy{border:0;background:none;padding:0;margin-left:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.us{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.us div{padding:28px;border:1px solid var(--line);border-radius:4px;background:#FDFBF8;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.us h3{font-size:28px;color:var(--ink);margin-bottom:6px}.us a{color:var(--gd);font-weight:600}
+.iq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.iq-f{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:4px;background:#fff}
+.iq-f .full{grid-column:1/-1}
+.skp{display:none;margin-top:10px;align-items:center;gap:14px;padding:10px;border:1px solid #E3D5BF;border-radius:4px;background:#FDFBF8}
+.skp.on{display:flex}.skp img{width:54px;height:66px;object-fit:cover;border-radius:3px}
+.skp b{display:block;font:500 19px 'Cormorant Garamond',serif}.skp span{font-size:12.5px;color:var(--muted)}
+.skp a{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}
+.rd{display:flex;gap:10px;flex-wrap:wrap}
+.rd label{flex:1;min-width:130px;display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:3px;cursor:pointer;font-size:14px}
+.rd input{accent-color:#17130F}
+.rd label:has(input:checked){border-color:var(--ink);background:#FAF6EE}
+.iq-ok{text-align:center;padding:clamp(40px,5vw,64px) 24px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.iq-ok .ic{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:#F1F7F2;color:var(--ok);border:1px solid #9DBFA6}
+.iq-ok h3{font-size:36px}.iq-ok p{max-width:420px;margin:10px auto 0;color:var(--muted);line-height:1.7}
+.iq-ok code{display:inline-block;margin-top:16px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}
+.iq-side p{margin-top:16px;color:var(--muted);font-size:15.5px;line-height:1.75}
+.iq-side ul{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
+.iq-side li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;color:#3A332B}
+.iq-side li b{font:500 20px/1 'Cormorant Garamond',serif;color:var(--gd);width:26px}
+@media(max-width:1023px){.qk,.st,.us,.iq{grid-template-columns:minmax(0,1fr)}.map{min-height:260px}.qk em{display:none}}
+@media(max-width:560px){.iq-f{grid-template-columns:minmax(0,1fr)}.sd dl{grid-template-columns:minmax(0,1fr);gap:4px}.sd dd{margin-bottom:12px}}
+</style>
+</head>
+<body data-page="contact">
+<main>
+<section class="ph"><div class="wrap">
+<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Visit &amp; contact</span></nav>
+<p class="eyebrow">We&rsquo;re here to help</p><h1 class="h1">Visit &amp; <em>contact</em></h1>
+<p class="lead">Ask about a piece, today&rsquo;s price or your size. The fastest way is a call to the store.</p>
+<div class="qk">
+<a class="main" href="tel:+201117999070"><span class="ci" id="icP"></span><div><b>Call the store</b><span>0111 799 9070</span></div><em>Call</em></a>
+<a href="https://wa.me/201115577707" target="_blank" rel="noopener"><span class="ci" id="icW"></span><div><b>WhatsApp</b><span>0111 557 7707</span></div><em>Chat</em></a>
+<a href="mailto:lewisjewelryegypt@gmail.com"><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><div><b>Email</b><span>lewisjewelryegypt@gmail.com</span></div><em>Write</em></a>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div style="margin-bottom:32px"><p class="eyebrow">Our stores</p><h2 class="h2">Find a <em>Lewis</em> store</h2></div>
+<div class="st">
+<div class="map" aria-label="Map of Lewis New Cairo">
+<svg class="m" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="420" fill="#EFE7D6"/><g fill="#E6DCC6"><rect x="30" y="40" width="150" height="90" rx="4"/><rect x="210" y="30" width="120" height="120" rx="4"/><rect x="360" y="50" width="200" height="80" rx="4"/><rect x="40" y="170" width="120" height="140" rx="4"/><rect x="380" y="170" width="180" height="120" rx="4"/><rect x="60" y="340" width="220" height="60" rx="4"/><rect x="320" y="320" width="120" height="80" rx="4"/></g><path d="M0 155H600M195 0V420M355 0V420M0 312H600" stroke="#FBF7EF" stroke-width="16"/><path d="M0 250C150 230 260 280 600 200" stroke="#FBF7EF" stroke-width="24" fill="none"/><path d="M0 250C150 230 260 280 600 200" stroke="#E3CF9F" stroke-width="2" fill="none" stroke-dasharray="10 8"/><rect x="250" y="170" width="90" height="70" rx="6" fill="#D8C29A" opacity=".55"/></svg>
+<div class="pin"><span>Lewis &middot; Rock Gold Mall</span><i></i></div>
+<span class="ml">Map preview &middot; live map in build</span>
+</div>
+<div class="sd">
+<p class="eyebrow">Egypt &middot; Flagship</p><h2>Lewis New Cairo</h2><span class="open" id="open"></span>
+<dl>
+<dt>Address</dt><dd id="addr">E109, Rock Gold Mall, New Cairo 1, Cairo Governorate 11865</dd>
+<dt>Phone</dt><dd><a href="tel:+201117999070">0111 799 9070</a><br><a href="tel:+201115577707">0111 557 7707</a></dd>
+<dt>Hours</dt><dd>Daily, 11:00 &ndash; 23:00 <span class="sample">Sample</span></dd>
+<dt>In store</dt><dd>Free sizing and fitting &middot; gold buy-back &middot; cleaning <span class="sample">Sample</span></dd>
+</dl>
+<div class="row"><a class="btn solid" href="tel:+201117999070">Call the store</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rock+Gold+Mall+New+Cairo" target="_blank" rel="noopener">Get directions</a></div>
+<p style="margin-top:14px;font-size:13px;color:var(--muted)">Address <button class="cpy" type="button" data-copy="E109, Rock Gold Mall, New Cairo 1, Cairo Governorate 11865">Copy</button></p>
+</div>
+</div>
+<div class="us">
+<div><p class="eyebrow">USA</p><h3>Franklin, TN</h3><p>[ADDRESS]<br>[PHONE] &middot; [HOURS]</p><p style="margin-top:12px"><a href="https://www.facebook.com/people/Lewis-Jewelry-USA/61574107234950/" target="_blank" rel="noopener">Lewis Jewelry USA &rarr;</a></p></div>
+<div><p class="eyebrow">USA</p><h3>Mt Juliet, TN</h3><p>[ADDRESS]<br>[PHONE] &middot; [HOURS]</p><p style="margin-top:12px"><a href="https://www.facebook.com/people/Lewis-Jewelry-USA/61574107234950/" target="_blank" rel="noopener">Lewis Jewelry USA &rarr;</a></p></div>
+</div>
+</div></section>
+
+<section class="sec" id="ask"><div class="wrap iq">
+<div class="iq-side"><p class="eyebrow">Ask about a piece</p><h2 class="h2">Send us a <em>question</em></h2>
+<p>Paste the SKU from any product page and we&rsquo;ll check stock, today&rsquo;s price and sizes for you.</p>
+<ul><li><b>1</b>Copy the SKU from the product page</li><li><b>2</b>Tell us how to reach you</li><li><b>3</b>We call or message you back within store hours</li></ul></div>
+<div id="iqBox">
+<form class="iq-f" id="iq" novalidate>
+<label class="fld"><span>Your name</span><input name="n" autocomplete="name" required><em class="msg">Please add your name.</em></label>
+<label class="fld"><span>Mobile number</span><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="01x xxxx xxxx" required><em class="msg">Enter an 11-digit mobile number.</em></label>
+<label class="fld full"><span>SKU <i style="font-style:normal;letter-spacing:0;text-transform:none">(optional)</i></span><input name="s" id="sku" placeholder="e.g. LW-R21-0045" autocomplete="off" style="font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase"><em class="msg">We couldn&rsquo;t find this SKU. Check it, or leave it empty.</em><div class="skp" id="skp"></div></label>
+<label class="fld full"><span>Topic</span><select name="t" class="sel" style="width:100%;min-height:52px;font-size:15px"><option>Is it in stock?</option><option>Today&rsquo;s price</option><option>Sizing</option><option>Custom or made-to-order</option><option>Selling my gold</option><option>Something else</option></select></label>
+<div class="fld full"><span>Reply by</span><div class="rd"><label><input type="radio" name="r" value="call" checked>Phone call</label><label><input type="radio" name="r" value="wa">WhatsApp</label></div></div>
+<label class="fld full"><span>Message</span><textarea name="m" placeholder="Tell us what you&rsquo;re looking for"></textarea></label>
+<div class="full row" style="align-items:center;justify-content:space-between"><p style="font-size:12.5px;color:var(--muted);max-width:340px">We only use your number to answer this question.</p><button class="btn solid" type="submit">Send question</button></div>
+</form>
+</div>
+</div></section>
+</main>
+<script src="js/lewis.js"></script>
+<script>
+(function(){
+$('#icP').innerHTML=LW.IC.phone;$('#icW').innerHTML=LW.IC.wa;
+var h=new Date().getHours(),op=h>=11&&h<23,o=$('#open');o.textContent=op?'Open now \u00b7 until 23:00':'Closed \u00b7 opens 11:00';o.classList.toggle('cl',!op);
+var sk=$('#sku'),skp=$('#skp');
+function look(){var v=sk.value.trim(),p=LW.bySku(v),f=sk.closest('.fld');f.classList.remove('err');
+  if(p){skp.innerHTML='<img src="'+LW.img(p.img[0])+'" alt=""><div><b>'+p.name+'</b><span>'+p.k+' &middot; '+p.w.toFixed(1)+' g &middot; EGP '+LW.f(p.price)+' &middot; '+LW.AV[p.av]+'</span></div><a href="product.html?sku='+p.sku+'">View</a>';skp.classList.add('on')}else skp.classList.remove('on');return !v||!!p}
+sk.addEventListener('input',look);sk.addEventListener('blur',function(){if(!look())sk.closest('.fld').classList.add('err')});
+var q=new URLSearchParams(location.search).get('sku');if(q){sk.value=q;look()}
+$('#iq').addEventListener('submit',function(e){e.preventDefault();var fm=this,ok=true;
+  var n=fm.n,p=fm.p;[[n,n.value.trim().length>1],[p,/^01[0125]\d{8}$/.test(p.value.replace(/\D/g,''))],[sk,look()]].forEach(function(x){x[0].closest('.fld').classList.toggle('err',!x[1]);if(!x[1])ok=false});
+  if(!ok){var f=fm.querySelector('.fld.err input');if(f)f.focus();return}
+  var ref='LQ-'+String(Date.now()).slice(-6),by=fm.r.value==='wa'?'on WhatsApp':'by phone';
+  $('#iqBox').innerHTML='<div class="iq-ok" role="status"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Thank you, '+n.value.trim().split(' ')[0].replace(/[<>&"]/g,'')+'</h3><p>We&rsquo;ll reply '+by+' within store hours. Keep this reference if you call us.</p><code>'+ref+'</code><div class="row" style="justify-content:center;margin-top:26px"><a class="btn" href="products.html">Keep browsing</a></div></div>'});
+})();
+</script>
+</body>
+</html>

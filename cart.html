@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping bag — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<style>
+.ph{padding-top:clamp(20px,2.2vw,32px)}
+.ph .bc{margin-bottom:12px}
+.ph .h1{font-size:clamp(38px,3.8vw,54px)}
+.bg-sub{margin-top:10px;font-size:14px;color:var(--muted)}
+.bag{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,3vw,48px);align-items:start;max-width:calc(1296px + 2 * var(--pad));margin:0 auto;padding:clamp(18px,2vw,26px) var(--pad) clamp(64px,7vw,96px)}
+.bag-in{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* line cards */
+.ln{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:6px;transition:opacity .35s,border-color .2s}
+.ln:hover{border-color:#D9C9A8}
+.ln-img{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--beige)}
+.ln-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ln-img:hover img{transform:scale(1.04)}
+.ln-b{display:flex;flex-direction:column;min-width:0}
+.ln-t{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.ln h3{font-size:23px;line-height:1.2;font-weight:500}
+.ln h3 a:hover{color:var(--gd)}
+.ln-s{margin-top:6px;font-size:13.5px;color:var(--muted)}.ln-s .k{color:var(--gd);font-weight:600}
+.ln-pr{text-align:right;white-space:nowrap}
+.ln-pr b{display:block;font:600 16px/1.3 Inter,sans-serif;color:var(--gd);font-variant-numeric:lining-nums tabular-nums}
+.ln-pr small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.ln-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
+.ln .pc-sku{border:0;background:none;padding:0;font-size:10.5px;color:var(--muted)}
+.ln .pc-sku:hover{background:none;color:var(--gd)}
+.ln-f{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.ln-q{display:flex;align-items:center;gap:12px}
+.ln-a{display:flex;gap:4px 20px;flex-wrap:wrap}
+.ln-a button{display:inline-flex;align-items:center;gap:6px;min-height:32px;background:none;border:0;padding:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;border-bottom:1px solid transparent}
+.ln-a button:hover{color:var(--ink);border-bottom-color:#C2A46E}
+.ln-a svg{width:15px;height:15px}
+
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:#fff;height:40px}
+.qty button{width:38px;height:100%;border:0;background:none;font-size:17px;color:var(--ink);display:grid;place-items:center}
+.qty button:hover:not([disabled]){color:var(--gd);background:var(--ivory)}
+.qty button[disabled]{color:#CFC6B5;cursor:not-allowed}
+.qty input{width:40px;height:100%;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font:500 14.5px Inter,sans-serif;color:var(--ink);background:none;-moz-appearance:textfield}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.qty-n{font-size:12px;color:var(--muted);line-height:1.4}
+.ln.gone{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border:1px dashed #D9CBAE;border-radius:6px;background:rgba(255,255,255,.5);font-size:14px;color:var(--muted)}
+.ln.gone b{color:var(--ink);font-weight:500}
+
+.bg-more{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px}
+.bg-help{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted)}
+.bg-help a{color:var(--ink);border-bottom:1px solid #C2A46E;padding-bottom:2px}
+
+/* summary */
+.sum{position:sticky;top:calc(var(--hdr) + 24px);background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+.sum h2{font-size:28px;line-height:1.1;font-weight:500}
+.rt-l{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)}
+.rt-l i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(63,107,78,.18)}
+.rt-l.stale i{background:var(--warn);box-shadow:0 0 0 3px rgba(154,106,31,.18)}
+.rt-l.off i{background:var(--bad);box-shadow:0 0 0 3px rgba(154,59,46,.18)}
+.sm-l{margin-top:20px;padding-top:6px;border-top:1px solid #EFE6D6}
+.sm-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;font-size:14px;color:#3A332B}
+.sm-r b{font-weight:500;color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.sm-r.sub{padding-top:0;font-size:12.5px;color:var(--muted)}
+.sm-r.dim b{font-weight:400;color:var(--muted)}
+.sm-r.tot{margin-top:10px;padding-top:18px;border-top:1px solid #EFE6D6}
+.sm-r.tot span{font:500 22px 'Cormorant Garamond',serif;color:var(--ink)}
+.sm-r.tot b{font:600 19px Inter,sans-serif;color:var(--gd);font-variant-numeric:lining-nums tabular-nums}
+.sm-n{margin-top:6px;font-size:12px;line-height:1.6;color:var(--muted)}
+.sum .btn{width:100%;margin-top:20px;min-height:52px}
+.sum .btn+.btn{margin-top:10px}
+.sm-t{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid #EFE6D6;display:grid;gap:10px}
+.sm-t li{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.sm-t svg{flex:none;width:16px;height:16px;color:var(--bronze);margin-top:1px}
+
+/* empty */
+.bg-empty{padding:clamp(18px,2vw,26px) var(--pad) 0}
+.bg-empty .state{padding:clamp(32px,4vw,52px) 24px}
+.bg-empty .state .ic svg{width:30px;height:30px}
+.bg-sug{padding-bottom:clamp(64px,7vw,96px)}
+.bg-sug .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+
+/* mobile checkout bar */
+.mbar,.mbar[hidden]{display:none!important}
+@media(max-width:1023px){
+ .bag{grid-template-columns:1fr}
+ .sum{position:static}
+}
+@media(max-width:767px){
+ .ln{grid-template-columns:92px minmax(0,1fr);gap:14px;padding:14px}
+ .ln h3{font-size:20px}
+ .ln-s{font-size:12.5px}
+ .ln-pr b{font-size:15px}
+ .ln-t{gap:10px}
+ .ln-f{padding-top:12px}
+ .ln-a{gap:2px 16px}
+ .bg-more{flex-direction:column;align-items:flex-start}
+ .sum{padding:22px}
+ .mbar:not([hidden]){display:flex!important}
+ .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;gap:14px;padding:12px var(--pad);background:rgba(250,246,238,.97);border-top:1px solid var(--line);box-shadow:0 -10px 24px rgba(23,19,15,.06);backdrop-filter:blur(6px)}
+ .mbar div{flex:1;min-width:0}.mbar span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+ .mbar b{display:block;font:600 17px/1.3 Inter,sans-serif;color:var(--gd)}
+ .mbar .btn{min-height:48px;padding:0 22px}
+ body.has-bar{padding-bottom:76px}
+ .toast{bottom:92px}
+ .bg-sug .sh{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:400px){.ln-f{flex-direction:column;align-items:flex-start;gap:8px}.ln-a{flex-wrap:nowrap;gap:16px}.ln-a button{font-size:10px;letter-spacing:.1em;white-space:nowrap}.ln-a svg{display:none}}
+</style>
+</head>
+<body data-page="bag">
+<main>
+<section class="ph"><div class="wrap">
+<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shopping bag</span></nav>
+<h1 class="h1">Your <em>bag</em></h1>
+<p class="bg-sub" id="bgSub" aria-live="polite"></p>
+</div></section>
+<div id="bgBody"></div>
+</main>
+<div class="mbar" id="mbar" hidden><div><span>Estimated total</span><b id="mbT"></b></div><a class="btn solid" href="checkout.html">Checkout</a></div>
+
+<script src="js/lewis.js"></script>
+<script>
+(function(){
+var IC_BAG='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
+var IC_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var IC_OK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>';
+var IC_RING='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 4h6l-1.5 4h-3z"/></svg>';
+var IC_TRUCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>';
+
+
+var removed=null; // {key,qty,idx,name}
+
+// group stored entries ("SKU" or "SKU|size") into lines, keeping first-added order
+function lines(){var b=LW.load('lwBag'),o=[],m={};
+  b.forEach(function(e){if(!m[e]){var pr=e.split('|'),p=LW.bySku(pr[0]);if(!p)return;m[e]={key:e,p:p,size:pr[1]||'',qty:0};o.push(m[e])}m[e].qty++});
+  return o}
+function store(ls){var a=[];ls.forEach(function(l){for(var i=0;i<l.qty;i++)a.push(l.key)});LW.save('lwBag',a);LW.badges()}
+function maxQ(p){return p.av==='low'?1:99}
+function sizeTxt(l){return l.size?(l.p.cat==='ring'?'Size '+l.size:'Bangle '+l.size):''}
+
+function lineHTML(l,i){
+  var p=l.p,mx=maxQ(p),q=Math.min(l.qty,mx),sz=sizeTxt(l);
+  var note=p.av==='low'?'One of a kind &middot; limit 1':p.av==='mto'?'Made for you in 10 days':'';
+  return '<article class="ln" data-i="'+i+'">'
+  +'<a class="ln-img" href="product.html?sku='+p.sku+'"><img src="'+LW.img(p.img[0])+'" alt="'+p.name+'"></a>'
+  +'<div class="ln-b"><div class="ln-t"><div><h3><a href="product.html?sku='+p.sku+'">'+p.name+'</a></h3>'
+  +'<p class="ln-s"><span class="k">'+p.k+'</span> &middot; '+p.w.toFixed(1)+' g'+(sz?' &middot; '+sz:'')+'</p></div>'
+  +'<div class="ln-pr"><b>EGP '+LW.f(p.price*q)+'</b>'+(q>1?'<small>EGP '+LW.f(p.price)+' each</small>':'')+'</div></div>'
+  +'<div class="ln-m"><span class="pc-av '+p.av+'">'+LW.AV[p.av]+'</span><button type="button" class="pc-sku" data-sku="'+p.sku+'" aria-label="Copy SKU '+p.sku+'" title="Copy SKU">'+p.sku+LW.IC.copy+'</button></div>'
+  +'<div class="ln-f"><div class="ln-q"><div class="qty" role="group" aria-label="Quantity for '+p.name+'"><button type="button" data-act="dec" aria-label="Decrease quantity"'+(q<=1?' disabled':'')+'>&minus;</button>'
+  +'<input type="number" inputmode="numeric" min="1" max="'+mx+'" value="'+q+'" aria-label="Quantity"'+(mx===1?' readonly':'')+'>'
+  +'<button type="button" data-act="inc" aria-label="Increase quantity"'+(p.av==='low'?' title="One of a kind, limit 1"':'')+(q>=mx?' disabled':'')+'>+</button></div>'
+  +'</div>'
+  +'<div class="ln-a"><button type="button" data-act="wish">'+LW.IC.heart+'Move to wishlist</button><button type="button" data-act="rm">'+IC_X+'Remove</button></div></div>'
+  +'</div></article>';
+
+}
+
+function render(){
+  var ls=lines(),body=$('#bgBody'),n=0;
+  // a "low" piece can only be bought once
+  var fixed=false;ls.forEach(function(l){var m=maxQ(l.p);if(l.qty>m){l.qty=m;fixed=true}n+=l.qty});if(fixed)store(ls);
+  $('#bgSub').textContent=n?n+(n===1?' piece':' pieces')+' in your bag':'';
+  var bar=$('#mbar');
+  if(!ls.length){
+    bar.hidden=true;document.body.classList.remove('has-bar');
+    var und=removed?'<div class="wrap"><div class="ln gone" role="status"><span><b>'+removed.name+'</b> was removed from your bag.</span><button class="lnk" type="button" id="undo">Undo</button></div></div>':'';
+    var sug=LW.sortList(LW.P,'best').slice(0,4);
+    body.innerHTML='<section class="bg-empty">'+und+'<div class="wrap"><div class="state"><div class="ic">'+IC_BAG+'</div><h2>Your bag is empty</h2><p>Pieces you add will wait here. Prices follow today&rsquo;s gold rate, so we confirm the total at checkout.</p><div class="row"><a class="btn solid" href="products.html">Shop all jewelry</a><a class="btn" href="collections.html">See collections</a></div></div></div></section>'
+     +'<section class="sec bg-sug"><div class="wrap"><div class="sh"><div><p class="eyebrow">Most loved</p><h2 class="h2">Best <em>sellers</em></h2></div><a class="lnk" href="products.html?sort=best">View all</a></div><div class="grid g4">'+sug.map(function(p,i){return LW.card(p,i)}).join('')+'</div></div></section>';
+    bindUndo();return;
+  }
+  var gold=0,mk=0,tot=0,mto=false;
+  ls.forEach(function(l){gold+=l.p.gold*l.qty;mk+=l.p.making*l.qty;tot+=l.p.price*l.qty;if(l.p.av==='mto')mto=true});
+  var st=LW.state(),obs=LW.observedAt();
+  var rt=st==='off'?'Gold rate unavailable right now &middot; we&rsquo;ll confirm by phone':(st==='stale'?'Gold rate out of date &middot; last ':'Live gold rate &middot; updated ')+(st==='off'?'':LW.hm(obs));
+  var und=removed?'<div class="ln gone" role="status"><span><b>'+removed.name+'</b> was removed from your bag.</span><button class="lnk" type="button" id="undo">Undo</button></div>':'';
+  var wa='Hello Lewis, I would like to reserve these pieces:\n'+ls.map(function(l){return '- '+l.p.name+' ('+l.p.sku+(l.size?', '+sizeTxt(l):'')+') x'+l.qty}).join('\n');
+  body.innerHTML='<section class="bag"><div class="bag-in">'
+   +ls.map(lineHTML).join('').replace(/(<article class="ln" data-i="(\d+)")/g,function(m0,m1,ix){return removed&&removed.idx===+ix?und+m1:m1})+(removed&&removed.idx>=ls.length?und:'')
+   +'<div class="bg-more"><a class="lnk" href="products.html">Continue shopping</a><p class="bg-help">'+LW.IC.phone+'<span>Questions about a size or a piece? <a href="tel:'+LW.PHONE+'">Call '+LW.PHONE_T+'</a></span></p></div>'
+   +'</div>'
+   +'<aside class="sum" aria-labelledby="smT"><h2 id="smT">Order summary</h2>'
+   +'<p class="rt-l '+st+'"><i></i><span>'+rt+'</span></p>'
+   +'<div class="sm-l"><div class="sm-r"><span>Subtotal &middot; '+n+(n===1?' piece':' pieces')+'</span><b>EGP '+LW.f(tot)+'</b></div>'
+   +'<div class="sm-r sub"><span>Gold '+LW.f(gold)+' + making '+LW.f(mk)+'</span></div>'
+   +'<div class="sm-r dim"><span>Delivery</span><b>At checkout</b></div></div>'
+   +'<div class="sm-r tot"><span>Estimated total</span><b>EGP '+LW.f(tot)+'</b></div>'
+   +'<p class="sm-n">The price follows the live gold rate. You get a fixed total at checkout, held for 10 minutes.'+(mto?' Made-to-order pieces are ready in about 10 days.':'')+'</p>'
+   +'<a class="btn solid" href="checkout.html">Checkout</a>'
+   +'<a class="btn" href="'+LW.waLink(wa)+'" target="_blank" rel="noopener">'+LW.IC.wa+'Reserve on WhatsApp</a>'
+   +'<ul class="sm-t"><li>'+IC_OK+'<span>Secure payment on our payment partner&rsquo;s page. We never see your card.</span></li><li>'+IC_RING+'<span>Free sizing in store after you buy.</span></li><li>'+IC_TRUCK+'<span>Insured delivery, or pick up in store.</span></li></ul>'
+   +'</aside></section>';
+  $('#mbT').textContent='EGP '+LW.f(tot);bar.hidden=false;document.body.classList.add('has-bar');
+  bindUndo();
+}
+function bindUndo(){var u=$('#undo');if(!u)return;u.onclick=function(){var b=LW.load('lwBag'),ls=lines();
+  // put the line back where it was
+  var ins=[];for(var i=0;i<removed.qty;i++)ins.push(removed.key);
+  var keys=ls.map(function(l){return l.key}),before=keys.slice(0,removed.idx),a=[];
+  ls.forEach(function(l,i){if(i===removed.idx)a=a.concat(ins);for(var j=0;j<l.qty;j++)a.push(l.key)});if(removed.idx>=ls.length)a=a.concat(ins);
+  LW.save('lwBag',a);LW.badges();removed=null;render()}}
+
+function setQty(i,q){var ls=lines(),l=ls[i];if(!l)return;q=Math.max(1,Math.min(maxQ(l.p),q|0||1));l.qty=q;store(ls);removed=null;render();
+  var inp=$('.ln[data-i="'+i+'"] input');if(inp)inp.focus()}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;var ln=b.closest('.ln'),i=+ln.dataset.i,ls=lines(),l=ls[i];if(!l)return;
+  var a=b.dataset.act;
+  if(a==='inc'){setQty(i,l.qty+1);var x=$('.ln[data-i="'+i+'"] [data-act=inc]');if(x&&!x.disabled)x.focus()}
+  else if(a==='dec'){setQty(i,l.qty-1);var y=$('.ln[data-i="'+i+'"] [data-act=dec]');if(y&&!y.disabled)y.focus()}
+  else if(a==='rm'||a==='wish'){
+    if(a==='wish'){var w=LW.load('lwWish');if(w.indexOf(l.p.sku)<0){w.push(l.p.sku);LW.save('lwWish',w)}}
+    removed={key:l.key,qty:l.qty,idx:i,name:l.p.name};ls.splice(i,1);store(ls);render();
+    if(a==='wish')LW.toast(l.p.name+' moved to your wishlist');
+    var u=$('#undo');if(u)u.focus();
+  }
+});
+document.addEventListener('change',function(e){var inp=e.target.closest('.qty input');if(!inp)return;setQty(+inp.closest('.ln').dataset.i,+inp.value)});
+document.addEventListener('lw:rates',function(){var r=$('.rt-l');if(r){var st=LW.state();r.className='rt-l '+st;r.querySelector('span').innerHTML=(st==='fresh'?'Live gold rate &middot; updated ':'Gold rate out of date &middot; last ')+LW.hm(LW.observedAt())}});
+render();
+})();
+</script>
+</body>
+</html>

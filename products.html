@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop all jewelry — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<style>
+.srch{display:flex;align-items:center;gap:12px;min-width:min(420px,100%);border-bottom:1px solid var(--ink);padding-bottom:4px}
+.srch input{flex:1;min-width:0;border:0;background:none;outline:none;padding:10px 0;font:500 24px 'Cormorant Garamond',serif;color:var(--ink)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch .x{border:0;background:none;font-size:22px;line-height:1;color:var(--muted);padding:4px 6px}
+.cl{padding-top:clamp(22px,2.4vw,32px)}
+.lc{align-self:stretch}
+.ttl{padding-bottom:22px}.ttl .bc{margin-bottom:16px}.ttl .eyebrow{margin-bottom:6px}
+#phH{font-size:clamp(38px,3.6vw,50px);line-height:1}
+.tb .srch{flex:1;min-width:200px;max-width:440px;border-bottom-color:#CDBB93;padding-bottom:0}
+.tb .srch:focus-within{border-bottom-color:var(--ink)}
+.srch input{font-size:20px;padding:9px 0}
+.tb .so{margin-left:auto}
+.tb{padding-top:62px}
+.cl-in{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 48px;align-items:start}
+.flt{position:sticky;top:calc(var(--hdr) + 24px)}
+.flt-h{display:none}
+.fg{border-top:1px solid var(--line);padding:20px 0 22px}
+.fg:last-of-type{border-bottom:1px solid var(--line)}
+.fg h3{font:500 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.ck{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:14.5px;cursor:pointer;color:#3A332B}
+.ck input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1px solid #BFA978;border-radius:3px;background:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
+.ck input:checked{background:var(--ink);border-color:var(--ink)}
+.ck input:checked::after{content:"";width:9px;height:5px;border:solid #FAF6EE;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg) translate(1px,-1px)}
+.ck em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ck.zero{opacity:.45}
+.kc{display:flex;gap:8px;flex-wrap:wrap}
+.kc button{border:1px solid #CDBB93;background:#fff;border-radius:999px;padding:9px 16px;font:500 20px/1 'Cormorant Garamond',serif;color:var(--ink);transition:.25s}
+.kc button small{font:500 11px Inter,sans-serif;color:var(--muted);margin-left:6px}
+.kc button.on{background:var(--ink);border-color:var(--ink);color:#FAF6EE}.kc button.on small{color:#CDB98A}
+.flt-help{margin-top:22px;padding:20px;background:var(--beige);border-radius:4px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.flt-help b{display:block;font:500 21px 'Cormorant Garamond',serif;color:var(--ink);margin-bottom:4px}
+.flt-help a{display:inline-block;margin-top:10px}
+.tb{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.tb .cnt{font-size:13px;color:var(--muted)}.tb .cnt b{color:var(--ink);font-weight:600}
++
+
+.ac{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ac button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px 6px 14px;font:500 12px Inter,sans-serif;color:var(--ink)}
+.ac button i{font-style:normal;font-size:15px;line-height:1;color:var(--muted)}
+.ac button:hover{border-color:#B99A68}
+.ac .clr{border:0;background:none;padding:6px 4px;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+.fbtn{display:none}
+.pg{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:56px;flex-wrap:wrap}
+.pg button{min-width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:3px;font:500 14px Inter,sans-serif;color:var(--ink);padding:0 14px}
+.pg button.on{background:var(--ink);border-color:var(--ink);color:#FAF6EE}
+.pg button:disabled{opacity:.4;cursor:default}
+.pg-t{width:100%;text-align:center;margin-top:14px;font-size:12px;color:var(--muted)}
+.st-sug{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.st-sug a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;font-size:13px}
+.st-sug a:hover{border-color:#B99A68}
+@media(max-width:1023px){
+ .cl-in{grid-template-columns:minmax(0,1fr)}
+ .flt{position:fixed;inset:0;top:auto;z-index:120;max-height:86svh;overflow:auto;background:var(--ivory);padding:22px 22px 0;border-radius:16px 16px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+ .flt.open{transform:none}
+ .flt-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.flt-h h2{font-size:30px}
+ .flt-go{position:sticky;bottom:0;background:var(--ivory);padding:14px 0 18px;margin-top:10px;display:flex;gap:10px}.flt-go .btn{flex:1}
+ .flt-help{display:none}
+ .fov{position:fixed;inset:0;z-index:110;background:rgba(10,9,7,.45);opacity:0;visibility:hidden;transition:.35s}.fov.open{opacity:1;visibility:visible}
+ .tb{display:grid;grid-template-columns:1fr 1fr;gap:0;padding-bottom:0;border-bottom:0;margin:0 calc(var(--pad)*-1) 22px}
+ .tb .fbtn,.tb .so-b{display:flex;width:100%;min-height:52px;justify-content:center;gap:8px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:500 12px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+ .tb .fbtn{border-right:1px solid var(--line)}
+ .tb .fbtn:hover{background:transparent;color:var(--ink)}
+ .tb .so{margin:0;order:2}.tb .so-b b{display:none}.tb .so-b span{color:var(--ink);font-size:12px;letter-spacing:.2em}
+ .tb .fbtn{order:1}
+ .tb .cnt{order:3;grid-column:1/-1;padding:14px var(--pad) 0}
+ .tb .ac{order:4;grid-column:1/-1;padding:10px var(--pad) 0}.tb .ac:empty{display:none}
+ .tb{padding-top:0}.ttl{padding-bottom:18px}
+ .tb .srch{order:0;grid-column:1/-1;max-width:none;margin:0 var(--pad) 18px}
+}
+@media(min-width:1024px){.flt-go{display:none}.fov{display:none}}
+</style>
+</head>
+<body data-page="shop">
+<main>
+<div data-rates></div>
+
+
+<section class="sec cl"><div class="wrap cl-in">
+<div class="fov" id="fov"></div>
+<div class="lc"><div class="ttl"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page" id="bcCur">Shop</span></nav><p class="eyebrow" id="phEye">The catalog</p><h1 class="h1" id="phH">All <em>jewelry</em></h1></div>
+<aside class="flt" id="flt" aria-label="Filters">
+<div class="flt-h"><h2>Filters</h2><button class="sg-x" type="button" id="fclose" aria-label="Close filters">&times;</button></div>
+<div class="fg"><h3>Category</h3><div id="fCat"></div></div>
+<div class="fg"><h3>Karat</h3><div class="kc" id="fK"></div></div>
+<div class="fg"><h3>Availability</h3><div id="fAv"></div></div>
+<div class="flt-go"><button class="btn" type="button" id="fclr">Clear</button><button class="btn solid" type="button" id="fdone">Show pieces</button></div>
+<div class="flt-help"><b>Can&rsquo;t find it?</b>Send us a photo or a SKU and we&rsquo;ll check every Lewis store for you.<br><a class="lnk" href="contact.html">Ask the store</a></div>
+</aside></div>
+<div>
+<div class="tb">
+<button class="btn sm fbtn" type="button" id="fopen">Filter <span id="fn"></span></button>
+<form class="srch" id="srch" role="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Search by name, karat or SKU" aria-label="Search the catalog" autocomplete="off"><button class="x" type="button" id="qx" aria-label="Clear search" hidden>&times;</button></form><p class="cnt" id="cnt" aria-live="polite"></p>
+<div class="ac" id="ac"></div>
+<div class="so" id="sort"></div>
+</div>
+<div class="grid" id="grid"></div>
+<nav class="pg" id="pg" aria-label="Pages"></nav>
+</div>
+</div></section>
+</main>
+<script src="js/lewis.js"></script>
+<script>
+(function(){
+var PER=9,u=new URLSearchParams(location.search),S={q:u.get('q')||'',cat:(u.get('cat')||'').split(',').filter(Boolean),k:u.get('k')||'',av:(u.get('av')||'').split(',').filter(Boolean),sort:u.get('sort')||'feat',page:+u.get('page')||1,wish:u.get('wish')==='1'};
+var AVK=['ok','low','mto'];
+$('#q').value=S.q;
+function match(p,q){if(!q)return true;var hay=(p.name+' '+p.sku+' '+LW.CATS[p.cat]+' '+p.cat+' '+p.k+' '+p.coll+' gold').toLowerCase();return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(t){return hay.indexOf(t.replace(/s$/,''))>=0})}
+function base(skip){return LW.P.filter(function(p){
+  if(S.wish&&!LW.isWish(p.sku))return false;
+  if(!match(p,S.q))return false;
+  if(skip!=='cat'&&S.cat.length&&S.cat.indexOf(p.cat)<0)return false;
+  if(skip!=='k'&&S.k&&p.k!==S.k)return false;
+  if(skip!=='av'&&S.av.length&&S.av.indexOf(p.av)<0)return false;
+  return true})}
+function cnt(list,key,v){return list.filter(function(p){return p[key]===v}).length}
+function facets(){
+  var lc=base('cat'),lk=base('k'),la=base('av');
+  $('#fCat').innerHTML=Object.keys(LW.CATS).map(function(c){var n=cnt(lc,'cat',c);return '<label class="ck'+(n?'':' zero')+'"><input type="checkbox" value="'+c+'"'+(S.cat.indexOf(c)>=0?' checked':'')+'>'+LW.CATS[c]+'<em>'+n+'</em></label>'}).join('');
+  $('#fK').innerHTML=['21K','18K'].map(function(k){return '<button type="button" data-k="'+k+'" class="'+(S.k===k?'on':'')+'" aria-pressed="'+(S.k===k)+'">'+k+'<small>'+cnt(lk,'k',k)+'</small></button>'}).join('');
+  $('#fAv').innerHTML=AVK.map(function(a){var n=cnt(la,'av',a);return '<label class="ck'+(n?'':' zero')+'"><input type="checkbox" value="'+a+'"'+(S.av.indexOf(a)>=0?' checked':'')+'>'+LW.AV[a]+'<em>'+n+'</em></label>'}).join('');
+}
+function sorted(l){return LW.sortList(l,S.sort,S.q)}
+function chips(){var h=[];if(S.q)h.push(['q','','\u201c'+S.q+'\u201d']);S.cat.forEach(function(c){h.push(['cat',c,LW.CATS[c]])});if(S.k)h.push(['k','',S.k]);S.av.forEach(function(a){h.push(['av',a,LW.AV[a]])});
+  var n=h.length-(S.q?1:0);$('#fn').textContent=n?'('+n+')':'';
+  $('#ac').innerHTML=h.map(function(x){return '<button type="button" data-rm="'+x[0]+'" data-v="'+x[1]+'" aria-label="Remove filter '+x[2]+'">'+x[2]+'<i>&times;</i></button>'}).join('')+(h.length>1?'<button type="button" class="clr" data-rm="all">Clear all</button>':'')}
+function sync(){var p=new URLSearchParams();if(S.q)p.set('q',S.q);if(S.cat.length)p.set('cat',S.cat.join(','));if(S.k)p.set('k',S.k);if(S.av.length)p.set('av',S.av.join(','));if(S.sort!=='feat')p.set('sort',S.sort);if(S.page>1)p.set('page',S.page);if(S.wish)p.set('wish','1');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''))}
+function head(){
+  if(S.wish){$('#phEye').textContent='Saved pieces';$('#phH').innerHTML='Your <em>wishlist</em>';$('#bcCur').textContent='Wishlist'}
+  else if(S.q){$('#phEye').textContent='Search';$('#phH').innerHTML='Results for <em>\u201c'+S.q.replace(/[<>&"]/g,'')+'\u201d</em>';$('#bcCur').textContent='Search'}
+  else{$('#phEye').textContent='The catalog';$('#phH').innerHTML='All <em>jewelry</em>';$('#bcCur').textContent='Shop'}
+  $('#qx').hidden=!S.q;document.title=($('#phH').textContent)+' \u2014 LEWIS Jewelry';
+}
+var timer;
+function render(instant){
+  facets();chips();head();sync();
+  var list=sorted(base()),pages=Math.max(1,Math.ceil(list.length/PER));if(S.page>pages)S.page=pages;
+  var from=(S.page-1)*PER,view=list.slice(from,from+PER);
+  $('#cnt').innerHTML='<b>'+list.length+'</b> '+(list.length===1?'piece':'pieces');
+  var g=$('#grid'),pg=$('#pg');
+  clearTimeout(timer);
+  if(!instant){g.innerHTML=LW.skeleton(Math.min(PER,Math.max(3,view.length)));g.setAttribute('aria-busy','true');pg.innerHTML=''}
+  timer=setTimeout(function(){
+    g.removeAttribute('aria-busy');
+    if(!list.length){
+      g.innerHTML='<div class="state" style="grid-column:1/-1"><div class="ic">'+(S.wish?LW.IC.heart:LW.IC.search)+'</div>'+(S.wish?'<h2>Nothing saved yet</h2><p>Tap the heart on any piece to keep it here, and compare later.</p><div class="row"><a class="btn solid" href="products.html">Browse the catalog</a></div>':
+        '<h2>No pieces match'+(S.q?' \u201c'+S.q.replace(/[<>&"]/g,'')+'\u201d':' these filters')+'</h2><p>Try fewer filters or another word. Or send us the SKU or a photo, and we&rsquo;ll check every store.</p><div class="row"><button class="btn solid" type="button" data-rm="all">Clear filters</button><a class="btn" href="tel:'+LW.PHONE+'">Call the store</a></div><div class="st-sug"><a href="products.html?q=ring">Rings</a><a href="products.html?q=chain">Chains</a><a href="products.html?q=bangle">Bangles</a><a href="products.html?k=21K">21K gold</a></div>')+'</div>';
+      return}
+    g.innerHTML=view.map(function(p,i){return LW.card(p,i)}).join('');
+    if(pages>1){var h='<button type="button" data-pg="'+(S.page-1)+'"'+(S.page===1?' disabled':'')+' aria-label="Previous page">&larr;</button>';for(var i=1;i<=pages;i++)h+='<button type="button" data-pg="'+i+'" class="'+(i===S.page?'on':'')+'"'+(i===S.page?' aria-current="page"':'')+'>'+i+'</button>';h+='<button type="button" data-pg="'+(S.page+1)+'"'+(S.page===pages?' disabled':'')+' aria-label="Next page">&rarr;</button>';pg.innerHTML=h+'<p class="pg-t">Showing '+(from+1)+'&ndash;'+(from+view.length)+' of '+list.length+'</p>'}else pg.innerHTML='';
+  },instant?0:380);
+}
+function reset(){S.q='';S.cat=[];S.k='';S.av=[];S.page=1;$('#q').value=''}
+document.addEventListener('change',function(e){var t=e.target;if(t.closest('#fCat')){S.cat=$$('#fCat input:checked').map(function(i){return i.value});S.page=1;render()}if(t.closest('#fAv')){S.av=$$('#fAv input:checked').map(function(i){return i.value});S.page=1;render()}});
+document.addEventListener('click',function(e){
+  var k=e.target.closest('#fK button');if(k){S.k=S.k===k.dataset.k?'':k.dataset.k;S.page=1;render();return}
+  var r=e.target.closest('[data-rm]');if(r){var w=r.dataset.rm,v=r.dataset.v;if(w==='all')reset();else if(w==='q'){S.q='';$('#q').value=''}else if(w==='k')S.k='';else S[w]=S[w].filter(function(x){return x!==v});S.page=1;render();return}
+  var p=e.target.closest('[data-pg]');if(p&&!p.disabled){S.page=+p.dataset.pg;render();scrollTo({top:$('.cl').offsetTop-80,behavior:'smooth'})}
+});
+LW.sortMenu($('#sort'),S.sort,function(k){S.sort=k;S.page=1;render()});
+var qt;$('#q').addEventListener('input',function(){clearTimeout(qt);var v=this.value;qt=setTimeout(function(){S.q=v.trim();S.page=1;render()},250)});
+$('#srch').onsubmit=function(e){e.preventDefault();S.q=$('#q').value.trim();S.page=1;render()};
+$('#qx').onclick=function(){$('#q').value='';S.q='';render();$('#q').focus()};
+var fl=$('#flt'),fo=$('#fov');function fopen(o){fl.classList.toggle('open',o);fo.classList.toggle('open',o);document.body.classList.toggle('sg-lock',o)}
+$('#fopen').onclick=function(){fopen(true)};$('#fclose').onclick=$('#fdone').onclick=fo.onclick=function(){fopen(false)};$('#fclr').onclick=function(){reset();render()};
+render(true);if(u.get('focus')==='1')setTimeout(function(){$('#q').focus()},50);
+})();
+</script>
+</body>
+</html>

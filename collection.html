@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<style>
+.ch{padding:clamp(32px,4vw,56px) var(--pad) 0}
+.ch-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ch .lead{margin-top:20px;max-width:500px;font-size:17px;line-height:1.7;color:var(--muted)}
+.ch-st{display:flex;gap:40px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.ch-st div{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ch-st b{display:block;margin-top:6px;font:500 34px/1 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:var(--ink);font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.ch-img{aspect-ratio:4/4.4;border-radius:999px 999px 4px 4px;overflow:hidden;border:1px solid var(--line);background:var(--beige);max-height:560px;justify-self:end;width:min(100%,480px)}
+.ch-img img{width:100%;height:100%;object-fit:cover;animation:chz 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes chz{from{transform:scale(1.12);opacity:.3}}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0;margin-top:clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:14px 18px;font:500 22px 'Cormorant Garamond',serif;color:var(--muted);border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}.tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs a small{font:500 11px Inter,sans-serif;margin-left:6px;color:var(--muted)}
+.fb{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;padding:22px 0 30px}
+.fb .lb{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid #CDBB93;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;font:500 12px Inter,sans-serif;letter-spacing:.06em;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#FAF6EE}
+.fb .sp{margin-left:auto;display:flex;align-items:center;gap:14px}
+.fb .cnt{font-size:13px;color:var(--muted)}.fb .cnt b{color:var(--ink)}
+.cl-help{margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cl-help a{display:block;padding:28px;border:1px solid var(--line);border-radius:4px;background:#fff;transition:border-color .3s,box-shadow .3s}
+.cl-help a:hover{border-color:#C9A13F;box-shadow:0 18px 40px rgba(23,19,15,.07)}
+.cl-help b{display:block;font:500 26px 'Cormorant Garamond',serif}.cl-help span{display:block;margin-top:6px;font-size:14px;line-height:1.6;color:var(--muted)}
+.cl-help i{display:block;margin-top:16px;font-style:normal;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gd)}
+@media(max-width:1023px){.ch-in{grid-template-columns:minmax(0,1fr)}.ch-img{order:-1;justify-self:center;width:min(100%,360px);aspect-ratio:1}.cl-help{grid-template-columns:minmax(0,1fr)}.fb .sp{margin-left:0;width:100%;justify-content:space-between}}
+</style>
+</head>
+<body data-page="collection">
+<main>
+<div data-rates></div>
+<div id="view"></div>
+</main>
+<script src="js/lewis.js"></script>
+<script>
+(function(){
+var u=new URLSearchParams(location.search),slug=u.get('c')||'rings',G=LW.GROUPS[slug],S={k:u.get('k')||'',av:u.get('av')||'',sort:u.get('sort')||'feat'};
+var tabs='<nav class="tabs" aria-label="Collections">'+Object.keys(LW.GROUPS).map(function(g){var n=LW.P.filter(function(p){return LW.GROUPS[g].c.indexOf(p.cat)>=0}).length;return '<a href="collection.html?c='+g+'"'+(g===slug?' aria-current="page"':'')+'>'+LW.GROUPS[g].n+'<small>'+n+'</small></a>'}).join('')+'</nav>';
+if(!G){
+  document.title='Collection not found \u2014 LEWIS Jewelry';
+  $('#view').innerHTML='<section class="ph"><div class="wrap"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Shop</a><span aria-hidden="true">/</span><span aria-current="page">Not found</span></nav>'
+   +'<div class="state"><div class="ic">'+LW.IC.search+'</div><h2>We couldn&rsquo;t find that collection</h2><p>It may have been renamed or retired. These are the collections we carry right now.</p><div class="row"><a class="btn solid" href="products.html">Shop all jewelry</a></div></div>'+tabs+'</div></section>';
+  return}
+var all=LW.P.filter(function(p){return G.c.indexOf(p.cat)>=0}),min=Math.min.apply(null,all.map(function(p){return p.price})),ks=all.map(function(p){return p.k}).filter(function(k,i,a){return a.indexOf(k)===i}).sort().reverse();
+document.title=G.n+' \u2014 LEWIS Jewelry';
+$('#view').innerHTML='<section class="ch"><div class="wrap"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Shop</a><span aria-hidden="true">/</span><span aria-current="page">'+G.n+'</span></nav>'
+ +'<div class="ch-in"><div><p class="eyebrow">The collection</p><h1 class="h1">'+G.n.replace(/ & (.+)$/,' &amp; <em>$1</em>').replace(/^(\w+)$/,'<em>$1</em>')+'</h1><p class="lead">'+G.d+'</p>'
+ +'<div class="ch-st"><div>Pieces<b>'+all.length+'</b></div><div>Karat<b>'+ks.join(' &middot; ')+'</b></div><div>From<b>EGP '+LW.f(min)+'</b></div></div></div>'
+ +'<div class="ch-img"><img src="'+LW.img(G.img)+'" alt="'+G.n+'"></div></div>'+tabs
+ +'<div class="fb"><span class="lb">Karat</span><div class="seg" id="sK"><button type="button" data-v="">All</button>'+ks.map(function(k){return '<button type="button" data-v="'+k+'">'+k+'</button>'}).join('')+'</div>'
+ +'<span class="lb">Availability</span><div class="seg" id="sA"><button type="button" data-v="">All</button><button type="button" data-v="ok">In stock</button><button type="button" data-v="mto">Made to order</button></div>'
+ +'<div class="sp"><p class="cnt" id="cnt" aria-live="polite"></p><div class="so" id="sort"></div></div></div>'
+ +'<div class="grid g4" id="grid"></div>'
+ +'<div class="cl-help">'+(slug==='rings'||slug==='bracelets'?'<a href="#" data-sg="'+(slug==='rings'?'ring':'bangle')+'"><b>Find your size</b><span>Measure at home with a ring or a string, in a minute.</span><i>Open size guide</i></a>':'<a href="gold-prices.html"><b>Today&rsquo;s gold prices</b><span>Every price on this page follows the live gram rate.</span><i>See prices</i></a>')
+ +'<a href="calculator.html"><b>What can my budget buy?</b><span>Enter a budget and see the grams and pieces it reaches.</span><i>Gold calculator</i></a><a href="contact.html"><b>See it in store</b><span>Try any piece at Lewis New Cairo before you decide.</span><i>Visit &amp; contact</i></a></div>'
+ +'</div></section>';
+
+function render(load){
+  $$('#sK button').forEach(function(b){b.classList.toggle('on',b.dataset.v===S.k);b.setAttribute('aria-pressed',b.dataset.v===S.k)});
+  $$('#sA button').forEach(function(b){b.classList.toggle('on',b.dataset.v===S.av);b.setAttribute('aria-pressed',b.dataset.v===S.av)});
+  var l=all.filter(function(p){return (!S.k||p.k===S.k)&&(!S.av||(S.av==='ok'?p.av!=='mto':p.av===S.av))});
+  l=LW.sortList(l,S.sort,'');
+  $('#cnt').innerHTML='<b>'+l.length+'</b> of '+all.length;
+  var p=new URLSearchParams({c:slug});if(S.k)p.set('k',S.k);if(S.av)p.set('av',S.av);if(S.sort!=='feat')p.set('sort',S.sort);history.replaceState(null,'','?'+p);
+  var g=$('#grid');if(load){g.innerHTML=LW.skeleton(4);}
+  setTimeout(function(){g.innerHTML=l.length?l.map(function(x,i){return LW.card(x,i)}).join(''):'<div class="state" style="grid-column:1/-1"><div class="ic">'+LW.IC.search+'</div><h3>Nothing here with these filters</h3><p>Every piece in '+G.n.toLowerCase()+' is shown when you clear them. Made-to-order pieces take about 10 days.</p><div class="row"><button class="btn solid" type="button" id="clr">Show all '+G.n.toLowerCase()+'</button></div></div>'},load?320:0);
+}
+document.addEventListener('click',function(e){var b=e.target.closest('#sK button,#sA button');if(b){S[b.parentNode.id==='sK'?'k':'av']=b.dataset.v;render(1)}if(e.target.closest('#clr')){S.k='';S.av='';render(1)}});
+LW.sortMenu($('#sort'),S.sort,function(k){S.sort=k;render(1)});
+render(0);
+})();
+</script>
+</body>
+</html>

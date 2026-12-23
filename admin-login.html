@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin sign in — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="au adm">
+<div class="adm-w">
+<main class="adm-c">
+<div class="adm-h"><span class="logo"><span><b>LEWIS</b><small>Fine Jewelry</small></span></span><span class="adm-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Admin</span></div>
+
+<div class="au-f">
+<section class="step" id="s1">
+<h1>Admin <em>sign in</em></h1>
+<p class="au-sub">Enter your admin phone number. We&rsquo;ll text you a one-time code.</p>
+<div class="au-msg info" id="exp" role="status" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Your session ended. Sign in again to continue.</span></div>
+<div class="au-msg bad" id="top" role="alert" hidden></div>
+<form class="au-form" id="f" novalidate>
+<div class="fld" id="fPhone"><span><label for="phone">Phone number</label></span>
+<div class="tel"><select id="cc" aria-label="Country code"><option value="20">EG +20</option><option value="1">US +1</option></select><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="010 1234 5678" aria-describedby="phoneM" required></div>
+<p class="msg" id="phoneM">Enter a valid mobile number.</p></div>
+<button class="btn solid" type="submit" id="send"><span class="spin" aria-hidden="true"></span>Send code</button>
+</form>
+<div class="au-demo"><em>Sample</em>Admin number <b>010 0000 0000</b>, code <b>123456</b>.</div>
+</section>
+
+<section class="step" id="s2" hidden>
+<h1>Enter the <em>code</em></h1>
+<p class="au-sub">If <b id="num"></b> is an admin number, a 6-digit code is on its way.</p>
+<div class="otp" id="otp" role="group" aria-label="Sign-in code" aria-describedby="om"></div>
+<p class="otp-m" id="om" role="alert"></p>
+<button class="btn solid" type="button" id="go" style="width:100%;margin-top:6px"><span class="spin" aria-hidden="true"></span>Sign in</button>
+<div class="otp-r"><button type="button" id="resend" disabled></button><button type="button" id="chg" style="letter-spacing:.06em;text-transform:none;font-size:13.5px;font-weight:400;color:var(--muted)">Change number</button></div>
+</section>
+
+<section class="step au-done" id="s3" hidden>
+<div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1>Signed <em>in</em></h1>
+<p class="au-sub">Welcome back. You&rsquo;re signed in as admin on <b id="num2"></b>.</p>
+<a class="btn solid" href="index.html">Go to the store</a>
+<button class="btn" type="button" id="out">Sign out</button>
+</section>
+</div>
+</main>
+<p class="adm-foot">Lost access to your phone? <a href="tel:+201117999070">Call the store manager</a></p>
+</div>
+<script src="js/auth.js"></script>
+<script>
+(function(){
+var cc=$('#cc'),ph=$('#phone'),top=$('#top'),K='lwTriesAdm',p='',wrong=0,MAX=5;
+function step(n){['s1','s2','s3'].forEach(function(s,i){$('#'+s).hidden=i!==n-1})}
+if(/[?&]expired/.test(location.search)){$('#exp').hidden=false;AU.session(null)}
+var ss=AU.session();if(ss&&ss.role==='admin'){$('#num2').textContent=AU.pretty(ss.phone);step(3)}
+cc.onchange=function(){ph.placeholder=cc.value==='20'?'010 1234 5678':'(212) 555-0123';ph.focus()};
+ph.addEventListener('input',function(){AU.ok($('#fPhone'))});
+function lock(){var s=AU.lockLeft(K);if(!s)return false;$('#send').disabled=true;top.innerHTML='<span>Too many tries. Wait <b id="lk"></b> before asking for a new code.</span>';top.hidden=false;
+  AU.countdown($('#lk'),s,AU.mmss,function(){$('#send').disabled=false;top.hidden=true});return true}
+$('#f').addEventListener('submit',function(e){e.preventDefault();if(lock())return;
+  p=AU.phone(cc.value,ph.value);
+  if(!p){AU.err($('#fPhone'),ph.value.trim()?(cc.value==='20'?'Enter an Egyptian mobile number, like 010 1234 5678.':'Enter a 10-digit US number.'):'Enter your phone number.');ph.focus();return}
+  AU.busy($('#send'),true);
+  setTimeout(function(){AU.busy($('#send'),false);$('#num').textContent=AU.mask(p);wrong=0;box.lock(false);box.clear();$('#om').textContent='';step(2);timer();box.focus()},700);
+});
+var box=AU.otp($('#otp'),function(){check()}),m=$('#om'),rs=$('#resend'),go=$('#go'),sent=0;
+function timer(){sent=Date.now();rs.disabled=true;AU.countdown(rs,60,function(s){return s?'Resend code in '+AU.mmss(s):'Resend code'},function(){rs.disabled=false})}
+rs.onclick=function(){wrong=0;box.lock(false);box.clear();m.style.color='var(--ok)';m.textContent='We sent a new code.';timer()};
+$('#chg').onclick=function(){clearInterval(rs._t);step(1);ph.focus()};
+function check(){var v=box.val();m.style.color='';
+  if(v.length<6){box.bad();m.textContent='Enter all 6 digits.';return}
+  if(Date.now()-sent>5*60000){box.bad();m.textContent='This code has expired. Request a new one.';return}
+  AU.busy(go,true);
+  setTimeout(function(){AU.busy(go,false);
+    if(v!==AU.CODE||AU.ADMINS.indexOf(p)<0){wrong++;AU.fail(K);
+      if(wrong>=MAX){box.lock(true);box.bad();m.textContent='Too many wrong codes. Request a new code.';clearInterval(rs._t);rs.disabled=false;rs.textContent='Resend code';rs.focus()}
+      else{box.clear();box.bad();m.textContent='That code isn\u2019t right. '+(MAX-wrong)+(MAX-wrong===1?' try':' tries')+' left.'}
+      return}
+    AU.clearTries(K);box.good();AU.session({phone:p,role:'admin'});$('#num2').textContent=AU.pretty(p);
+    setTimeout(function(){step(3)},450);
+  },600);
+}
+go.onclick=check;
+$('#out').onclick=function(){AU.session(null);ph.value='';step(1);ph.focus()};
+if(!lock()&&$('#s1').hidden===false)ph.focus();
+})();
+</script>
+</body>
+</html>

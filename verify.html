@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify your phone — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="au">
+<div class="au-w">
+<div class="au-art" aria-hidden="true"><img src="img/look4.jpg" alt=""><div class="au-q"><p>One code, <em>and you&rsquo;re in.</em></p><span>Lewis Fine Jewelry &middot; Egypt &amp; USA</span></div></div>
+<main class="au-p">
+<div class="au-top"><a class="logo" href="index.html" aria-label="Lewis Jewelry home"><span><b>LEWIS</b><small>Fine Jewelry</small></span></a><a class="au-back" id="back" href="register.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Back</span></a></div>
+
+<div class="au-f">
+<section class="step" id="s1">
+<p class="eyebrow" id="eb">Step 2 of 2</p>
+<h1 id="ttl">Verify your <em>phone</em></h1>
+<p class="au-sub">Enter the 6-digit code we sent by SMS to <b id="num"></b>.</p>
+<div class="otp" id="otp" role="group" aria-label="Verification code" aria-describedby="om"></div>
+<p class="otp-m" id="om" role="alert"></p>
+<button class="btn solid" type="button" id="go" style="width:100%;margin-top:6px"><span class="spin" aria-hidden="true"></span>Verify</button>
+<div class="otp-r"><button type="button" id="resend" disabled></button><a class="au-back" id="chg" href="register.html" style="letter-spacing:.06em;text-transform:none;font-size:13.5px"><span style="display:inline">Wrong number? <u>Change it</u></span></a></div>
+<p class="au-note" style="margin-top:14px">The code works for 5 minutes.</p>
+<div class="au-demo"><em>Sample</em>No SMS in this mockup. Use code <b>123456</b>.</div>
+</section>
+
+<section class="step au-done" id="s2" hidden>
+<div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<p class="eyebrow">Phone verified</p>
+<h1>Welcome to <em>Lewis</em></h1>
+<p class="au-sub">Your account is ready. Sign in any time with your phone number or email and your password.</p>
+<a class="btn solid" id="cont" href="index.html">Continue shopping</a>
+<a class="btn" href="products.html">Browse new pieces</a>
+</section>
+</div>
+<div class="au-foot"><span>&copy; 2026 Lewis Jewelry</span><span><a href="contact.html">Didn&rsquo;t get a code? Contact us</a></span></div>
+</main>
+</div>
+<script src="js/auth.js"></script>
+<script>
+(function(){
+var pd=AU.pending();
+// opened directly (preview): use a sample sign-up
+if(!pd||(pd.purpose!=='register'&&pd.purpose!=='reset')){pd={purpose:'register',phone:'+201012345678',email:'',pw:'Lewis2026',next:'index.html',sent:Date.now()};AU.pending(pd)}
+var reset=pd.purpose==='reset',wrong=0,MAX=5;
+$('#num').textContent=AU.mask(pd.phone);
+if(reset){document.title='Enter your code \u2014 LEWIS Jewelry';$('#eb').textContent='Reset password';$('#ttl').innerHTML='Enter your <em>code</em>';$('#back').href='forgot.html';$('#chg').href='forgot.html';$('#go').lastChild.textContent='Continue';$('#s1 .au-sub').textContent='If this account exists, we texted a 6-digit code to the phone number on file.'}
+var box=AU.otp($('#otp'),function(){check()}),m=$('#om'),rs=$('#resend'),go=$('#go');
+function timer(){rs.disabled=true;AU.countdown(rs,60,function(s){return s?'Resend code in '+AU.mmss(s):'Resend code'},function(){rs.disabled=false})}
+rs.onclick=function(){wrong=0;box.lock(false);box.clear();m.textContent='';m.style.color='var(--ok)';m.textContent=reset?'We sent a new code.':'We sent a new code to '+AU.mask(pd.phone)+'.';pd.sent=Date.now();AU.pending(pd);timer()};
+function check(){var v=box.val();m.style.color='';
+  if(v.length<6){box.bad();m.textContent='Enter all 6 digits.';return}
+  if(Date.now()-pd.sent>5*60000){box.bad();m.textContent='This code has expired. Request a new one.';rs.disabled=false;clearInterval(rs._t);rs.textContent='Resend code';return}
+  AU.busy(go,true);
+  setTimeout(function(){AU.busy(go,false);
+    if(v!==AU.CODE){wrong++;box.bad();
+      if(wrong>=MAX){box.lock(true);m.textContent='Too many wrong codes. Request a new code to try again.';clearInterval(rs._t);rs.disabled=false;rs.textContent='Resend code';rs.focus()}
+      else{m.textContent='That code isn\u2019t right. '+(MAX-wrong)+(MAX-wrong===1?' try':' tries')+' left.';box.clear();box.bad()}
+      return}
+    box.good();m.textContent='';
+    if(reset){pd.ok=true;AU.pending(pd);setTimeout(function(){location.href='reset.html'},450);return}
+    var u=AU.users().filter(function(x){return x.phone!==pd.phone});u.push({phone:pd.phone,email:pd.email,pw:pd.pw,verified:true});AU.saveUsers(u);
+    AU.session({phone:pd.phone,role:'customer'});var nx=pd.next||'index.html';AU.pending(null);
+    $('#cont').href=nx;if(nx!=='index.html')$('#cont').textContent='Continue';
+    setTimeout(function(){$('#s1').hidden=true;$('#s2').hidden=false;$('#cont').focus()},450);
+  },600);
+}
+go.onclick=check;
+timer();box.focus();
+})();
+</script>
+</body>
+</html>

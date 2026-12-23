@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEWIS Jewelry — Your Style, Our Touch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17130F;--black:#0A0907;--ivory:#FAF6EE;--beige:#F1EADB;--line:#E6DCC8;--gd:#7A5A12;--gl:#E9CF8B;--muted:#6B6256;--gold:linear-gradient(135deg,#8C6A1C,#D4AF37 50%,#F6E3A1);--hdr:122px;--pad:clamp(20px,5vw,72px)}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
+p{margin:0}a{color:inherit;text-decoration:none}button,input,select{font-family:inherit}button{cursor:pointer}img{display:block}
+:focus-visible{outline:2px solid #B8902F;outline-offset:3px}
+#progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--gold);z-index:100}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gd);font-weight:500;margin-bottom:14px}
+.h2{font-size:clamp(38px,4.6vw,60px);line-height:1.08}
+.sec{padding:clamp(72px,9vw,120px) var(--pad) 0}.wrap{max-width:1296px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--black);color:var(--gl);border-color:var(--black)}
+.btn.solid{background:var(--black);color:var(--gl);border-color:var(--black)}.btn.solid:hover{background:#2A2318}
+.btn.gold{background:linear-gradient(135deg,#C2A46E,#D8C29A 50%,#C7AA76);border-color:transparent;color:#2A2116}.btn.gold:hover{filter:brightness(1.06)}
+.headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+
+/* header */
+.top{background:var(--beige);color:var(--ink);font-size:12px;letter-spacing:.08em;height:34px;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 12px;white-space:nowrap;overflow:hidden}
+header{position:sticky;top:0;z-index:50;background:var(--black);color:var(--ivory)}
+.bar{height:88px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(12px,3vw,48px)}
+.nav{display:flex;gap:30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.nav a{position:relative;padding:6px 0}.nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gl);transition:width .35s}.nav a:hover::after{width:100%}
+.logo{display:flex;align-items:center;gap:12px;text-align:center}.logo img{height:66px;width:auto;mix-blend-mode:screen}
+.logo b{display:block;font:600 30px/1 'Cormorant Garamond',serif;letter-spacing:.18em;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#CDB98A;margin-top:6px}
+.icons{display:flex;justify-content:flex-end;gap:2px}
+.ib{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:inherit;position:relative}
+.ib:hover{background:rgba(212,175,55,.16)}
+.badge{position:absolute;top:4px;right:2px;min-width:17px;height:17px;border-radius:9px;background:var(--gl);color:var(--black);font-size:10px;font-weight:600;display:none;align-items:center;justify-content:center}
+.burger{display:none}
+#mnav{display:none;flex-direction:column;padding:8px 24px 20px;background:var(--black)}
+#mnav a{padding:12px 0;border-bottom:1px solid #2A2318;font:500 24px 'Cormorant Garamond',serif}
+#mnav.open{display:flex}
+
+.up{display:block;overflow:hidden;padding-bottom:.06em}.up>span{display:block;transform:translateY(110%);animation:rise 1.2s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+.fadein{opacity:0;animation:fade 1s forwards;animation-delay:var(--d)}
+@keyframes rise{to{transform:none}}@keyframes fade{to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.btn.light{border-color:rgba(250,246,238,.85);color:#FAF6EE}.btn.light:hover{background:#FAF6EE;color:#0A0907;border-color:#FAF6EE}
+.btn.goldb{background:linear-gradient(135deg,#C2A46E,#D8C29A 50%,#C7AA76);border-color:transparent;color:#2A2116}.btn.goldb:hover{filter:brightness(1.06);background:linear-gradient(135deg,#C2A46E,#D8C29A 50%,#C7AA76);color:#2A2116}
+.goldtxt{background:linear-gradient(100deg,#7A5A12,#B8902F 35%,#F3DFA8 50%,#B8902F 65%,#7A5A12);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+/* hero: full-screen campaign, the looks crossfade */
+.show{position:relative;height:100vh;height:100svh;min-height:680px;overflow:hidden;background:#0A0907;color:#FAF6EE}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:68% 50%;transform:scale(1.12);transition:transform 7s cubic-bezier(.2,.6,.3,1)}.slide.on img{transform:scale(1)}
+.show::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,9,7,.74),rgba(10,9,7,.22) 55%,rgba(10,9,7,0)),linear-gradient(to top,rgba(10,9,7,.6),transparent 42%)}
+.s-copy{position:absolute;left:0;bottom:0;z-index:3;max-width:860px;padding:0 max(32px,calc((100% - 1200px)/2)) clamp(48px,9vh,96px)}
+.s-copy .eyebrow{color:#E8D8C5;margin-bottom:24px}
+.s-copy h1{font-size:clamp(48px,6.6vw,96px);line-height:1;letter-spacing:-.01em;color:#FAF7F2;font-weight:500;margin-bottom:28px}
+.word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}.word span{display:inline-block;font-style:italic;font-weight:400;background:linear-gradient(100deg,#D4AF37,#F6E3A1 50%,#D4AF37)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;padding-right:.06em}
+.s-copy .lead{color:#F3EADF;font-size:18px;line-height:1.7;max-width:440px;margin-bottom:44px}
+.s-idx::before{content:"";position:absolute;z-index:-1;right:-60px;bottom:-80px;width:520px;height:320px;pointer-events:none;background:radial-gradient(closest-side,rgba(10,9,7,.6),transparent)}
+.s-idx{position:absolute;right:max(32px,calc((100% - 1200px)/2));bottom:clamp(48px,9vh,96px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ix{display:flex;align-items:center;gap:14px;padding:8px 0;border:0;background:none;color:#FAF7F2;opacity:.5;text-shadow:0 1px 14px rgba(0,0,0,.75);cursor:pointer;text-align:right;transition:opacity .5s}
+.ix:hover{opacity:.75}.ix.on{opacity:1}
+.ix i{display:block;width:18px;height:1px;background:currentColor;transition:width .8s cubic-bezier(.2,.8,.2,1)}.ix.on i{width:56px;background:#E8D8C5}
+.ix span{font:500 11px Inter,sans-serif;letter-spacing:.16em}
+.ix b{font:400 22px/1 'Cormorant Garamond',serif;letter-spacing:.01em}.ix.on b{font-style:italic;color:#E8D8C5}
+.ix small{display:block;max-width:0;overflow:hidden;white-space:nowrap;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#E8D8C5;opacity:0;transition:max-width .8s,opacity .6s}.ix.on small{max-width:160px;opacity:.8}
+.curtain{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;background:linear-gradient(120deg,#7A5A12,#C9A13F 35%,#F6E3A1 52%,#B8902F 72%,#7A5A12);clip-path:inset(0)}
+.curtain span{font:600 clamp(64px,10vw,170px)/1 'Cormorant Garamond',serif;letter-spacing:.1em;color:#0A0907}
+
+/* ticker */
+.ticker{background:var(--black);overflow:hidden;border-bottom:1px solid var(--gd)}
+.track{display:flex;width:max-content;will-change:transform}
+.grp{display:flex;align-items:center;flex:none}
+.tk{display:inline-flex;align-items:baseline;gap:14px;padding:22px 34px;font:500 clamp(26px,2.6vw,38px)/1 'Cormorant Garamond',serif;color:var(--gl);white-space:nowrap}
+.tk small{font:500 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#CDB98A}
+.dot{color:#D4AF37}
+
+/* categories */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
+.cat .box{aspect-ratio:3/4;border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--beige);border:1px solid var(--line)}
+.cat img,.fill{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.cat:hover img{transform:scale(1.06)}
+.cat .cap{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.cat h3{font-size:30px}.cat span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
+.chips a{border:1px solid var(--line);border-radius:999px;padding:11px 22px;font:500 20px 'Cormorant Garamond',serif;background:#fff;transition:.3s}
+.chips a:hover{background:var(--black);color:var(--gl);border-color:var(--black)}
+
+/* product cards */
+.pc{display:flex;flex-direction:column;min-width:0}
+.pimg{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--beige)}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.pimg .b{opacity:0}.pc:hover .pimg .b{opacity:1;transform:scale(1.05)}.pc:hover .pimg .a{transform:scale(1.05)}
+.wish{position:absolute;top:8px;right:8px;background:rgba(250,246,238,.9);color:var(--ink)}
+.wish[aria-pressed=true] svg{fill:var(--gd);stroke:var(--gd)}
+.qa{position:absolute;left:12px;right:12px;bottom:12px;min-height:46px;background:rgba(10,9,7,.92);color:var(--gl);border:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transform:translateY(130%);transition:transform .4s}
+.pc:hover .qa,.pc:focus-within .qa{transform:none}
+.pc h3{font-size:23px;line-height:1.2;margin-top:14px;text-align:center}
+.spec{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:6px}
+.price{font-weight:600;color:var(--gd);text-align:center;margin-top:8px;font-size:15px}
+
+/* story */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:center}
+.story-img{aspect-ratio:6/7;overflow:hidden;border-radius:4px;position:relative;background:var(--beige)}
+.story-img img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;object-position:36% 30%;transform:translateY(var(--py,0))}
+.points{list-style:none;padding:0;margin:32px 0 40px}
+.points li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.points li:last-child{border-bottom:1px solid var(--line)}.points b{font:600 22px 'Cormorant Garamond',serif;color:var(--ink)}
+
+/* arrivals: pinned horizontal scroll */
+.rail-pin{position:relative;margin-top:clamp(72px,9vw,120px);background:var(--beige)}
+.rail-stage{--cw:clamp(230px,calc((100vh - var(--hdr) - 320px)*.8),330px);--side:max(var(--pad),calc((100vw - 1296px)/2));position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));min-height:580px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;padding:0 var(--side);margin-bottom:28px}
+.count{font:500 24px 'Cormorant Garamond',serif}.count em{font-style:normal;color:var(--gd)}
+.rail-track{display:flex;gap:26px;width:max-content;padding:0 var(--side);will-change:transform}
+.rail-track .pc{width:var(--cw)}
+.rail-bar{height:2px;background:#DCCFB4;margin:28px var(--side) 0}.rail-bar i{display:block;height:100%;width:0;background:var(--gold)}
+
+/* calculator */
+.calc{background:var(--black);color:var(--ivory);border:1px solid var(--gd);border-radius:6px;padding:clamp(28px,5vw,64px)}
+.calc h2{color:var(--gl)}
+.calc label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#CDB98A;margin-bottom:10px}
+.calc input,.calc select{width:100%;min-height:54px;background:#16130E;border:1px solid #4A3D1E;color:var(--ivory);padding:0 16px;font-size:18px}
+.fields{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:28px}
+.out{text-align:center}.out strong{display:block;font:500 clamp(56px,7vw,104px)/1 'Cormorant Garamond',serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* whatsapp, visit, footer */
+main:has(>.wa:last-child)+footer{margin-top:0}.wa{margin-top:clamp(72px,9vw,120px);background:var(--beige);text-align:center;padding:clamp(64px,8vw,104px) var(--pad)}
+.visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vc{border:1px solid var(--line);background:#fff;border-radius:4px;padding:32px;display:flex;flex-direction:column;gap:12px;line-height:1.7;font-size:15px;color:var(--muted)}
+.vc h3{font-size:28px;color:var(--ink)}.vc a{color:var(--gd);font-weight:600}
+footer{background:var(--black);color:#D8CDB4;margin-top:clamp(72px,9vw,120px)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:48px;max-width:1296px;margin:0 auto;padding:72px var(--pad) 48px;font-size:14px;line-height:2.1}
+.foot h4{font-size:22px;color:var(--gl);margin-bottom:14px}.foot a:hover{color:var(--gl)}
+.foot img{width:150px;mix-blend-mode:screen;margin-bottom:12px}
+.legal{border-top:1px solid #2A2318;text-align:center;font-size:12px;padding:20px}
+
+.reveal{opacity:0;transform:translateY(42px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.reveal .cat .box,.reveal .pimg,.reveal .story-img{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.reveal.in .cat .box,.reveal.in .pimg,.reveal.in .story-img{clip-path:inset(0)}
+.g4>:nth-child(4n+2) .box,.g4>:nth-child(4n+2) .pimg{transition-delay:.1s}.g4>:nth-child(4n+3) .box,.g4>:nth-child(4n+3) .pimg{transition-delay:.2s}.g4>:nth-child(4n+4) .box,.g4>:nth-child(4n+4) .pimg{transition-delay:.3s}
+.g4>:nth-child(n+5) .pimg{transition-delay:.45s}
+.reveal .cat img,.reveal .story-img img{scale:1.18;transition:scale 1.8s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}.reveal.in .cat img,.reveal.in .story-img img{scale:1}
+
+@media(max-width:1023px){
+ .slide img{object-position:70% 40%}
+ :root{--hdr:110px}
+ .nav{display:none}.burger{display:inline-flex}.bar{height:76px}.logo img{height:46px}.logo b{font-size:22px;letter-spacing:.3em;padding-left:.3em}.logo small{font-size:8px;margin-top:4px}
+ .s-copy .eyebrow{font-size:10px;letter-spacing:.16em}.show{height:100vh;height:100svh;min-height:600px}.s-copy{padding:0 24px 120px}.s-copy h1{font-size:48px}.s-copy .lead{display:none}.s-idx{left:24px;right:24px;bottom:30px;flex-direction:row;justify-content:flex-start;gap:18px}.ix{gap:10px;padding:6px 0}.ix b,.ix small{display:none}.ix.on i{width:40px}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .split,.visit{grid-template-columns:1fr;gap:32px}
+ .rail-pin{height:auto!important}.rail-stage{position:static;height:auto;min-height:0;padding:56px 0}
+ .rail-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory}.rail-track .pc{flex:0 0 250px;width:250px;scroll-snap-align:start}.rail-bar{display:none}
+ .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){.intro .eyebrow{font-size:10px;letter-spacing:.18em}.foot,.fields{grid-template-columns:1fr}.top .hide-s,.icons .hide-s{display:none}.logo{gap:6px}.logo b{font-size:20px;letter-spacing:.26em;padding-left:.26em}.ib{width:36px}}
+@media(hover:none){.qa{transform:none}}
+@media(min-width:1024px){.nav{white-space:nowrap}}
+@media(min-width:1024px) and (max-width:1340px){.nav{gap:15px;font-size:10.5px;letter-spacing:.06em}}@media(min-width:1024px) and (max-width:1180px){.nav{gap:12px;letter-spacing:.03em}.logo b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+/* shop the look: v4 photo with gold points, v5 list on the left */
+.stl{position:relative;margin-top:clamp(72px,9vw,120px);height:calc(100vh - var(--hdr));min-height:640px;max-height:980px;overflow:hidden;background:#EFE9DC}
+.stl-img{position:absolute;inset:0}
+.stl-img img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;scale:1.12;transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
+.stl.in .stl-img img{scale:1}
+.stl-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(239,233,220,.96),rgba(239,233,220,.72) 36%,rgba(239,233,220,0) 60%)}
+.stl-copy{position:absolute;inset:0;z-index:3;display:flex;align-items:center;padding:0 max(32px,calc((100% - 1200px)/2));pointer-events:none}
+.stl-copy>div{max-width:560px;pointer-events:auto}
+.stl-copy h2{font-size:clamp(42px,5vw,72px);line-height:1.04}.stl-copy h2 em{font-weight:400;color:var(--gd)}
+.stl-copy .lead{margin-top:20px;color:var(--muted);font-size:17px;line-height:1.7;max-width:460px}
+.stl .spot{position:absolute;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;background:none;opacity:0}
+.stl.in .spot{animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d)}
+.spot::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#FFF8E6;box-shadow:0 0 0 2px #C9A13F,0 2px 8px rgba(0,0,0,.3);transition:background .3s}
+.spot::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,248,230,.95);animation:pulse 2.4s ease-out infinite}
+.spot:hover,.spot.on{z-index:6}.spot:hover::before,.spot.on::before{background:#D4AF37}
+.tip{position:absolute;right:calc(100% + 12px);top:50%;width:220px;display:block;text-align:left;background:rgba(250,246,238,.97);border:1px solid var(--line);border-radius:4px;padding:16px 18px;box-shadow:0 18px 40px rgba(23,19,15,.14);color:var(--ink);cursor:default;opacity:0;visibility:hidden;transform:translate(10px,-50%);transition:opacity .35s,transform .35s,visibility .35s}
+.tip::after{content:"";position:absolute;left:100%;top:50%;width:12px;height:1px;background:#C9A13F}
+.spot:hover .tip,.spot:focus-visible .tip,.spot.on .tip{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.tip b{display:block;font:500 22px/1.15 'Cormorant Garamond',serif}.tip small{display:block;margin-top:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tip strong{display:block;margin-top:10px;color:var(--gd);font-size:15px}
+.look{margin:30px 0 28px;max-width:440px;border-top:1px solid rgba(23,19,15,.16)}
+.look-h{display:flex;justify-content:space-between;padding:14px 0 6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gd)}
+.lk{position:relative;display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;width:100%;padding:9px 0;border:0;border-bottom:1px solid rgba(23,19,15,.1);background:none;text-align:left;font:500 20px 'Cormorant Garamond',serif;color:var(--muted);cursor:pointer;transition:color .3s,padding .3s}
+.lk span{font:500 11px Inter,sans-serif;letter-spacing:.1em;color:var(--gd)}.lk em{font:500 12px Inter,sans-serif;font-style:normal;color:var(--muted)}
+.lk.on,.lk:hover{color:var(--ink);padding-left:8px}
+.lk::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:#C9A13F}
+.lk.on::after{width:100%;transition:width 3.4s linear}.look.paused .lk.on::after{transition:none}
+.look-t{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.look-t strong{font-size:15px;letter-spacing:0;color:var(--gd)}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(.45);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@media(max-width:1023px){
+ .stl{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
+ .stl-img{position:relative;height:460px}.stl-img img{object-position:85% 30%}.stl-veil{display:none}
+ .stl-copy{position:relative;inset:auto;padding:36px 24px 48px}.tip{width:190px}
+}/* reviews */
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.rv figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:4px;padding:36px 32px;background:#FDFBF8;display:flex;flex-direction:column;gap:20px;opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s}
+.reveal.in .rv figure{opacity:1;transform:none}.reveal.in .rv figure:nth-child(2){transition-delay:.12s}.reveal.in .rv figure:nth-child(3){transition-delay:.24s}
+.rv figure:hover{border-color:#C9A13F;box-shadow:0 18px 40px rgba(23,19,15,.08)}
+.rv .stars{display:flex;gap:4px;color:#B99A68;font-size:17px;letter-spacing:2px}
+.rv blockquote{margin:0;font:400 25px/1.4 'Cormorant Garamond',serif;color:var(--ink)}
+.rv figcaption{margin-top:auto;padding-top:20px;border-top:1px solid #EFE4D6;font-size:14px;color:var(--muted)}.rv figcaption b{color:var(--ink);font-weight:600}
+@media(max-width:1023px){.rv{grid-template-columns:1fr;gap:18px}.rv figure{padding:28px 24px}.rv blockquote{font-size:22px}}/* gold prices by karat */
+.gp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.gp-note{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gp-note i{width:8px;height:8px;border-radius:50%;background:#C2A46E;box-shadow:0 0 0 0 rgba(194,164,110,.6);animation:gpdot 2.4s infinite}
+@keyframes gpdot{70%{box-shadow:0 0 0 10px rgba(194,164,110,0)}100%{box-shadow:0 0 0 0 rgba(194,164,110,0)}}
+.gp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gp-c{position:relative;padding:34px 28px 30px;border-left:1px solid var(--line);transition:background .4s}
+.gp-c:first-child{border-left:0}.gp-c:hover{background:#FDFBF8}
+.gp-c.hot{background:#17130F;color:#FAF7F2}.gp-c.hot:hover{background:#17130F}
+.gp-k{font:500 clamp(42px,3.8vw,58px)/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;letter-spacing:.01em;background:linear-gradient(100deg,#7A5A12,#B8902F 45%,#D8C29A 60%,#9C7A2E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gp-c.hot .gp-k{background:linear-gradient(100deg,#C2A46E,#F1E2BE 50%,#C2A46E);-webkit-background-clip:text;background-clip:text}
+.gp-p{margin-top:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.gp-c.hot .gp-p{color:#CDB98A}
+.gp-v{margin-top:26px;font:500 24px/1 Inter,sans-serif;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}.gp-v b{font-weight:400;font-size:13px;letter-spacing:.08em;margin-right:6px;color:var(--muted)}.gp-c.hot .gp-v b{color:#CDB98A}.gp-v small{display:block;margin-bottom:6px;font:500 11px Inter,sans-serif;letter-spacing:.16em;color:var(--muted)}.gp-c.hot .gp-v small{color:#CDB98A}
+.gp-d{margin-top:14px;font-size:12px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#4E7A4A}.gp-d.dn{color:#9A4A3A}.gp-d span{color:var(--muted);letter-spacing:.02em}.gp-c.hot .gp-d span{color:#CDB98A}.gp-note b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.gp-n{display:inline-block;transition:color .6s}.gp-n.up{animation:gpup 1.6s}.gp-n.dn{animation:gpdn 1.6s}
+@keyframes gpup{0%,40%{color:#4E7A4A;transform:translateY(-2px)}100%{transform:none}}@keyframes gpdn{0%,40%{color:#9A4A3A;transform:translateY(2px)}100%{transform:none}}.gp-c.hot .gp-d{color:#A9C9A1}
+.gp-tag{position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#17130F;background:#D8C29A;padding:5px 9px}
+.gp-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--muted)}
+.gp-foot a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #C2A46E;padding-bottom:4px}
+.reveal .gp-c{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1),background .4s}
+.reveal.in .gp-c{opacity:1;transform:none}.reveal.in .gp-c:nth-child(2){transition-delay:.08s}.reveal.in .gp-c:nth-child(3){transition-delay:.16s}.reveal.in .gp-c:nth-child(4){transition-delay:.24s}.reveal.in .gp-c:nth-child(5){transition-delay:.32s}
+@media(max-width:1023px){.gp{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.gp-c{border-left:0;padding:24px 18px;background:var(--ivory)}.gp-c.hot{grid-column:1/-1;order:-1}.gp-v{font-size:21px}.gp-head{margin-bottom:28px}}/* size guide drawer */
+.sg-hint{margin-top:34px;text-align:center;font-size:14px;color:var(--muted)}
+.sg-link{border:0;background:none;padding:0 0 3px;font:500 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #C2A46E;cursor:pointer;margin-left:10px}
+.sg-link:hover{color:var(--gd)}
+.stl .sg-link{margin-left:26px;vertical-align:middle}
+.sg-ov{position:fixed;inset:0;z-index:200;background:rgba(10,9,7,.5);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.sg-ov.open{opacity:1;visibility:visible}
+.sg{position:fixed;top:0;right:0;bottom:0;z-index:201;width:min(540px,100%);background:var(--ivory);color:var(--ink);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:-30px 0 60px rgba(10,9,7,.18)}
+.sg.open{transform:none}
+.sg-top{display:flex;justify-content:space-between;align-items:flex-start;padding:30px 34px 0}
+.sg-top h2{font-size:38px;line-height:1.05}
+.sg-x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px;line-height:1;color:var(--ink);cursor:pointer}.sg-x:hover{background:var(--ink);color:var(--ivory)}
+.sg-tabs{display:flex;gap:28px;padding:22px 34px 0;border-bottom:1px solid var(--line)}
+.sg-tab{border:0;background:none;padding:0 0 14px;margin-bottom:-1px;font:500 12px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent;cursor:pointer}
+.sg-tab.on{color:var(--ink);border-color:var(--ink)}
+.sg-body{flex:1;overflow-y:auto;padding:8px 34px 34px;overscroll-behavior:contain}
+.sg-pane[hidden]{display:none}
+.sg-m{border-bottom:1px solid var(--line)}
+.sg-m>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.sg-m>button span{font:500 22px/1.2 'Cormorant Garamond',serif}.sg-m>button small{display:block;margin-top:4px;font:400 13px Inter,sans-serif;color:var(--muted)}
+.sg-m>button i{font-style:normal;font-size:20px;color:var(--gd);transition:transform .4s}.sg-m.open>button i{transform:rotate(45deg)}
+.sg-in{display:none;padding:0 0 26px}.sg-m.open .sg-in{display:block}
+.sg-step{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 14px}
+.sg-step b{color:var(--ink);font-weight:600}
+.sg-stage{position:relative;height:240px;border:1px solid var(--line);border-radius:6px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.sg-card{width:calc(var(--cw)*1px);aspect-ratio:85.6/53.98;border-radius:8px;border:1.5px dashed #C2A46E;background:rgba(216,194,154,.14);display:grid;place-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}
+.sg-card.tall{aspect-ratio:53.98/85.6;align-self:start;margin-top:20px}.sg-circle{width:calc(var(--cd)*1px);aspect-ratio:1;border-radius:50%;border:2px solid #B8902F;background:radial-gradient(circle,rgba(216,194,154,.18),transparent 70%);box-shadow:0 0 0 1px rgba(184,144,47,.25)}
+.sg-range{width:100%;margin:18px 0 6px;accent-color:#9C7A2E}
+.sg-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.sg-btn{border:1px solid var(--ink);background:var(--ink);color:var(--ivory);padding:12px 20px;font:500 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.sg-btn.ghost{background:none;color:var(--ink)}
+.sg-res{margin-top:16px;padding:16px 18px;background:#17130F;color:#FAF7F2;border-radius:4px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sg-res small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#CDB98A}
+.sg-res strong{font:500 30px/1 'Cormorant Garamond',serif;color:#E9D7AE;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.sg-res span{font-size:13px;color:#CDB98A}
+.sg-field{display:flex;align-items:center;border:1px solid var(--line);background:#fff;margin-top:6px}
+.sg-field input{flex:1;min-width:0;border:0;background:none;padding:14px 16px;font:500 18px Inter,sans-serif;color:var(--ink);outline:none}
+.sg-field span{padding:0 16px;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.sg-draw{display:flex;gap:10px;margin:0 0 18px}
+.sg-draw div{flex:1;border:1px solid var(--line);background:#fff;border-radius:4px;padding:14px 10px;text-align:center;font-size:12px;line-height:1.5;color:var(--muted)}
+.sg-draw svg{display:block;margin:0 auto 8px;height:46px}
+.sg-tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.sg-tbl th{text-align:left;font:500 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--line)}
+.sg-tbl td{padding:11px 8px;border-bottom:1px solid #EFE6D6}
+.sg-tbl tr.hit td{background:#17130F;color:#FAF7F2}.sg-tbl tr.hit td:first-child{color:#E9D7AE}
+.sg-tip{margin-top:16px;font-size:13px;line-height:1.7;color:var(--muted)}
+.sg-help{margin-top:30px;padding:24px;background:var(--beige);border-radius:4px}
+.sg-help h3{font-size:26px}.sg-help p{margin:8px 0 18px;font-size:14px;line-height:1.7;color:var(--muted)}
+.sg-help .sg-row{justify-content:flex-start}
+.sg-help a{text-decoration:none}
+body.sg-lock{overflow:hidden}
+@media(max-width:700px){
+ .sg{top:auto;left:0;width:100%;height:90vh;height:90svh;border-radius:16px 16px 0 0;transform:translateY(100%)}
+ .sg::before{content:"";position:absolute;top:10px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#D9CDB6}
+ .sg-top{padding:28px 22px 0}.sg-top h2{font-size:32px}.sg-tabs{padding:18px 22px 0}.sg-body{padding:4px 22px 28px}
+ .stl .sg-link{margin:18px 0 0;display:inline-block}
+}.sg-ib em{position:absolute;top:calc(100% + 6px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font:500 10px Inter,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;background:var(--ivory);color:var(--ink);padding:6px 9px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.sg-ib:hover em,.sg-ib:focus-visible em{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1024px){.sg-ib{width:auto;gap:8px;padding:0 14px 0 10px;margin-right:6px;border-radius:999px;border:1px solid rgba(216,194,154,.35)}.sg-ib em{position:static;transform:none;opacity:1;background:none;color:inherit;padding:0;font-size:11px;letter-spacing:.14em}.sg-ib:hover em{transform:none}.sg-ib:hover{border-color:#D8C29A;background:rgba(216,194,154,.12)}}
+.pc-size{display:block;margin:8px auto 0;border:0;background:none;padding:0 0 2px;font:500 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid #D8C29A;cursor:pointer}
+.pc-size:hover{color:var(--gd)}@media(min-width:1024px) and (max-width:1340px){.sg-ib{width:44px;padding:0;margin-right:0;border-color:transparent}.sg-ib em{display:none}}
+/* v14 header: clear over the hero, frosted ivory after it */
+header{position:fixed;left:0;right:0;top:0;background:transparent;color:#FAF6EE;transition:background .45s,color .45s,box-shadow .45s,border-color .45s;border-bottom:1px solid transparent}
+header::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(10,9,7,.55),rgba(10,9,7,0));transition:opacity .45s}
+.bar{max-width:1400px;margin:0 auto}
+.logo{flex-direction:column;gap:0;line-height:1}
+.logo b{font:500 30px/1 'Cormorant Garamond',serif;letter-spacing:.34em;padding-left:.34em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.logo small{font-size:9px;letter-spacing:.42em;padding-left:.42em;margin-top:6px;color:#E8D8C5;transition:color .45s}
+.nav{font-size:13px}
+.nav a::after{background:#D8C29A}
+.ib:hover{background:rgba(250,246,238,.12)}
+.badge{background:#FAF6EE;color:#17130F}
+header.solid{background:rgba(250,246,238,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);border-bottom-color:#E8D8C5}
+header.solid::before{opacity:0}
+header.solid .logo small{color:#7D6236}
+header.solid .nav a::after{background:#B99A68}
+header.solid .ib:hover{background:rgba(23,19,15,.06)}
+header.solid .badge{background:#49382F;color:#FAF7F2}
+header.solid .sg-ib{border-color:var(--line)}
+header.solid .sg-ib:hover{border-color:#B99A68;background:rgba(185,154,104,.1)}
+header.solid #mnav{background:transparent}
+header.solid #mnav a{border-bottom-color:var(--line)}/* v14 calculator: light editorial */
+.gc{margin-top:clamp(72px,9vw,120px);padding:clamp(64px,8vw,110px) var(--pad);background:linear-gradient(115deg,#F3ECDD 0%,#EADFC8 55%,#E4D4B4 100%);position:relative;overflow:hidden}
+.gc::after{content:"";position:absolute;right:-12vw;top:-18vw;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);pointer-events:none}
+.gc-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
+.gc h2 em{font-style:italic;color:#9C7A2E}
+.gc-lab{display:block;margin:40px 0 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.gc-r .gc-lab:first-child{margin-top:8px}
+.gc-amt{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #BFA978;padding-bottom:8px}
+.gc-amt span{font-size:13px;letter-spacing:.16em;color:var(--muted)}
+.gc-amt input{flex:1;min-width:0;border:0;background:none;outline:none;padding:0;font:500 clamp(44px,5vw,64px)/1 'Cormorant Garamond',serif;color:var(--ink);font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;-moz-appearance:textfield}
+.gc-amt input::-webkit-outer-spin-button,.gc-amt input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.gc-rng{-webkit-appearance:none;appearance:none;width:100%;height:2px;margin:26px 0 0;background:linear-gradient(90deg,#9C7A2E var(--f,10%),#CDBB93 var(--f,10%));outline:none}
+.gc-rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#FAF6EE;border:1px solid #9C7A2E;box-shadow:0 2px 8px rgba(60,40,10,.18);cursor:grab}
+.gc-rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#FAF6EE;border:1px solid #9C7A2E;cursor:grab}
+.gc-chips{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.gc-chips button{border:1px solid #CDBB93;background:rgba(250,246,238,.5);border-radius:999px;padding:8px 16px;font:500 12px Inter,sans-serif;letter-spacing:.1em;color:var(--ink);transition:background .25s,border-color .25s}
+.gc-chips button:hover{border-color:#9C7A2E}.gc-chips button.on{background:var(--ink);border-color:var(--ink);color:#FAF6EE}
+.gc-k{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #CDBB93;border-radius:4px;overflow:hidden}
+.gc-k button{border:0;border-left:1px solid #CDBB93;background:rgba(250,246,238,.45);padding:14px 8px;font:500 24px/1 'Cormorant Garamond',serif;color:var(--ink);transition:background .3s,color .3s}
+.gc-k button:first-child{border-left:0}
+.gc-k small{display:block;margin-top:6px;font:500 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gc-k button.on{background:#FAF6EE;box-shadow:inset 0 -2px 0 #9C7A2E}
+.gc-r{background:rgba(250,246,238,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:clamp(28px,4vw,48px);box-shadow:0 30px 60px -30px rgba(80,55,15,.25)}
+.gc-big{display:flex;align-items:baseline;gap:10px;line-height:.9}
+.gc-big strong{font:500 clamp(84px,10vw,140px)/.9 'Cormorant Garamond',serif;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1;letter-spacing:-.02em}
+.gc-big span{font:italic 500 40px 'Cormorant Garamond',serif;color:#9C7A2E}
+.gc-sub{margin-top:14px;font-size:14px;color:var(--muted)}.gc-sub b{color:var(--ink);font-weight:600}
+.gc-bar{margin-top:22px;height:4px;border-radius:4px;background:#E6DCC8;overflow:hidden}
+.gc-bar i{display:block;height:100%;width:10%;border-radius:4px;background:linear-gradient(90deg,#B8902F,#E2C987);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.gc-fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gc-p{display:block;color:inherit;text-decoration:none}
+.gc-p div{aspect-ratio:1;border-radius:4px;overflow:hidden;background:#EFE6D4}
+.gc-p img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gc-p:hover img{transform:scale(1.05)}
+.gc-p b{display:block;margin-top:10px;font:500 17px/1.2 'Cormorant Garamond',serif}
+.gc-p span{font-size:12px;color:var(--muted)}
+.gc-none{grid-column:1/-1;font-size:14px;line-height:1.6;color:var(--muted);padding:18px 0}
+.gc-note{margin-top:24px;font-size:12px;color:var(--muted)}
+@media(max-width:1023px){.gc-in{grid-template-columns:minmax(0,1fr)}.gc-r{padding:24px 18px}.gc-big strong{font-size:76px}.gc-fit{gap:8px}.gc-p b{font-size:15px}}/* v14 footer */
+.ft{background:#EEE5D3;color:var(--ink);margin-top:clamp(72px,9vw,120px);overflow:hidden;position:relative}
+.ft-in{max-width:1296px;margin:0 auto;padding:0 var(--pad)}
+.ft>.ft-in{padding-top:clamp(56px,7vw,96px)}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid #D9CBAE}
+.ft-news{flex:1 1 520px;max-width:620px}
+.ft-news h3{font-size:clamp(30px,3.2vw,44px);line-height:1.1}.ft-news h3 em{color:#9C7A2E}
+.ft-form{display:flex;align-items:center;margin-top:28px;border-bottom:1px solid var(--ink)}
+.ft-form input{flex:1;min-width:0;border:0;background:none;outline:none;padding:14px 0;font:400 16px Inter,sans-serif;color:var(--ink)}
+.ft-form input::placeholder{color:#8C8274}
+.ft-form button{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:14px 0 14px 16px;font:500 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.ft-form button svg{transition:transform .3s}.ft-form button:hover svg{transform:translateX(4px)}
+.ft-form.err{border-bottom-color:#A4452C}
+.ft-ok{margin-top:14px;font-size:14px;color:#6E5A2A}
+.ft-h{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:18px}
+.ft-soc div{display:flex;gap:10px}
+.ft-soc a{width:46px;height:46px;border-radius:50%;border:1px solid #CDBB93;display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
+.ft-soc a:hover{background:var(--ink);color:#FAF6EE;border-color:var(--ink)}
+.ft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;padding:clamp(40px,5vw,64px) 0 clamp(24px,3vw,40px)}
+.ft-cols a{display:block;width:fit-content;padding:6px 0;font-size:15px;color:#3A332B;position:relative}
+.ft-cols a::after{content:"";position:absolute;left:0;bottom:4px;height:1px;width:0;background:#9C7A2E;transition:width .35s}
+.ft-cols a:hover{color:var(--ink)}.ft-cols a:hover::after{width:100%}
+.ft-mark{font:500 clamp(110px,24vw,380px)/.78 'Cormorant Garamond',serif;letter-spacing:.12em;padding-left:.12em;text-align:center;color:transparent;-webkit-text-stroke:1px #CDBB93;background:linear-gradient(180deg,#E3D5B8,rgba(227,213,184,0));-webkit-background-clip:text;background-clip:text;margin-bottom:-.12em;user-select:none;white-space:nowrap}
+.ft-legal{position:relative;z-index:1;background:#E5D9C1;font-size:12px;color:var(--muted)}
+.ft-legal .ft-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.ft-lk{display:flex;gap:22px;align-items:center}.ft-lk a:hover,.ft-up:hover{color:var(--ink)}
+.ft-cur{padding:6px 12px;border:1px solid #CDBB93;border-radius:999px;letter-spacing:.08em}
+.ft-up{display:inline-flex;align-items:center;gap:8px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+@media(max-width:1023px){.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.ft-cols a{font-size:14px;overflow-wrap:anywhere;max-width:100%}.ft-news{flex-basis:100%}}
+@media(max-width:560px){.ft-legal .ft-in{flex-direction:column;align-items:flex-start;gap:12px}.ft-form button span{display:none}}/* card specs */
+.pc-basis{text-align:center;margin-top:3px;font-size:11.5px;color:var(--muted);letter-spacing:.01em}
+.pc-basis b{font-weight:500;color:#6F5B3E}
+.pc-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin-top:9px}
+.pc-av{display:inline-flex;align-items:center;gap:6px;font:500 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3F6B4E}
+.pc-av::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
+.pc-av.mto{color:#9A6A1F}.pc-av.low{color:#9A3B2E}
+.pc-sku{display:inline-flex;align-items:center;gap:5px;border:1px solid #E3D5BF;background:rgba(255,255,255,.55);border-radius:999px;padding:4px 9px 4px 10px;font:500 10px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;color:#5E5141;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.pc-sku:hover,.pc-sku:focus-visible{border-color:#C9A75E;color:var(--gd);background:#fff}
+.pc-sku svg{flex:none;opacity:.7}
+.pc-sku.ok{border-color:#9DBFA6;color:#3F6B4E;background:#F1F7F2}
+.pc .spec .k{display:inline-block;padding:1px 6px;margin-right:2px;border:1px solid #D8C29A;border-radius:3px;color:var(--gd);font-weight:600;letter-spacing:.08em}
+@media(max-width:700px){.pc-basis{font-size:11px}.pc-meta{gap:6px 8px}.pc-sku{padding:3px 8px;font-size:9.5px}.pc-av{font-size:9.5px;letter-spacing:.1em}}</style>
+</head>
+<body>
+
+
+<header>
+<div class="bar">
+<div><button class="ib burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg></button>
+<nav class="nav" aria-label="Primary"><a href="products.html">Shop</a><a href="collections.html">Collections</a><a href="gold-prices.html">Gold prices</a><a href="calculator.html">Calculator</a><a href="contact.html">Visit</a></nav></div>
+<a class="logo" href="#" aria-label="Lewis Jewelry home"><span><b>LEWIS</b><small>Fine Jewelry</small></span></a>
+<div class="icons">
+<a class="ib hide-s" href="products.html?focus=1" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+<button class="ib sg-ib" type="button" data-sg="ring" aria-label="Size guide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6.5 8v3M10 8v2M13.5 8v3M17 8v2"/></svg><em>Size guide</em></button>
+<a class="ib" href="products.html?wish=1" aria-label="Wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg><span class="badge" id="wcount">0</span></a>
+<a class="ib hide-s" href="login.html" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></a>
+<a class="ib" href="cart.html" aria-label="Shopping bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg><span class="badge" id="bcount">0</span></a>
+</div>
+</div>
+<nav id="mnav" aria-label="Mobile"><a href="products.html">Shop</a><a href="collections.html">Collections</a><a href="gold-prices.html">Gold prices</a><a href="calculator.html">Gold calculator</a><a href="#" data-sg="ring">Size guide</a><a href="contact.html">Visit</a><a href="login.html">Sign in</a></nav>
+</header>
+<main>
+<section class="show" id="hero">
+<div class="slide" data-w="Touch." data-c="The Filigree Set" data-s="21K gold"><img data-k="pfil" alt="21K gold filigree necklace, earrings and ring on brown velvet" decoding="sync"></div>
+<div class="slide" data-w="Craft." data-c="Everyday Layers" data-s="18K gold"><img data-k="play" alt="Layered 18K gold chains and bangles on brown velvet" decoding="sync"></div>
+<div class="slide" data-w="Shine." data-c="Diamond Evening" data-s="Diamonds &amp; 18K gold"><img data-k="pdia" alt="Diamond necklace, ring and earrings on brown velvet" decoding="sync"></div>
+<div class="s-copy">
+<p class="eyebrow fadein" style="--d:1.3s">Lewis Jewelry &middot; New Cairo</p>
+<h1><span class="up"><span style="--d:1.3s">Your Style,</span></span><span class="up"><span style="--d:1.45s">Our <span class="word"><span id="sw" class="goldtxt">Touch.</span></span></span></span></h1>
+<p class="lead fadein" style="--d:1.7s">Gold and diamonds, weighed and priced in the open.</p>
+<div class="row fadein" style="--d:1.9s"><a class="btn goldb" href="#categories">Shop now</a><a class="btn light" href="#calculator">What can I buy?</a></div>
+</div>
+
+<nav class="s-idx fadein" style="--d:2s" aria-label="Collections in the hero">
+<button class="ix on" type="button" data-i="0"><i></i><span>01</span><b>The Filigree Set</b></button>
+<button class="ix" type="button" data-i="1"><i></i><span>02</span><b>Everyday Layers</b></button>
+<button class="ix" type="button" data-i="2"><i></i><span>03</span><b>Diamond Evening</b></button>
+</nav>
+
+</section>
+
+
+
+<section class="sec reveal" id="prices"><div class="wrap">
+<div class="gp-head">
+<div><p class="eyebrow">Live gold price</p><h2 class="h2">Gold prices right now</h2></div>
+<p class="gp-note"><i></i>Live &middot; updated <b id="gpt">--:--</b> &middot; refreshes every minute &middot; sample prices</p>
+</div>
+<div class="gp">
+<div class="gp-c"><div class="gp-k">24K</div><p class="gp-p">999 &middot; pure gold</p><p class="gp-v"><small>Per gram</small><b>EGP</b><span class="gp-n" data-v="4570">4,570</span></p><p class="gp-d">&#9650; 25 <span>since last minute</span></p></div>
+<div class="gp-c hot"><span class="gp-tag">Most bought</span><div class="gp-k">21K</div><p class="gp-p">875 &middot; Egyptian standard</p><p class="gp-v"><small>Per gram</small><b>EGP</b><span class="gp-n" data-v="4000">4,000</span></p><p class="gp-d">&#9650; 20 <span>since last minute</span></p></div>
+<div class="gp-c"><div class="gp-k">18K</div><p class="gp-p">750 &middot; diamond settings</p><p class="gp-v"><small>Per gram</small><b>EGP</b><span class="gp-n" data-v="3430">3,430</span></p><p class="gp-d">&#9650; 15 <span>since last minute</span></p></div>
+<div class="gp-c"><div class="gp-k">14K</div><p class="gp-p">585 &middot; everyday wear</p><p class="gp-v"><small>Per gram</small><b>EGP</b><span class="gp-n" data-v="2665">2,665</span></p><p class="gp-d dn">&#9660; 5 <span>since last minute</span></p></div>
+<div class="gp-c"><div class="gp-k">Pound</div><p class="gp-p">21K &middot; 8 g coin</p><p class="gp-v"><small>Per coin</small><b>EGP</b><span class="gp-n" data-v="32000">32,000</span></p><p class="gp-d">&#9650; 160 <span>since last minute</span></p></div>
+</div>
+<div class="gp-foot"><span>Prices are for gold value only. Making charge is shown on every piece.</span><a href="gold-prices.html">Full price board &rarr;</a></div>
+</div></section>
+
+<section class="sec reveal" id="categories"><div class="wrap">
+<div style="text-align:center;margin-bottom:52px"><p class="eyebrow">Shop by category</p><h2 class="h2">Explore our categories</h2></div>
+<div class="g4"><a class="cat" href="products.html?cat=ring"><div class="box"><img data-k="cat1" alt="Rings"></div><div class="cap"><h3>Rings</h3><span>Explore</span></div></a><a class="cat" href="products.html?cat=necklace,chain"><div class="box"><img data-k="cat2" alt="Necklaces"></div><div class="cap"><h3>Necklaces</h3><span>Explore</span></div></a><a class="cat" href="products.html?cat=earring"><div class="box"><img data-k="cat4" alt="Earrings"></div><div class="cap"><h3>Earrings</h3><span>Explore</span></div></a><a class="cat" href="products.html?cat=bracelet,bangle"><div class="box"><img data-k="cat3" alt="Bracelets"></div><div class="cap"><h3>Bracelets</h3><span>Explore</span></div></a></div>
+<div class="chips"><a href="products.html?cat=chain">Chains</a><a href="collection.html?c=sets">Sets</a><a href="products.html?q=pendant">Pendants</a><a href="collection.html?c=anklets">Anklets</a><a href="products.html?cat=bangle">Bangles</a><a href="products.html?q=charm">Charms</a><a href="products.html?q=diamond">Diamonds</a><a href="products.html?q=piercing">Piercings</a></div>
+<p class="sg-hint">Not sure of your size?<button class="sg-link" type="button" data-sg="ring">Find it in a minute</button></p>
+</div></section>
+
+<section class="stl" id="story">
+<div class="stl-img"><img data-k="hero" alt="Woman wearing a gold filigree jewellery set">
+<div class="stl-veil"></div>
+<button class="spot" type="button" data-x=".826" data-y=".375" style="--d:.5s" aria-label="Filigree drop earrings"><span class="tip"><b>Filigree drop earrings</b><small>21K &middot; 6.8 g</small><strong>EGP 27,200</strong></span></button>
+<button class="spot" type="button" data-x=".769" data-y=".625" style="--d:.65s" aria-label="Double filigree necklace"><span class="tip"><b>Double filigree necklace</b><small>21K &middot; 14.5 g</small><strong>EGP 58,000</strong></span></button>
+<button class="spot" type="button" data-x=".848" data-y=".645" style="--d:.8s" aria-label="Filigree ring"><span class="tip"><b>Filigree ring</b><small>21K &middot; 3.9 g</small><strong>EGP 15,600</strong></span></button>
+<button class="spot" type="button" data-x=".903" data-y=".895" style="--d:.95s" aria-label="Bangle pair"><span class="tip"><b>Engraved bangle pair</b><small>21K &middot; 18.0 g</small><strong>EGP 72,000</strong></span></button>
+</div>
+<div class="stl-copy"><div>
+<p class="eyebrow">The Filigree Collection</p>
+<h2>Made to be worn, <em>every day.</em></h2>
+<p class="lead">Every piece shows its karat, weight and price. Even hers.</p>
+<div class="look">
+<p class="look-h">Shop the look <span>04 pieces</span></p>
+<button class="lk" type="button" data-i="0"><span>01</span>Filigree drop earrings<em>6.8 g</em></button>
+<button class="lk" type="button" data-i="1"><span>02</span>Double filigree necklace<em>14.5 g</em></button>
+<button class="lk" type="button" data-i="2"><span>03</span>Filigree ring<em>3.9 g</em></button>
+<button class="lk" type="button" data-i="3"><span>04</span>Engraved bangle pair<em>18.0 g</em></button>
+<p class="look-t">Total &middot; 21K &middot; 43.2 g <strong>EGP 172,800</strong></p>
+</div>
+<a class="btn solid" href="#arrivals">Explore the collection</a><button class="sg-link" type="button" data-sg="ring">Find your size</button>
+</div></div>
+</section>
+
+<section class="sec reveal" id="bestsellers"><div class="wrap">
+<div class="headrow"><div><p class="eyebrow">Bestsellers</p><h2 class="h2">Curated for you</h2></div><a class="btn" href="#arrivals">Shop all</a></div>
+<div class="g4"><article class="pc"><div class="pimg"><img class="a" data-k="prod1" alt="Classic ring"><img class="b" data-k="cat1" alt=""><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Classic ring"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Classic ring</h3><p class="spec">21K · 4.5 g</p><p class="price">EGP 18,580</p><button class="pc-size" type="button" data-sg="ring">Find your size</button></article><article class="pc"><div class="pimg"><img class="a" data-k="prod2" alt="Twisted chain"><img class="b" data-k="cat5" alt=""><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Twisted chain"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Twisted chain</h3><p class="spec">21K · 4.9 g</p><p class="price">EGP 20,228</p></article><article class="pc"><div class="pimg"><img class="a" data-k="prod3" alt="Hoop earrings"><img class="b" data-k="cat4" alt=""><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Hoop earrings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Hoop earrings</h3><p class="spec">18K · 3.2 g</p><p class="price">EGP 11,496</p><button class="pc-size" type="button" data-sg="ring">Find your size</button></article><article class="pc"><div class="pimg"><img class="a" data-k="prod4" alt="Plain bangle"><img class="b" data-k="cat3" alt=""><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Plain bangle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Plain bangle</h3><p class="spec">21K · 9.0 g</p><p class="price">EGP 36,940</p><button class="pc-size" type="button" data-sg="bangle">Find your size</button></article><article class="pc"><div class="pimg"><img class="a" data-k="prod5" alt="Pendant necklace"><img class="b" data-k="cat2" alt=""><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Pendant necklace"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Pendant necklace</h3><p class="spec">18K · 2.6 g</p><p class="price">EGP 9,398</p></article><article class="pc"><div class="pimg"><img class="a" data-k="prod6" alt="Link bracelet"><img class="b" data-k="cat10" alt=""><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Link bracelet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Link bracelet</h3><p class="spec">21K · 6.2 g</p><p class="price">EGP 25,560</p></article><article class="pc"><div class="pimg"><img class="a" data-k="prod7" alt="Signet ring"><img class="b" data-k="cat1" alt=""><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Signet ring"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Signet ring</h3><p class="spec">21K · 5.2 g</p><p class="price">EGP 21,440</p><button class="pc-size" type="button" data-sg="ring">Find your size</button></article><article class="pc"><div class="pimg"><img class="a" data-k="prod8" alt="Large hoops"><img class="b" data-k="cat4" alt=""><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Large hoops"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Large hoops</h3><p class="spec">18K · 4.1 g</p><p class="price">EGP 14,653</p></article></div>
+</div></section>
+
+<section class="rail-pin" id="arrivals">
+<div class="rail-stage">
+<div class="rail-head"><div><p class="eyebrow">New arrivals</p><h2 class="h2">Just arrived</h2></div><div class="count"><em id="rc">01</em> / 08</div></div>
+<div class="rail-track"><article class="pc"><div class="pimg"><img class="a" data-k="prod9" alt="Layered necklace"><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Layered necklace"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Layered necklace</h3><p class="spec">21K · 7.8 g</p><p class="price">EGP 32,080</p></article><article class="pc"><div class="pimg"><img class="a" data-k="prod10" alt="Bangle pair"><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Bangle pair"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Bangle pair</h3><p class="spec">21K · 12.0 g</p><p class="price">EGP 49,100</p><button class="pc-size" type="button" data-sg="bangle">Find your size</button></article><article class="pc"><div class="pimg"><img class="a" data-k="cat6" alt="Coin set"><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Coin set"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Coin set</h3><p class="spec">18K · 8.4 g</p><p class="price">EGP 34,520</p></article><article class="pc"><div class="pimg"><img class="a" data-k="cat8" alt="Charm anklet"><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Charm anklet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Charm anklet</h3><p class="spec">18K · 3.6 g</p><p class="price">EGP 13,890</p></article><article class="pc"><div class="pimg"><img class="a" data-k="cat10" alt="Charm bracelet"><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Charm bracelet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Charm bracelet</h3><p class="spec">18K · 4.8 g</p><p class="price">EGP 18,610</p></article><article class="pc"><div class="pimg"><img class="a" data-k="cat7" alt="Pendant trio"><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Pendant trio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Pendant trio</h3><p class="spec">18K · 5.1 g</p><p class="price">EGP 19,850</p></article><article class="pc"><div class="pimg"><img class="a" data-k="cat9" alt="Bangle stack"><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Bangle stack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Bangle stack</h3><p class="spec">21K · 15.0 g</p><p class="price">EGP 62,400</p><button class="pc-size" type="button" data-sg="bangle">Find your size</button></article><article class="pc"><div class="pimg"><img class="a" data-k="cat5" alt="Rope chain"><button class="ib wish" aria-pressed="false" aria-label="Add to wishlist: Rope chain"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg></button><button class="qa" type="button">Add to bag</button></div><h3>Rope chain</h3><p class="spec">21K · 10.2 g</p><p class="price">EGP 42,300</p></article></div>
+<div class="rail-bar"><i id="rb"></i></div>
+</div>
+</section>
+
+<section class="gc reveal" id="calculator"><div class="wrap gc-in">
+<div class="gc-l">
+<p class="eyebrow">Gold for your money</p>
+<h2 class="h2">What can your money<br>buy in <em>gold?</em></h2>
+<label class="gc-lab" for="budget">Your budget</label>
+<div class="gc-amt"><span>EGP</span><input id="budget" type="number" inputmode="numeric" min="0" step="500" value="25000" aria-label="Your budget in EGP"></div>
+<input class="gc-rng" id="budgetR" type="range" min="5000" max="200000" step="1000" value="25000" aria-label="Budget slider">
+<div class="gc-chips" role="group" aria-label="Quick budgets"><button type="button" data-v="10000">10K</button><button type="button" data-v="25000" class="on">25K</button><button type="button" data-v="50000">50K</button><button type="button" data-v="100000">100K</button></div>
+<p class="gc-lab" style="margin-top:34px">Karat</p>
+<div class="gc-k" role="radiogroup" aria-label="Karat"><button type="button" role="radio" data-p="4570" data-k="24K" aria-checked="false">24K<small>Pure</small></button><button type="button" role="radio" data-p="4000" data-k="21K" aria-checked="true" class="on">21K<small>Most bought</small></button><button type="button" role="radio" data-p="3430" data-k="18K" aria-checked="false">18K<small>Diamonds</small></button></div>
+</div>
+<div class="gc-r" aria-live="polite">
+<p class="gc-lab">You get</p>
+<p class="gc-big"><strong id="grams">6.25</strong><span>g</span></p>
+<p class="gc-sub">of <b id="gck">21K</b> gold &middot; EGP <b id="gcp">4,000</b> per gram</p>
+<div class="gc-bar"><i id="gcbar"></i></div>
+<p class="gc-lab" style="margin-top:34px">Pieces in your range</p>
+<div class="gc-fit" id="gcfit"></div>
+<p class="gc-note">Sample prices, gold value only. Making charge is shown on every piece.</p>
+</div>
+</div></section>
+
+<section class="sec reveal" id="reviews"><div class="wrap">
+<div style="text-align:center;margin-bottom:56px"><p class="eyebrow">Reviews</p><h2 class="h2">What Our Customers Say</h2></div>
+<div class="rv">
+<figure><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>The ring is even more beautiful in person. It arrived in the loveliest packaging and I have not taken it off since.</blockquote><figcaption><b>Am&eacute;lie R.</b> &middot; Verified buyer</figcaption></figure>
+<figure><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Delicate, well made and so comfortable. The necklace is the one piece I reach for every morning.</blockquote><figcaption><b>Sofia M.</b> &middot; Verified buyer</figcaption></figure>
+<figure><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>I bought the earrings as a gift and the whole experience felt effortless, from the advice to the delivery.</blockquote><figcaption><b>Hannah L.</b> &middot; Verified buyer</figcaption></figure>
+</div>
+</div></section>
+
+<section class="sec reveal" id="visit"><div class="wrap">
+<div style="margin-bottom:40px"><p class="eyebrow">Visit us</p><h2 class="h2">Our stores</h2></div>
+<div class="visit">
+<div class="vc"><h3>New Cairo</h3><p>E109, New Cairo 1, Cairo Governorate 11865<br>Rock Gold Mall</p><p><a href="tel:+201117999070">01117999070</a><br><a href="tel:+201115577707">01115577707</a></p><a href="https://www.google.com/maps/search/?api=1&amp;query=Rock+Gold+Mall+New+Cairo" target="_blank" rel="noopener">Get directions →</a></div>
+<div class="vc"><h3>Franklin, TN</h3><p>Lewis Jewelry USA</p><p>[ADDRESS]<br>[PHONE]</p><a href="https://www.facebook.com/people/Lewis-Jewelry-USA/61574107234950/" target="_blank" rel="noopener">Lewis Jewelry USA →</a></div>
+<div class="vc"><h3>Mt Juliet, TN</h3><p>Lewis Jewelry USA</p><p>[ADDRESS]<br>[PHONE]</p><a href="https://www.facebook.com/people/Lewis-Jewelry-USA/61574107234950/" target="_blank" rel="noopener">Lewis Jewelry USA →</a></div>
+</div>
+</div></section>
+
+<section class="wa reveal">
+<p class="eyebrow">Ask us anything</p>
+<h2 class="h2">Found a piece you love?</h2>
+<p style="margin:18px auto 32px;max-width:520px;color:var(--muted);line-height:1.7">Message us on WhatsApp for availability, today's price and sizing. Or <button class="sg-link" type="button" data-sg="ring" style="margin:0;font-size:inherit;letter-spacing:0;text-transform:none">find your size yourself</button>.</p>
+<a class="btn solid" href="https://wa.me/201115577707" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</section>
+</main>
+<footer class="ft">
+<div class="ft-in">
+<div class="ft-top">
+<div class="ft-news">
+<p class="eyebrow">The Lewis list</p>
+<h3>New pieces and gold price alerts, <em>first.</em></h3>
+<form class="ft-form" id="ftForm" novalidate><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit" aria-label="Subscribe">Subscribe<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></form>
+<p class="ft-ok" id="ftOk" hidden>Thank you. You&rsquo;re on the list.</p>
+</div>
+<div class="ft-soc">
+<p class="ft-h">Follow Lewis</p>
+<div><a href="https://www.instagram.com/lewisjewelryegypt/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/lewisjewelry.eg" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.5-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H9v3h2.5V21"/></svg></a><a href="https://wa.me/201115577707" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.4-1.8-2.8-2.8l.9-1-1-2z"/></svg></a></div>
+</div>
+</div>
+<div class="ft-cols">
+<div><p class="ft-h">Shop</p><a href="collection.html?c=rings">Rings</a><a href="collection.html?c=necklaces">Necklaces</a><a href="collection.html?c=earrings">Earrings</a><a href="collection.html?c=bracelets">Bracelets &amp; bangles</a><a href="products.html?sort=new">Newest pieces</a></div>
+<div><p class="ft-h">Gold</p><a href="gold-prices.html">Today&rsquo;s gold prices</a><a href="calculator.html">Gold calculator</a><a href="collection.html?c=sets">Gold pounds &amp; coins</a><a href="#story">The Filigree Collection</a></div>
+<div><p class="ft-h">Help</p><a href="#" data-sg="ring">Size guide</a><a href="#">Delivery</a><a href="#">Returns &amp; exchange</a><a href="#">Jewelry care</a><a href="#">FAQ</a></div>
+<div><p class="ft-h">Visit &amp; contact</p><a href="contact.html">Our stores &middot; Egypt &amp; USA</a><a href="https://wa.me/201115577707" target="_blank" rel="noopener">WhatsApp 0111 557 7707</a><a href="mailto:lewisjewelryegypt@gmail.com">lewisjewelryegypt@gmail.com</a></div>
+</div>
+</div>
+<div class="ft-mark" aria-hidden="true">LEWIS</div>
+<div class="ft-legal"><div class="ft-in"><span>&copy; 2026 Lewis Jewelry. All rights reserved.</span><span class="ft-lk"><a href="#">Privacy</a><a href="#">Terms</a><span class="ft-cur">EGP &middot; English</span></span><a class="ft-up" href="#">Back to top<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg></a></div></div>
+</footer>
+<div class="sg-ov" id="sgOv"></div>
+<aside class="sg" id="sizeGuide" role="dialog" aria-modal="true" aria-labelledby="sgTitle" aria-hidden="true">
+<div class="sg-top"><div><p class="eyebrow" style="margin-bottom:8px">Size guide</p><h2 id="sgTitle">Find your size</h2></div><button class="sg-x" type="button" aria-label="Close size guide">&times;</button></div>
+<div class="sg-tabs" role="tablist"><button class="sg-tab on" type="button" role="tab" data-t="ring">Ring</button><button class="sg-tab" type="button" role="tab" data-t="bangle">Bangle</button></div>
+<div class="sg-body">
+
+<div class="sg-pane" data-p="ring">
+<div class="sg-m open"><button type="button"><div><span>Use a ring you already own</span><small>Place it on your screen and match the circle</small></div><i>+</i></button>
+<div class="sg-in">
+<div id="sgCal">
+<p class="sg-step"><b>Step 1 of 2.</b> Screens differ in size, so first <span id="sgCalTxt">hold any bank card flat on the screen and drag until the dashed box matches its width.</span></p>
+<div class="sg-stage"><div class="sg-card" id="sgCard">Bank card</div></div>
+<input class="sg-range" id="sgCardR" type="range" min="200" max="520" step="1" value="320" aria-label="Match the card width">
+<div class="sg-row"><span class="sg-step" style="margin:0">Matches my card?</span><button class="sg-btn" type="button" id="sgCalOk">Yes, next</button></div>
+</div>
+<div id="sgMeas" hidden>
+<p class="sg-step"><b>Step 2 of 2.</b> Lay your ring on the circle and drag until the circle sits exactly inside the ring.</p>
+<div class="sg-stage"><div class="sg-circle" id="sgCircle"></div></div>
+<input class="sg-range" id="sgDiaR" type="range" min="14" max="23" step="0.1" value="17.3" aria-label="Ring inner diameter">
+<div class="sg-res"><div><small>Your ring size</small><br><strong id="sgRingOut">EU 54</strong></div><span id="sgRingSub">US 7 &middot; 17.3 mm</span></div>
+<p class="sg-step" style="margin-top:12px"><button class="sg-link" type="button" id="sgRecal" style="margin:0">Re-match the card</button></p>
+</div>
+</div></div>
+
+<div class="sg-m"><button type="button"><div><span>Measure with a string</span><small>No ring at hand? Takes a minute</small></div><i>+</i></button>
+<div class="sg-in">
+<div class="sg-draw">
+<div><svg viewBox="0 0 60 46"><path d="M24 44V14a6 6 0 0 1 12 0v30" fill="none" stroke="#9C7A2E" stroke-width="2"/><path d="M20 22c6-4 14-4 20 0" fill="none" stroke="#17130F" stroke-width="2"/></svg>1. Wrap a string around the base of your finger</div>
+<div><svg viewBox="0 0 60 46"><path d="M6 23h48" stroke="#17130F" stroke-width="2"/><path d="M40 15v16" stroke="#B8902F" stroke-width="3"/></svg>2. Mark where it meets</div>
+<div><svg viewBox="0 0 60 46"><rect x="4" y="16" width="52" height="14" fill="none" stroke="#17130F" stroke-width="2"/><path d="M12 16v6M20 16v4M28 16v6M36 16v4M44 16v6" stroke="#9C7A2E" stroke-width="2"/></svg>3. Measure it in millimetres</div>
+</div>
+<label class="sg-step" for="sgCirc" style="display:block;margin:0"><b>Length of the string</b></label>
+<div class="sg-field"><input id="sgCirc" type="number" inputmode="decimal" min="40" max="75" step="0.5" placeholder="e.g. 54"><span>MM</span></div>
+<div class="sg-res" id="sgCircRes" hidden><div><small>Your ring size</small><br><strong id="sgCircOut">EU 54</strong></div><span id="sgCircSub"></span></div>
+</div></div>
+
+<div class="sg-m open"><button type="button"><div><span>Ring size chart</span><small>Your size is highlighted once measured</small></div><i>+</i></button>
+<div class="sg-in"><table class="sg-tbl" id="sgRingTbl"><thead><tr><th>EU</th><th>US</th><th>Diameter</th><th>Around</th></tr></thead><tbody></tbody></table>
+<p class="sg-tip">Between two sizes? Pick the larger one. Fingers are a little bigger in the evening and in warm weather.</p></div></div>
+</div>
+
+<div class="sg-pane" data-p="bangle" hidden>
+<div class="sg-m open"><button type="button"><div><span>Measure your hand</span><small>A bangle has to slide over your hand, not your wrist</small></div><i>+</i></button>
+<div class="sg-in">
+<div class="sg-draw">
+<div><svg viewBox="0 0 60 46"><path d="M18 44V22c0-8 4-14 12-14s12 6 12 14v22" fill="none" stroke="#9C7A2E" stroke-width="2"/><path d="M14 26c10 5 22 5 32 0" fill="none" stroke="#17130F" stroke-width="2"/></svg>1. Bring your thumb and little finger together</div>
+<div><svg viewBox="0 0 60 46"><ellipse cx="30" cy="23" rx="22" ry="8" fill="none" stroke="#17130F" stroke-width="2"/><path d="M48 18v10" stroke="#B8902F" stroke-width="3"/></svg>2. Wrap a tape around the widest part of the hand</div>
+<div><svg viewBox="0 0 60 46"><rect x="4" y="16" width="52" height="14" fill="none" stroke="#17130F" stroke-width="2"/><path d="M12 16v6M20 16v4M28 16v6M36 16v4M44 16v6" stroke="#9C7A2E" stroke-width="2"/></svg>3. Note the length in millimetres</div>
+</div>
+<label class="sg-step" for="sgHand" style="display:block;margin:0"><b>Around your hand</b></label>
+<div class="sg-field"><input id="sgHand" type="number" inputmode="decimal" min="150" max="240" step="1" placeholder="e.g. 190"><span>MM</span></div>
+<div class="sg-res" id="sgHandRes" hidden><div><small>Your bangle size</small><br><strong id="sgHandOut">2.6</strong></div><span id="sgHandSub"></span></div>
+</div></div>
+<div class="sg-m open"><button type="button"><div><span>Bangle size chart</span><small>Inner diameter of the bangle</small></div><i>+</i></button>
+<div class="sg-in"><table class="sg-tbl" id="sgBangTbl"><thead><tr><th>Size</th><th>Inner diameter</th><th>Fits hands around</th></tr></thead><tbody>
+<tr data-s="2.2"><td>2.2</td><td>54 mm</td><td>up to 172 mm</td></tr>
+<tr data-s="2.4"><td>2.4</td><td>57 mm</td><td>173 &ndash; 181 mm</td></tr>
+<tr data-s="2.6"><td>2.6</td><td>60 mm</td><td>182 &ndash; 191 mm</td></tr>
+<tr data-s="2.8"><td>2.8</td><td>63.5 mm</td><td>192 &ndash; 202 mm</td></tr>
+<tr data-s="2.10"><td>2.10</td><td>67 mm</td><td>203 mm and over</td></tr>
+</tbody></table>
+<p class="sg-tip">Prefer a looser fall on the wrist? Go one size up.</p></div></div>
+</div>
+
+<div class="sg-help"><h3>Still not sure?</h3><p>Message us and we&rsquo;ll help, or visit a Lewis store for a free fitting. Your first resize is on us.</p>
+<div class="sg-row"><a class="sg-btn" href="https://wa.me/201115577707" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="sg-btn ghost" href="#visit" data-sg-close>Visit a store</a></div></div>
+</div>
+</aside><script>
+(function(){
+var IMG={"prod7":"img/prod7.jpg","coll":"img/coll.jpg","prod4":"img/prod4.jpg","prod6":"img/prod6.jpg","prod8":"img/prod8.jpg","prod5":"img/prod5.jpg","prod2":"img/prod2.jpg","cat1":"img/cat1.jpg","prod9":"img/prod9.jpg","hero":"img/hero.jpg","cat8":"img/cat8.jpg","cat3":"img/cat3.jpg","cat7":"img/cat7.jpg","cat9":"img/cat9.jpg","cat2":"img/cat2.jpg","cat6":"img/cat6.jpg","cat4":"img/cat4.jpg","prod10":"img/prod10.jpg","prod3":"img/prod3.jpg","prod1":"img/prod1.jpg","cat5":"img/cat5.jpg","cat10":"img/cat10.jpg","logo":"img/logo.png","pfil":"img/pfil.jpg","play":"img/play.jpg","pdia":"img/pdia.jpg"};
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+$$('img[data-k]').forEach(function(i){i.src=IMG[i.dataset.k]});
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))},ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+var mq=matchMedia('(min-width:1024px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var SKU={'Classic ring':'LW-R21-0045','Twisted chain':'LW-C21-0049','Hoop earrings':'LW-E18-0032','Plain bangle':'LW-B21-0090','Pendant necklace':'LW-N18-0026','Link bracelet':'LW-L21-0062','Signet ring':'LW-R21-0052','Large hoops':'LW-E18-0041','Layered necklace':'LW-N21-0078','Bangle pair':'LW-B21-0120','Coin set':'LW-S18-0084','Charm anklet':'LW-A18-0036','Charm bracelet':'LW-L18-0048','Pendant trio':'LW-N18-0051','Bangle stack':'LW-B21-0150','Rope chain':'LW-C21-0102'};
+function bagList(){try{return JSON.parse(localStorage.getItem('lwBag')||'[]')}catch(_){return []}}
+function wishList(){try{return JSON.parse(localStorage.getItem('lwWish')||'[]')}catch(_){return []}}
+var bag=bagList().length,wish=wishList().length;
+function badge(el,n){el.textContent=n;el.style.display=n?'flex':'none'}
+badge($('#bcount'),bag);badge($('#wcount'),wish);(function(){var wl=wishList();document.querySelectorAll('.pc .wish').forEach(function(b){var im=b.closest('.pc').querySelector('img.a'),s=im&&SKU[im.alt];if(s&&wl.indexOf(s)>=0)b.setAttribute('aria-pressed','true')})})();
+document.addEventListener('click',function(e){
+  var w=e.target.closest('.wish'),q=e.target.closest('.qa');
+  if(w){e.preventDefault();var on=w.getAttribute('aria-pressed')!=='true',wi=w.closest('.pc')&&w.closest('.pc').querySelector('img.a'),ws=wi&&SKU[wi.alt],wl=wishList();w.setAttribute('aria-pressed',on);if(ws){var ix=wl.indexOf(ws);if(on&&ix<0)wl.push(ws);if(!on&&ix>=0)wl.splice(ix,1);try{localStorage.setItem('lwWish',JSON.stringify(wl))}catch(_){}wish=wl.length}else wish+=on?1:-1;badge($('#wcount'),wish)}
+  if(q){var im=q.closest('.pc').querySelector('img.a'),s=im&&SKU[im.alt];if(s){var bl=bagList();bl.push(s);try{localStorage.setItem('lwBag',JSON.stringify(bl))}catch(_){}bag=bl.length}else bag++;badge($('#bcount'),bag);q.textContent='Added to bag';setTimeout(function(){q.textContent='Add to bag'},1400)}
+});
+var mn=$('#mnav'),bg=$('#burger');
+bg.onclick=function(){bg.setAttribute('aria-expanded',mn.classList.toggle('open'))};
+mn.onclick=function(e){if(e.target.closest('a'))mn.classList.remove('open')};
+
+(function(){
+var bi=$('#budget'),br=$('#budgetR'),kb=$$('.gc-k button'),ch=$$('.gc-chips button'),fit=$('#gcfit'),P=4000,K='21K';
+var items=[['Classic ring','21K',4.5,'prod1'],['Twisted chain','21K',4.9,'prod2'],['Hoop earrings','18K',3.2,'prod3'],['Plain bangle','21K',9,'prod4'],['Pendant necklace','18K',2.6,'prod5'],['Link bracelet','21K',6.2,'prod6'],['Signet ring','21K',5.2,'prod7'],['Large hoops','18K',4.1,'prod8'],['Layered necklace','21K',7.8,'prod9'],['Bangle pair','21K',12,'prod10']];
+function fmt(n){return n.toLocaleString('en-US')}
+function calc(src){var v=Math.max(0,parseFloat(bi.value)||0);if(src!=='r'){br.value=Math.min(200000,Math.max(5000,v))}
+ br.style.setProperty('--f',((br.value-5000)/1950)+'%');
+ ch.forEach(function(c){c.classList.toggle('on',+c.dataset.v===v)});
+ var g=v/P;$('#grams').textContent=g.toFixed(2);$('#gck').textContent=K;$('#gcp').textContent=fmt(P);
+ $('#gcbar').style.width=Math.min(100,g/50*100)+'%';
+ var ok=items.filter(function(x){return (x[1]===K||K==='24K')&&x[2]<=g}).sort(function(a,b){return b[2]-a[2]}).slice(0,3);
+ fit.innerHTML=ok.length?ok.map(function(x){return '<a class="gc-p" href="#bestsellers"><div><img alt="'+x[0]+'" src="'+(IMG[x[3]]||'')+'"></div><b>'+x[0]+'</b><span>'+x[1]+' &middot; '+x[2]+' g</span></a>'}).join(''):'<p class="gc-none">Add a little more to reach our lightest '+K+' pieces, or ask us on WhatsApp about gold coins and small charms.</p>'}
+bi.addEventListener('input',function(){calc('i')});
+br.addEventListener('input',function(){bi.value=br.value;calc('r')});
+ch.forEach(function(c){c.onclick=function(){bi.value=c.dataset.v;calc()}});
+kb.forEach(function(b){b.onclick=function(){kb.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});P=+b.dataset.p;K=b.dataset.k;calc()}});
+calc();
+})();
+
+
+var hdr=function(){return $('header').offsetHeight};
+var slides=$$('.slide'),cur=0,busy=true,DUR=5500,tStart=performance.now();
+function setInfo(){var s=slides[cur],w=$('#sw');$$('.ix').forEach(function(b,j){b.classList.toggle('on',j===cur)});w.textContent=s.dataset.w;
+  if(w.animate)w.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:1000,easing:'cubic-bezier(.2,.8,.2,1)'})}
+function go(n){if(busy||n===cur)return;busy=true;slides[cur].classList.remove('on');cur=n;slides[cur].classList.add('on');setInfo();setTimeout(function(){busy=false;tStart=performance.now()},1400)}
+$$('.ix').forEach(function(b){b.onclick=function(){go(+b.dataset.i)}});
+slides[0].classList.add('on');busy=false;tStart=performance.now();
+function heroUpdate(){if(busy||reduce)return;var e=(performance.now()-tStart)/DUR;if(e>=1)go((cur+1)%slides.length)}
+var tk=$('.track'),x=0,last=performance.now(),ly=scrollY,vel=0;
+function ticker(now){if(!tk)return;var dt=Math.min(.05,(now-last)/1000);last=now;var dy=Math.abs(scrollY-ly);ly=scrollY;vel+=(Math.min(dy,80)-vel)*.12;if(reduce)return;var w=tk.children[0].offsetWidth||1;x-=(60+vel*45)*dt;if(-x>=w)x+=w;tk.style.transform='translate3d('+x+'px,0,0)'}
+
+var rail=$('#arrivals'),rs=$('.rail-stage'),rt=$('.rail-track'),cards=$$('.rail-track .pc'),travel=0,rp=0;
+function layout(){
+  document.documentElement.style.setProperty('--hdr',hdr()+'px');
+  if(!mq.matches){rail.style.height='';rt.style.transform='';return}
+  rt.style.transform='none';travel=Math.max(0,rt.scrollWidth-document.documentElement.clientWidth);rail.style.height=rs.offsetHeight+travel+'px';
+}
+function railUpdate(){
+  if(!mq.matches)return;
+  var tg=travel?clamp((hdr()-rail.getBoundingClientRect().top)/travel,0,1):0;
+  rp+=(tg-rp)*.1;if(Math.abs(tg-rp)<.0005)rp=tg;var p=rp;
+  rt.style.transform='translate3d('+(-p*travel)+'px,0,0)';
+  $('#rc').textContent='0'+Math.min(8,1+Math.round(p*(cards.length-1)));$('#rb').style.width=p*100+'%';
+}
+var si=$('.story-img img');
+function parallax(){if(!si)return;var r=si.parentNode.getBoundingClientRect();si.style.setProperty('--py',clamp((r.top+r.height/2-innerHeight/2)/innerHeight,-1,1)*-34+'px')}
+
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05});$$('.reveal').forEach(function(el){io.observe(el)})}else $$('.reveal').forEach(function(el){el.classList.add('in')});
+(function(){
+var sec=$('#story'),box=$('.stl-img'),spots=$$('.stl .spot'),rows=$$('.stl .lk'),look=$('.stl .look'),cur=-1,hovering=false,hold=0,seen=false;
+function place(){
+  var W=box.clientWidth,H=box.clientHeight,k=Math.max(W/2048,H/1152),dw=2048*k,dh=1152*k,ox=(W-dw)*(mq.matches?.7:.85),oy=(H-dh)*.3;
+  spots.forEach(function(s){var x=ox+s.dataset.x*dw,y=oy+s.dataset.y*dh;s.style.left=x+'px';s.style.top=y+'px';s.hidden=x<20||x>W-20||y<20||y>H-20});
+}
+function focusOn(i){
+  cur=i;spots.forEach(function(s,j){s.classList.toggle('on',j===i)});rows.forEach(function(r,j){r.classList.toggle('on',j===i)});
+  look.classList.toggle('paused',hovering||Date.now()<hold);
+}
+function idx(el){return el.classList.contains('lk')?+el.dataset.i:spots.indexOf(el)}
+function next(){if(!seen||hovering||Date.now()<hold)return;var n=cur;do{n=(n+1)%spots.length}while(spots[n].hidden&&n!==cur);focusOn(n)}
+sec.addEventListener('mouseover',function(e){var el=e.target.closest('.spot,.lk');if(el){hovering=true;if(idx(el)!==cur)focusOn(idx(el))}});
+sec.addEventListener('mouseout',function(e){var el=e.target.closest('.spot,.lk');if(el&&!el.contains(e.relatedTarget)){hovering=false;look.classList.remove('paused')}});
+sec.addEventListener('click',function(e){var el=e.target.closest('.spot,.lk');if(el){hold=Date.now()+8000;focusOn(idx(el))}});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;sec.classList.add('in');setTimeout(function(){focusOn(0)},1300)}})},{threshold:.35}).observe(sec)}else{seen=true;sec.classList.add('in');focusOn(0)}
+setInterval(next,3400);
+addEventListener('resize',place);addEventListener('load',place);place();
+})();(function(){
+var ns=$$('.gp-n'),ds=$$('.gp-d'),k=[1,.875,.75,.585,7];
+function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+$('#gpt').textContent=hm();
+function tick(){
+  var base=Math.round((Math.random()*24-11));if(!base)base=3;
+  ns.forEach(function(n,i){var old=+n.dataset.v,ch=Math.round(base*k[i]),v=old+ch;n.dataset.v=v;n.textContent=v.toLocaleString('en-US');
+    n.classList.remove('up','dn');void n.offsetWidth;n.classList.add(ch>=0?'up':'dn');
+    var d=ds[i];d.classList.toggle('dn',ch<0);d.innerHTML=(ch<0?'&#9660; ':'&#9650; ')+Math.abs(ch)+' <span>since last minute</span>'});
+  $('#gpt').textContent=hm();
+}
+setInterval(tick,60000);
+})();(function(){
+var sg=$('#sizeGuide'),ov=$('#sgOv'),last=null,PX=parseFloat(localStorage.getItem('lewisPxMm'))||0;
+function open(tab){last=document.activeElement;setTab(tab||'ring');sg.classList.add('open');ov.classList.add('open');sg.setAttribute('aria-hidden','false');document.body.classList.add('sg-lock');setTimeout(function(){$('.sg-x').focus()},50)}
+function close(){sg.classList.remove('open');ov.classList.remove('open');sg.setAttribute('aria-hidden','true');document.body.classList.remove('sg-lock');if(last)last.focus()}
+function setTab(t){$$('.sg-tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});$$('.sg-pane').forEach(function(p){p.hidden=p.dataset.p!==t})}
+document.addEventListener('click',function(e){
+  var o=e.target.closest('[data-sg]');if(o){e.preventDefault();open(o.dataset.sg);return}
+  if(e.target===ov||e.target.closest('.sg-x')||e.target.closest('[data-sg-close]')){close();return}
+  var tb=e.target.closest('.sg-tab');if(tb){setTab(tb.dataset.t);return}
+  var m=e.target.closest('.sg-m>button');if(m){m.parentNode.classList.toggle('open')}
+});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&sg.classList.contains('open'))close()});
+// ring sizes: US size -> inner diameter (mm)
+var rows=[];for(var us=3;us<=11.01;us+=.5){var d=11.63+.8128*us;rows.push({us:us,d:d,c:Math.PI*d,eu:Math.round(Math.PI*d)})}
+var tb=$('#sgRingTbl tbody');tb.innerHTML=rows.map(function(r,i){return '<tr data-i="'+i+'"><td>'+r.eu+'</td><td>'+r.us+'</td><td>'+r.d.toFixed(1)+' mm</td><td>'+r.c.toFixed(1)+' mm</td></tr>'}).join('');
+function nearest(d){var b=rows[0];rows.forEach(function(r){if(Math.abs(r.d-d)<Math.abs(b.d-d))b=r});return b}
+function mark(r){$$('#sgRingTbl tr').forEach(function(tr){tr.classList.toggle('hit',+tr.dataset.i===rows.indexOf(r))})}
+// on-screen ring
+var cardR=$('#sgCardR'),card=$('#sgCard'),diaR=$('#sgDiaR'),circ=$('#sgCircle');
+function drawCard(){card.style.setProperty('--cw',cardR.value)}
+function drawRing(){var d=+diaR.value,r=nearest(d);circ.style.setProperty('--cd',d*PX);$('#sgRingOut').textContent='EU '+r.eu;$('#sgRingSub').textContent='US '+r.us+' \u00b7 '+d.toFixed(1)+' mm';mark(r)}
+function showMeas(on){$('#sgCal').hidden=on;$('#sgMeas').hidden=!on;if(on)drawRing()}
+var SIDE=85.6;if(matchMedia('(max-width:700px)').matches){SIDE=53.98;card.classList.add('tall');cardR.min=150;cardR.max=370;cardR.value=300;$('#sgCalTxt').textContent='turn it upright, hold it flat on the screen and drag until the dashed box matches its short edge.'}
+if(PX){cardR.value=Math.round(PX*SIDE)}drawCard();
+cardR.addEventListener('input',drawCard);
+$('#sgCalOk').addEventListener('click',function(){PX=cardR.value/SIDE;try{localStorage.setItem('lewisPxMm',PX)}catch(e){}showMeas(true)});
+$('#sgRecal').addEventListener('click',function(){showMeas(false)});
+diaR.addEventListener('input',drawRing);
+if(PX)showMeas(true);
+// string
+$('#sgCirc').addEventListener('input',function(){var c=parseFloat(this.value),box=$('#sgCircRes');if(!(c>=40&&c<=75)){box.hidden=true;return}var r=nearest(c/Math.PI);box.hidden=false;$('#sgCircOut').textContent='EU '+r.eu;$('#sgCircSub').textContent='US '+r.us+' \u00b7 '+(c/Math.PI).toFixed(1)+' mm across';mark(r)});
+// bangle
+var bs=[[172,'2.2'],[181,'2.4'],[191,'2.6'],[202,'2.8'],[999,'2.10']];
+$('#sgHand').addEventListener('input',function(){var h=parseFloat(this.value),box=$('#sgHandRes');if(!(h>=150&&h<=240)){box.hidden=true;return}var s=bs.filter(function(b){return h<=b[0]})[0][1];box.hidden=false;$('#sgHandOut').textContent=s;$('#sgHandSub').textContent='for a '+Math.round(h)+' mm hand';$$('#sgBangTbl tbody tr').forEach(function(tr){tr.classList.toggle('hit',tr.dataset.s===s)})});
+})();(function(){var h=$('header'),hero=$('.show'),mn=$('#mnav');
+function solid(){var past=!hero||scrollY>hero.offsetHeight-h.offsetHeight-8;h.classList.toggle('solid',past||mn.classList.contains('open'))}
+addEventListener('scroll',solid,{passive:true});addEventListener('resize',solid);$('#burger').addEventListener('click',function(){setTimeout(solid,0)});mn.addEventListener('click',function(){setTimeout(solid,0)});solid()})();(function(){var fm=$('#ftForm');if(!fm)return;fm.addEventListener('submit',function(e){e.preventDefault();var i=fm.querySelector('input'),ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value);fm.classList.toggle('err',!ok);if(ok){fm.hidden=true;$('#ftOk').hidden=false}});$('.ft-up').addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})})})();/* card specs */
+(function(){
+ var RATE={'21K':4000,'18K':3430,'24K':4570};
+ var D={'Classic ring':['LW-R21-0045','ok'],'Twisted chain':['LW-C21-0049','ok'],'Hoop earrings':['LW-E18-0032','ok'],'Plain bangle':['LW-B21-0090','low'],'Pendant necklace':['LW-N18-0026','ok'],'Link bracelet':['LW-L21-0062','ok'],'Signet ring':['LW-R21-0052','mto'],'Large hoops':['LW-E18-0041','ok'],
+  'Layered necklace':['LW-N21-0078','ok'],'Bangle pair':['LW-B21-0120','mto'],'Coin set':['LW-S18-0084','low'],'Charm anklet':['LW-A18-0036','ok'],'Charm bracelet':['LW-L18-0048','ok'],'Pendant trio':['LW-N18-0051','ok'],'Bangle stack':['LW-B21-0150','mto'],'Rope chain':['LW-C21-0102','ok']};
+ var AV={ok:'In stock',low:'Only 1 left',mto:'Made to order &middot; 10 days'};
+ var f=function(n){return Math.round(n).toLocaleString('en-US')};
+ var ic='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+ var n=0;
+ $$('.pc').forEach(function(c){
+  if(c.querySelector('.pc-meta'))return;
+  var h=c.querySelector('h3'),s=c.querySelector('.spec'),p=c.querySelector('.price');if(!h||!s||!p)return;
+  var m=s.textContent.match(/(\d+K)\s*\S\s*([\d.]+)\s*g/);if(!m)return;
+  var k=m[1],w=parseFloat(m[2]),pr=parseInt(p.textContent.replace(/\D/g,''),10),d=D[h.textContent.trim()]||['LW-'+k+'-'+String(++n).padStart(4,'0'),'ok'];
+  s.innerHTML='<span class="k">'+k+'</span> &middot; '+m[2]+' g';
+  var gold=w*(RATE[k]||0),mk=pr-gold;
+  if(gold&&mk>0){var b=document.createElement('p');b.className='pc-basis';b.title='Gold at today\u2019s '+k+' rate of EGP '+f(RATE[k])+'/g';b.innerHTML='Gold <b>'+f(gold)+'</b> + making <b>'+f(mk)+'</b>';p.after(b);p=b}
+  var x=document.createElement('div');x.className='pc-meta';
+  x.innerHTML='<span class="pc-av '+d[1]+'">'+AV[d[1]]+'</span><button type="button" class="pc-sku" data-sku="'+d[0]+'" aria-label="Copy SKU '+d[0]+'" title="Copy SKU">'+d[0]+ic+'</button>';
+  p.after(x);
+ });
+ document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.pc-sku');if(!b)return;
+  e.preventDefault();e.stopPropagation();var v=b.dataset.sku,old=b.innerHTML;
+  var done=function(){b.classList.add('ok');b.innerHTML='Copied';setTimeout(function(){b.classList.remove('ok');b.innerHTML=old},1400)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(done,done)}
+  else{var t=document.createElement('textarea');t.value=v;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();done()}
+ });
+})();/* site: product cards open their product page */
+document.addEventListener('click',function(e){
+ if(e.target.closest('button,a'))return;
+ var c=e.target.closest('.pc');if(!c)return;
+ if(!e.target.closest('.pimg,h3'))return;
+ var s=c.querySelector('.pc-sku');if(s)location.href='product.html?sku='+s.dataset.sku;
+});
+(function(){var st=document.createElement('style');st.textContent='.pc .pimg,.pc h3{cursor:pointer}';document.head.appendChild(st)})();addEventListener('resize',layout);addEventListener('load',layout);layout();
+(function loop(now){heroUpdate();ticker(now||performance.now());railUpdate();parallax();requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>

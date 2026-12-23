@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back shortly — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<style>
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(160deg,#FAF6EE 0%,#F1EADB 60%,#EADFC8 100%)}
+main{padding-top:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh}
+.mt-l{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,56px) clamp(24px,6vw,96px)}
+.mt-l .logo{align-items:flex-start;text-align:left}.mt-l .logo b{padding-left:0}.mt-l .logo small{padding-left:0}
+.mt-c h1{font-size:clamp(46px,5.4vw,80px);line-height:1.02}.mt-c h1 em{font-style:italic;color:var(--bronze)}
+.mt-c .lead{margin-top:20px;max-width:460px;font-size:17px;line-height:1.7;color:var(--muted)}
+.eta{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid #D9CBAE}
+.eta div{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.eta b{display:block;margin-top:8px;font:500 30px/1 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:var(--ink);font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.mt-c .row{margin-top:34px}
+.mt-f{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.mt-r{position:relative;overflow:hidden;background:#17130F}
+.mt-r img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.mt-r::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,19,15,.35),rgba(23,19,15,0) 40%)}
+.mt-r figcaption{position:absolute;left:28px;bottom:28px;z-index:1;color:#FAF6EE;font:italic 400 24px 'Cormorant Garamond',serif}
+.prog{margin-top:12px;height:3px;border-radius:3px;background:#E0D3B8;overflow:hidden;max-width:360px}
+.prog i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#B8902F,#E2C987);animation:pr 2.6s ease-in-out infinite}
+@keyframes pr{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mt-r{order:-1;height:34vh}.mt-l{gap:40px}}
+</style>
+</head>
+<body data-bare>
+<main>
+<div class="mt-l">
+<a class="logo" href="index.html" aria-label="Lewis Jewelry home"><span><b>LEWIS</b><small>Fine Jewelry</small></span></a>
+<div class="mt-c">
+<p class="eyebrow">Back shortly</p>
+<h1>We&rsquo;re polishing <em>the shop</em></h1>
+<p class="lead">The website is down for planned maintenance. Our stores are open as usual, and we can answer any question by phone.</p>
+<div class="prog" aria-hidden="true"><i></i></div>
+<div class="eta"><div>Expected back<b>Around 14:00</b></div><div>Stores<b>Open today</b></div></div>
+<div class="row"><a class="btn solid" href="tel:+201117999070">Call the store</a><a class="btn" href="https://wa.me/201115577707" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<div class="mt-f"><span>Lewis New Cairo &middot; Rock Gold Mall &middot; 0111 799 9070</span><span>Error 503 &middot; Service unavailable</span></div>
+</div>
+<figure class="mt-r" style="margin:0"><img src="img/pfil.jpg" alt="21K gold filigree necklace, earrings and ring on brown velvet"><figcaption>The Filigree Set</figcaption></figure>
+</main>
+<script src="js/lewis.js"></script>
+</body>
+</html>

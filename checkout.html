@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<style>
+/* top bar */
+.co-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px var(--pad);border-bottom:1px solid var(--line);background:var(--ivory)}
+.co-top .back{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.co-top .back:hover{color:var(--ink)}
+.co-top .sec{justify-self:end;display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ok);font-weight:500}
+.co-top .logo b{font-size:26px}
+
+/* layout */
+.co{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:clamp(24px,3.5vw,56px);align-items:start;max-width:calc(1296px + 2 * var(--pad));margin:0 auto;padding:clamp(24px,3vw,40px) var(--pad) clamp(64px,7vw,96px)}
+.co h1{font-size:clamp(38px,3.8vw,54px);line-height:1.05;font-weight:400}
+.co-sub{margin-top:8px;font-size:14px;color:var(--muted)}
+.co-sub a{color:var(--ink);border-bottom:1px solid #C2A46E}
+
+/* sections */
+.blk{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(20px,2.4vw,30px)}
+.blk h2{display:flex;align-items:center;gap:12px;font-size:26px;line-height:1.1;font-weight:500}
+.blk h2 i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--black);color:var(--gl);font:500 12px Inter,sans-serif;font-style:normal;flex:none}
+.blk>p.hint{margin-top:6px;padding-left:40px;font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.fs{margin-top:20px;display:grid;gap:16px}
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f>span{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#3A332B;font-weight:500}
+.f>span i{font-style:normal;letter-spacing:.04em;text-transform:none;color:var(--muted);font-weight:400;font-size:12px}
+.f input,.f select,.f textarea{width:100%;min-height:50px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:#fff;font:400 15px Inter,sans-serif;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:76px;padding:12px 16px;resize:vertical}
+.f select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6256' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:#B8902F;box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+.f input::placeholder,.f textarea::placeholder{color:#A39A8B}
+.f .m{display:none;font-size:12.5px;color:var(--bad)}
+.f.bad input,.f.bad select{border-color:var(--bad)}
+.f.bad .m{display:block}
+.tel{display:flex}
+.tel b{display:grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-right:0;border-radius:4px 0 0 4px;background:var(--ivory);font:500 14px Inter,sans-serif;color:var(--ink)}
+.tel input{border-radius:0 4px 4px 0}
+
+/* option cards */
+.opts{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#D9C9A8}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .dot{flex:none;width:18px;height:18px;margin-top:2px;border:1px solid #BFB29A;border-radius:50%;display:grid;place-items:center}
+.opt .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:transparent}
+.opt:has(input:checked){border-color:var(--ink);background:#FFFDF8}
+.opt:has(input:checked) .dot{border-color:var(--ink)}
+.opt:has(input:checked) .dot::after{background:var(--ink)}
+.opt:has(input:focus-visible){box-shadow:0 0 0 3px rgba(212,175,55,.3)}
+.opt b{display:block;font-size:14.5px;font-weight:500;color:var(--ink)}
+.opt small{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.opt em{position:absolute;top:16px;right:18px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--gd)}
+.store{margin-top:16px;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:6px;background:var(--ivory);font-size:13.5px;line-height:1.6;color:#3A332B}
+.store svg{flex:none;color:var(--bronze);margin-top:2px}
+.store b{display:block;font-weight:500;color:var(--ink)}
+.cards{display:flex;gap:6px;margin-top:8px}
+.cards span{font:600 9.5px Inter,sans-serif;letter-spacing:.08em;padding:4px 7px;border:1px solid var(--line);border-radius:3px;color:#3A332B;background:#fff}
+
+/* summary */
+.sum{position:sticky;top:24px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+.sum h2{font-size:28px;line-height:1.1;font-weight:500}
+.it{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #EFE6D6}
+.its{margin-top:14px;border-top:1px solid #EFE6D6}
+.it .im{position:relative;width:60px;aspect-ratio:4/5;border-radius:4px;overflow:visible;background:var(--beige)}
+.it .im img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.it .im span{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--black);color:var(--gl);font:600 11px/20px Inter,sans-serif;text-align:center}
+.it h3{font-size:18px;line-height:1.2;font-weight:500}
+.it p{margin-top:2px;font-size:12.5px;color:var(--muted)}
+.it b{font:600 14px Inter,sans-serif;color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.promo{display:flex;gap:8px;margin-top:18px}
+.promo input{flex:1;min-width:0;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:4px;font:400 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.promo input:focus{outline:0;border-color:#B8902F;box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+.promo button{min-height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;background:none;font:500 11.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.promo button:hover{background:var(--black);color:var(--gl)}
+.pm{margin-top:8px;font-size:12.5px;min-height:0}
+.pm.ok{color:var(--ok)}.pm.bad{color:var(--bad)}
+.pm button{background:none;border:0;padding:0;margin-left:6px;font-size:12.5px;color:var(--muted);text-decoration:underline}
+.rows{margin-top:14px;padding-top:6px;border-top:1px solid #EFE6D6}
+.r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:14px;color:#3A332B}
+.r b{font-weight:500;color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.r.sub{padding-top:0;font-size:12.5px;color:var(--muted)}
+.r.disc b{color:var(--ok)}
+.r.tot{margin-top:10px;padding-top:18px;border-top:1px solid #EFE6D6}
+.r.tot span{font:500 22px 'Cormorant Garamond',serif;color:var(--ink)}
+.r.tot b{font:600 20px Inter,sans-serif;color:var(--gd);font-variant-numeric:lining-nums tabular-nums}
+.lock{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:5px;background:var(--ivory);font-size:12.5px;line-height:1.45;color:#3A332B}
+.lock svg{flex:none;color:var(--bronze)}
+.lock b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.lock .bar{height:3px;margin-top:6px;border-radius:2px;background:#E9DFCB;overflow:hidden}
+.lock .bar i{display:block;height:100%;background:linear-gradient(90deg,#B8902F,#D4AF37);transition:width 1s linear}
+.lock.out{background:#FBF0EC;color:var(--bad)}
+.lock.out button{margin-top:6px;background:none;border:0;padding:0;font:500 11.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #C2A46E}
+.sum .btn{width:100%;margin-top:18px;min-height:54px}
+.sum .btn[disabled]{opacity:.45;cursor:not-allowed}
+.fine{margin-top:12px;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
+.fine a{color:var(--ink);text-decoration:underline}
+.demo{margin-top:16px;padding:10px 14px;border:1px dashed #D9CBAE;border-radius:4px;font-size:12px;line-height:1.55;color:var(--muted)}
+.demo em{font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gd);font-weight:600;margin-right:6px}
+.btn .spin{display:none;width:16px;height:16px;border:2px solid rgba(233,207,139,.35);border-top-color:var(--gl);border-radius:50%;animation:sp .8s linear infinite}
+.btn.busy .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* states */
+.empty,.done{max-width:640px;margin:0 auto;padding:clamp(48px,7vw,96px) var(--pad);text-align:center}
+.done .ic,.empty .ic{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;border:1px solid #D8C29A;display:grid;place-items:center;color:var(--bronze);background:#fff}
+.done .ic{border-color:#9DBFA6;color:var(--ok);background:#F1F7F2}
+.done h1,.empty h1{font-size:clamp(36px,4vw,52px);line-height:1.1;font-weight:400}
+.done p.lead,.empty p{margin:12px auto 0;max-width:460px;font-size:15px;line-height:1.7;color:var(--muted)}
+.ono{display:inline-block;margin-top:18px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 13px ui-monospace,Consolas,monospace;letter-spacing:.06em}
+.dl{margin:28px auto 0;max-width:460px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 22px}
+.dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #EFE6D6;font-size:14px;color:var(--muted)}
+.dl div:last-child{border-bottom:0}
+.dl b{font-weight:500;color:var(--ink);text-align:right}
+.nx{margin:24px auto 0;max-width:460px;text-align:left;list-style:none;padding:0;display:grid;gap:12px}
+.nx li{display:flex;gap:12px;font-size:13.5px;line-height:1.55;color:#3A332B}
+.nx li span{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #D8C29A;font-size:11px;color:var(--bronze)}
+.row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+
+/* mobile */
+.mbar{display:none}
+@media(max-width:1023px){
+ .co{grid-template-columns:1fr}
+ .sum{position:static}
+}
+@media(max-width:767px){
+ .co-top{padding:12px var(--pad)}
+ .co-top .back span,.co-top .sec span{display:none}
+ .co-top .logo b{font-size:22px}
+ .grid2,.opts{grid-template-columns:1fr}
+ .blk h2{font-size:23px}
+ .blk>p.hint{padding-left:0}
+ .sum{padding:22px}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;gap:14px;padding:12px var(--pad);background:rgba(250,246,238,.97);border-top:1px solid var(--line);box-shadow:0 -10px 24px rgba(23,19,15,.06);backdrop-filter:blur(6px)}
+ .mbar[hidden]{display:none}
+ .mbar div{flex:1;min-width:0}.mbar span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+ .mbar b{display:block;font:600 17px/1.3 Inter,sans-serif;color:var(--gd)}
+ .mbar .btn{min-height:48px;padding:0 20px}
+ body.has-bar{padding-bottom:78px}
+}
+</style>
+</head>
+<body data-bare data-page="checkout">
+<div class="co-top" role="banner">
+<a class="back" href="cart.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span>Back to bag</span></a>
+<a class="logo" href="index.html" aria-label="Lewis Jewelry home"><b>LEWIS</b><small>Fine Jewelry</small></a>
+<span class="sec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Secure checkout</span></span>
+</div>
+<main id="app"></main>
+<div class="mbar" id="mbar" hidden><div><span>Total</span><b id="mbT"></b></div><button class="btn solid" type="button" id="mbGo">Place order</button></div>
+
+<script src="js/lewis.js"></script>
+<script>
+(function(){
+var LOCK=10*60, GOVS=['Cairo','Giza','Alexandria','Qalyubia','Dakahlia','Sharqia','Gharbia','Monufia','Beheira','Kafr El Sheikh','Damietta','Port Said','Ismailia','Suez','Faiyum','Beni Suef','Minya','Asyut','Sohag','Qena','Luxor','Aswan','Red Sea','Matrouh','North Sinai','South Sinai','New Valley'];
+var PROMO={code:'LEWIS10',label:'10% off making'}; // SAMPLE code
+var IC_PIN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+var IC_LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+var IC_OK='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var IC_BAG='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
+
+var app=$('#app'),promo=null,left=LOCK,tick=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lines(){var o=[],m={};LW.load('lwBag').forEach(function(e){if(!m[e]){var pr=e.split('|'),p=LW.bySku(pr[0]);if(!p)return;m[e]={key:e,p:p,size:pr[1]||'',qty:0};o.push(m[e])}m[e].qty++});
+  o.forEach(function(l){if(l.p.av==='low'&&l.qty>1)l.qty=1});return o}
+function sizeTxt(l){return l.size?(l.p.cat==='ring'?'Size '+l.size:'Bangle '+l.size):''}
+function totals(ls){var t={n:0,sub:0,gold:0,mk:0,disc:0,del:0,mto:false};
+  ls.forEach(function(l){t.n+=l.qty;t.sub+=l.p.price*l.qty;t.gold+=l.p.gold*l.qty;t.mk+=l.p.making*l.qty;if(l.p.av==='mto')t.mto=true});
+  if(promo)t.disc=Math.round(t.mk*.1);t.tot=t.sub-t.disc+t.del;return t}
+function mmss(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function session(){try{return JSON.parse(localStorage.lwSession||'null')}catch(e){return null}}
+function user(ph){try{return (JSON.parse(localStorage.lwUsers||'[]')).filter(function(u){return u.phone===ph})[0]}catch(e){return null}}
+
+function empty(){$('#mbar').hidden=true;document.body.classList.remove('has-bar');
+  app.innerHTML='<section class="empty"><div class="ic">'+IC_BAG+'</div><h1>Your bag is <em>empty</em></h1><p>Add a piece to your bag first, then come back here to check out.</p><div class="row2"><a class="btn solid" href="products.html">Shop all jewelry</a><a class="btn" href="cart.html">Go to bag</a></div></section>'}
+
+function render(){
+  var ls=lines();if(!ls.length)return empty();
+  var s=session(),u=s&&user(s.phone),ph=s?String(s.phone).replace(/^\+20/,'0'):'';
+  app.innerHTML='<div class="co"><form id="f" novalidate>'
+  +'<h1>Check<em>out</em></h1>'
+  +'<p class="co-sub">'+(s?'Signed in as <b>'+esc(ph)+'</b>':'Checking out as a guest. <a href="login.html?next=checkout.html">Sign in</a> for faster checkout.')+'</p>'
+
+  +'<section class="blk" aria-labelledby="h1c"><h2 id="h1c"><i>1</i>Contact</h2><p class="hint">We&rsquo;ll text you order updates on this number.</p>'
+  +'<div class="fs"><div class="grid2">'
+  +'<label class="f" id="fFirst"><span>First name</span><input id="first" autocomplete="given-name"><p class="m">Enter your first name.</p></label>'
+  +'<label class="f" id="fLast"><span>Last name</span><input id="last" autocomplete="family-name"><p class="m">Enter your last name.</p></label></div>'
+  +'<div class="grid2"><div class="f" id="fPhone"><span><label for="phone">Mobile number</label></span><div class="tel"><b>+20</b><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="010 1234 5678" value="'+esc(ph)+'"></div><p class="m">Enter a valid Egyptian mobile number.</p></div>'
+  +'<label class="f" id="fEmail"><span>Email <i>Optional</i></span><input id="email" type="email" autocomplete="email" placeholder="you@example.com" value="'+esc(u&&u.email||'')+'"><p class="m">Enter a valid email, or leave it empty.</p></label></div></div></section>'
+
+  +'<section class="blk" aria-labelledby="h2c"><h2 id="h2c"><i>2</i>Delivery</h2>'
+  +'<div class="opts" role="radiogroup" aria-label="Delivery method">'
+  +'<label class="opt"><input type="radio" name="dm" value="ship" checked><span class="dot"></span><span><b>Insured delivery</b><small>2&ndash;4 working days across Egypt</small></span><em>Free</em></label>'
+  +'<label class="opt"><input type="radio" name="dm" value="pick"><span class="dot"></span><span><b>Pick up in store</b><small>Ready the next working day</small></span><em>Free</em></label></div>'
+  +'<div id="ship" class="fs">'
+  +'<div class="grid2"><label class="f" id="fGov"><span>Governorate</span><select id="gov" autocomplete="address-level1"><option value="">Select</option>'+GOVS.map(function(g){return '<option>'+g+'</option>'}).join('')+'</select><p class="m">Choose your governorate.</p></label>'
+  +'<label class="f" id="fArea"><span>City / area</span><input id="area" autocomplete="address-level2" placeholder="e.g. Nasr City"><p class="m">Enter your city or area.</p></label></div>'
+  +'<label class="f" id="fStreet"><span>Street and building</span><input id="street" autocomplete="address-line1" placeholder="Building number and street name"><p class="m">Enter your street and building.</p></label>'
+  +'<div class="grid2"><label class="f"><span>Floor / apartment <i>Optional</i></span><input id="apt" autocomplete="address-line2"></label>'
+  +'<label class="f"><span>Landmark <i>Optional</i></span><input id="mark" placeholder="Near&hellip;"></label></div></div>'
+  +'<div id="pick" class="store" hidden>'+IC_PIN+'<span><b>Lewis store</b>Store address and opening hours coming soon. Bring your ID and order number when you pick up.</span></div>'
+  +(t0().mto?'<p class="hint" style="margin-top:14px;padding:0">Made-to-order pieces are ready in about 10 days. We ship your order together.</p>':'')
+  +'</section>'
+
+  +'<section class="blk" aria-labelledby="h3c"><h2 id="h3c"><i>3</i>Payment</h2><p class="hint">You&rsquo;ll pay on our payment partner&rsquo;s secure page. We never see your card.</p>'
+  +'<div class="opts" role="radiogroup" aria-label="Payment method">'
+  +'<label class="opt"><input type="radio" name="pm" value="card" checked><span class="dot"></span><span><b>Card</b><small>Pay now on a secure page</small><span class="cards"><span>VISA</span><span>MASTERCARD</span><span>MEEZA</span></span></span></label>'
+  +'<label class="opt"><input type="radio" name="pm" value="cash"><span class="dot"></span><span><b id="cashT">Cash on delivery</b><small id="cashS">Pay when your order arrives</small></span></label></div>'
+  +'</section></form>'
+
+  +'<aside class="sum" aria-labelledby="smT"><h2 id="smT">Your order</h2><div class="its">'
+  +ls.map(function(l){var sz=sizeTxt(l);return '<div class="it"><div class="im"><img src="'+LW.img(l.p.img[0])+'" alt="">'+(l.qty>1?'<span>'+l.qty+'</span>':'')+'</div><div><h3>'+l.p.name+'</h3><p>'+l.p.k+' &middot; '+l.p.w.toFixed(1)+' g'+(sz?' &middot; '+sz:'')+(l.qty>1?' &middot; &times;'+l.qty:'')+'</p></div><b>EGP '+LW.f(l.p.price*l.qty)+'</b></div>'}).join('')
+  +'</div>'
+  +'<form class="promo" id="pf" novalidate><label class="vh" for="pc" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Promo code</label><input id="pc" placeholder="Promo code" autocomplete="off"><button type="submit">Apply</button></form><p class="pm" id="pm" aria-live="polite"></p>'
+  +'<div class="rows" id="rows"></div>'
+  +'<div class="lock" id="lock" role="status"></div>'
+  +'<button class="btn solid" type="button" id="go"><span class="spin" aria-hidden="true"></span><span id="goT"></span></button>'
+  +'<p class="fine">By placing your order you agree to our <a href="#">Terms</a>.</p>'
+  +'<div class="demo"><em>Sample</em>Try promo code <b>LEWIS10</b>. No real payment is taken in this mockup.</div>'
+  +'</aside></div>';
+  bind();sums();startLock();
+  $('#mbar').hidden=false;document.body.classList.add('has-bar');
+}
+function t0(){return totals(lines())}
+
+function sums(){var t=t0(),pick=dm()==='pick';
+  $('#rows').innerHTML='<div class="r"><span>Subtotal &middot; '+t.n+(t.n===1?' piece':' pieces')+'</span><b>EGP '+LW.f(t.sub)+'</b></div>'
+   +'<div class="r sub"><span>Gold '+LW.f(t.gold)+' + making '+LW.f(t.mk)+'</span></div>'
+   +(t.disc?'<div class="r disc"><span>Promo '+PROMO.code+'</span><b>&minus; EGP '+LW.f(t.disc)+'</b></div>':'')
+   +'<div class="r"><span>'+(pick?'Store pickup':'Insured delivery')+'</span><b>Free</b></div>'
+   +'<div class="r tot"><span>Total</span><b>EGP '+LW.f(t.tot)+'</b></div>';
+  var lbl=pm()==='card'?'Pay EGP '+LW.f(t.tot):'Place order';
+  $('#goT').textContent=lbl;$('#mbGo').textContent=pm()==='card'?'Pay now':'Place order';$('#mbT').textContent='EGP '+LW.f(t.tot);
+}
+function dm(){var r=$('input[name=dm]:checked');return r?r.value:'ship'}
+function pm(){var r=$('input[name=pm]:checked');return r?r.value:'card'}
+
+function startLock(){left=LOCK;clearInterval(tick);drawLock();tick=setInterval(function(){left--;if(left<=0){left=0;clearInterval(tick)}drawLock()},1000)}
+function drawLock(){var l=$('#lock');if(!l)return;
+  if(left>0){l.className='lock';l.innerHTML=IC_LOCK+'<div style="flex:1"><span>Gold price held for <b>'+mmss(left)+'</b></span><div class="bar"><i style="width:'+(left/LOCK*100)+'%"></i></div></div>';$('#go').disabled=false;$('#mbGo').disabled=false}
+  else{l.className='lock out';l.innerHTML=IC_LOCK+'<div><span>The price hold ended. Gold may have moved since.</span><br><button type="button" id="relock">Refresh total</button></div>';$('#go').disabled=true;$('#mbGo').disabled=true;
+    $('#relock').onclick=function(){startLock();sums();LW.toast&&LW.toast('Total refreshed at today\u2019s gold rate')}}}
+
+function bind(){
+  $$('input[name=dm]').forEach(function(r){r.onchange=function(){var p=dm()==='pick';$('#ship').hidden=p;$('#pick').hidden=!p;
+    $('#cashT').textContent=p?'Pay in store':'Cash on delivery';$('#cashS').textContent=p?'Pay when you pick up':'Pay when your order arrives';['fGov','fArea','fStreet'].forEach(function(id){if($('#'+id).classList.contains('bad'))check(id)});sums()}});
+  $$('input[name=pm]').forEach(function(r){r.onchange=sums});
+  $('#pf').onsubmit=function(e){e.preventDefault();var v=$('#pc').value.trim().toUpperCase(),m=$('#pm');
+    if(!v){m.className='pm bad';m.textContent='Enter a promo code.';return}
+    if(v===PROMO.code){promo=v;m.className='pm ok';m.innerHTML=PROMO.code+' applied &middot; '+PROMO.label+'<button type="button" id="rmP">Remove</button>';$('#pc').value='';
+      $('#rmP').onclick=function(){promo=null;m.textContent='';m.className='pm';sums()}}
+    else{m.className='pm bad';m.textContent='That code isn\u2019t valid.'}
+    sums()};
+  $$('#f input,#f select').forEach(function(i){i.addEventListener('input',function(){var f=i.closest('.f');if(f&&f.classList.contains('bad'))check(f.id)})});
+  $('#go').onclick=place;$('#mbGo').onclick=place;
+}
+
+var V={fFirst:function(){return $('#first').value.trim().length>0},fLast:function(){return $('#last').value.trim().length>0},
+  fPhone:function(){var d=$('#phone').value.replace(/\D/g,'').replace(/^20/,'').replace(/^0/,'');return /^1[0125]\d{8}$/.test(d)},
+  fEmail:function(){var v=$('#email').value.trim();return !v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
+  fGov:function(){return dm()==='pick'||!!$('#gov').value},fArea:function(){return dm()==='pick'||$('#area').value.trim().length>1},
+  fStreet:function(){return dm()==='pick'||$('#street').value.trim().length>2}};
+function check(id){var ok=V[id]();$('#'+id).classList.toggle('bad',!ok);var inp=$('#'+id+' input,#'+id+' select');if(inp)inp.setAttribute('aria-invalid',!ok);return ok}
+
+function place(){
+  if($('#go').disabled)return;
+  var bad=Object.keys(V).filter(function(id){return !check(id)});
+  if(bad.length){var f=$('#'+bad[0]);f.scrollIntoView({behavior:'smooth',block:'center'});var i=$('input,select',f);if(i)setTimeout(function(){i.focus({preventScroll:true})},350);return}
+  var t=t0(),go=$('#go');go.classList.add('busy');go.disabled=true;$('#goT').textContent=pm()==='card'?'Taking you to secure payment\u2026':'Placing your order\u2026';
+  setTimeout(function(){done(t)},1300);
+}
+
+function done(t){
+  clearInterval(tick);
+  var no='LW-'+new Date().getFullYear()+'-'+String(Math.floor(10000+Math.random()*89999)),pick=dm()==='pick',card=pm()==='card',name=$('#first').value.trim();
+  var o={no:no,at:Date.now(),items:LW.load('lwBag'),total:t.tot,method:pick?'pickup':'delivery',pay:card?'card':(pick?'store':'cod'),phone:$('#phone').value.trim()};
+  var all=LW.load('lwOrders');all.unshift(o);LW.save('lwOrders',all);LW.save('lwBag',[]);LW.badges&&LW.badges();
+  $('#mbar').hidden=true;document.body.classList.remove('has-bar');
+  app.innerHTML='<section class="done"><div class="ic">'+IC_OK+'</div><p class="eyebrow">'+(card?'Payment received':'Order placed')+'</p><h1>Thank you, <em>'+esc(name)+'</em></h1>'
+   +'<p class="lead">We&rsquo;ve texted your order details to <b>'+esc($('#phone').value.trim())+'</b>.</p><span class="ono">'+no+'</span>'
+   +'<div class="dl"><div><span>Total</span><b>EGP '+LW.f(t.tot)+'</b></div><div><span>Payment</span><b>'+(card?'Card &middot; paid':(pick?'Pay in store':'Cash on delivery'))+'</b></div><div><span>'+(pick?'Pickup':'Delivery')+'</span><b>'+(pick?'Lewis store &middot; next working day':'Insured &middot; 2&ndash;4 working days')+'</b></div></div>'
+   +'<ul class="nx"><li><span>1</span>We check every piece and its weight before it leaves the workshop.</li><li><span>2</span>'+(pick?'We text you when your order is ready to pick up.':'We text you a tracking link when your order ships.')+'</li><li><span>3</span>Free sizing in store after you buy.</li></ul>'
+   +'<div class="row2"><a class="btn solid" href="products.html">Continue shopping</a><a class="btn" href="index.html">Back to home</a></div>'
+   +'<div class="demo" style="max-width:460px;margin:24px auto 0;text-align:left"><em>Sample</em>Order tracking page is next. Your bag was emptied.</div></section>';
+  scrollTo(0,0);
+}
+
+render();
+})();
+</script>
+</body>
+</html>

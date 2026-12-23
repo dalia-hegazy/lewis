@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="au">
+<div class="au-w">
+<div class="au-art" aria-hidden="true"><img src="img/auth-v3.jpg" alt="" style="object-position:50% 20%"><div class="au-q"><p>Fine gold, <em>honestly priced.</em></p><span>Lewis Fine Jewelry &middot; Egypt &amp; USA</span></div></div>
+<main class="au-p ax">
+<div class="ax-bar"><a class="au-back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Back to store</span></a><a class="logo ax-logo" href="index.html" aria-label="Lewis Jewelry home"><span><b>LEWIS</b><small>Fine Jewelry</small></span></a><a class="ax-help" href="contact.html">Need help?</a></div>
+
+<div class="au-f ax-col">
+<section class="step" id="sIn">
+<h1>Welcome <em>back</em></h1>
+<p class="au-sub">Sign in with the phone number or email on your account.</p>
+
+<div class="au-msg ok" id="okMsg" role="status" hidden></div>
+<div class="au-msg bad" id="top" role="alert" hidden></div>
+
+<form class="au-form" id="f" novalidate>
+<label class="fld" id="fId"><span>Phone or email</span>
+<input id="id" type="text" autocomplete="username" inputmode="email" placeholder="010 1234 5678 or you@example.com" aria-describedby="idM" required>
+<p class="msg" id="idM">Enter your phone number or email.</p></label>
+
+<div class="fld" id="fPw"><span><label for="pw">Password</label></span>
+<div class="pw"><input id="pw" type="password" autocomplete="current-password" aria-describedby="pwM" required><button type="button" aria-label="Show password" aria-pressed="false"><svg class="s" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="h" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+<p class="msg" id="pwM">Enter your password.</p><a class="ax-fgt" href="forgot.html" id="fgt">Forgot password?</a></div>
+
+<button class="btn solid" type="submit" id="go"><span class="spin" aria-hidden="true"></span><span id="goT">Sign in</span></button>
+</form>
+
+<p class="au-alt">New to Lewis?<a href="register.html" id="toReg">Create an account</a></p>
+<div class="au-demo"><em>Sample</em>Try <b>010 0000 0001</b> with password <b>Lewis2026</b>, or create a new account.</div>
+</section>
+
+<section class="step au-done" id="sOn" hidden>
+<div class="ic" style="border-color:#D8C29A;background:#fff;color:var(--bronze)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></div>
+<p class="eyebrow">You&rsquo;re signed in</p>
+<h1>Hello <em>again</em></h1>
+<p class="au-sub">Signed in as <b id="who"></b></p>
+<a class="btn solid" href="index.html" id="cont">Continue shopping</a>
+<button class="btn" type="button" id="out">Sign out</button>
+</section>
+</div>
+<div class="ax-foot"><span>&copy; 2026 Lewis Jewelry</span><a href="#">Privacy</a><a href="#">Terms</a></div>
+</main>
+</div>
+<script src="js/auth.js"></script>
+<script>
+(function(){
+var f=$('#f'),top=$('#top'),id=$('#id'),pw=$('#pw'),go=$('#go'),K='lwTriesIn',nx=AU.next();
+if(nx!=='index.html'){$('#toReg').href='register.html?next='+encodeURIComponent(nx);$('#cont').href=nx}
+function signedIn(){var s=AU.session();if(s&&s.role==='customer'){var u=AU.find({phone:s.phone});$('#who').textContent=u&&u.email?u.email:AU.pretty(s.phone);$('#sIn').hidden=true;$('#sOn').hidden=false;return true}return false}
+$('#out').onclick=function(){AU.session(null);$('#sOn').hidden=true;$('#sIn').hidden=false;var o=$('#okMsg');o.textContent='You\u2019ve signed out.';o.hidden=false;id.focus()};
+if(/[?&]reset=1/.test(location.search)){var o=$('#okMsg');o.textContent='Your password was changed. Sign in with your new password.';o.hidden=false}
+function lock(){var s=AU.lockLeft(K);if(!s)return false;go.disabled=true;
+  top.innerHTML='<span>Too many tries. Wait <b id="lk"></b> and try again, or <a href="forgot.html" style="color:inherit;text-decoration:underline">reset your password</a>.</span>';top.hidden=false;
+  AU.countdown($('#lk'),s,AU.mmss,function(){go.disabled=false;top.hidden=true});return true}
+id.addEventListener('input',function(){AU.ok($('#fId'))});pw.addEventListener('input',function(){AU.ok($('#fPw'))});
+f.addEventListener('submit',function(e){e.preventDefault();if(lock())return;top.hidden=true;$('#okMsg').hidden=true;
+  var bad=[];if(!id.value.trim()){AU.err($('#fId'));bad.push(id)}if(!pw.value){AU.err($('#fPw'));bad.push(pw)}if(bad.length){bad[0].focus();return}
+  AU.busy(go,true);$('#goT').textContent='Signing in';
+  setTimeout(function(){AU.busy(go,false);$('#goT').textContent='Sign in';
+    var u=AU.find(AU.ident(id.value));
+    if(!u||u.pw!==pw.value){var t=AU.fail(K);if(lock())return;
+      top.innerHTML='<span>That phone, email or password isn&rsquo;t right. Check and try again.</span>';top.hidden=false;pw.value='';pw.focus();return}
+    AU.clearTries(K);
+    if(!u.verified){AU.pending({purpose:'register',phone:u.phone,email:u.email,pw:u.pw,next:nx,sent:Date.now()});location.href='verify.html';return}
+    AU.session({phone:u.phone,role:'customer'});location.href=nx;
+  },700);
+});
+if(!signedIn()){lock();id.focus()}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forgot password — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="au">
+<div class="au-w">
+<div class="au-art" aria-hidden="true"><img src="img/look3.jpg" alt="" style="object-position:74% center"><div class="au-q"><p>It happens. <em>We&rsquo;ll help.</em></p><span>Lewis Fine Jewelry &middot; Egypt &amp; USA</span></div></div>
+<main class="au-p">
+<div class="au-top"><a class="logo" href="index.html" aria-label="Lewis Jewelry home"><span><b>LEWIS</b><small>Fine Jewelry</small></span></a><a class="au-back" href="login.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Back to sign in</span></a></div>
+
+<div class="au-f">
+<p class="eyebrow">Reset password</p>
+<h1>Forgot your <em>password?</em></h1>
+<p class="au-sub">Enter the phone number or email on your account. We&rsquo;ll text a code to the phone number on file.</p>
+
+<form class="au-form" id="f" novalidate>
+<label class="fld" id="fId"><span>Phone or email</span>
+<input id="id" type="text" autocomplete="username" inputmode="email" placeholder="010 1234 5678 or you@example.com" aria-describedby="idM" required>
+<p class="msg" id="idM">Enter your phone number or email.</p></label>
+<button class="btn solid" type="submit" id="go"><span class="spin" aria-hidden="true"></span>Send code</button>
+</form>
+<p class="au-alt">Remembered it?<a href="login.html">Sign in</a></p>
+</div>
+<div class="au-foot"><span>&copy; 2026 Lewis Jewelry</span><span><a href="contact.html">No longer have this phone? Contact us</a></span></div>
+</main>
+</div>
+<script src="js/auth.js"></script>
+<script>
+(function(){
+var f=$('#f'),id=$('#id');
+id.addEventListener('input',function(){AU.ok($('#fId'))});
+f.addEventListener('submit',function(e){e.preventDefault();
+  var x=AU.ident(id.value);if(!x.phone&&!x.email){AU.err($('#fId'),id.value.trim()?'Enter a valid phone number or email.':'Enter your phone number or email.');id.focus();return}
+  AU.busy($('#go'),true);
+  // same next step whether or not the account exists, so no one can check who has an account
+  setTimeout(function(){var u=AU.find(x);AU.pending({purpose:'reset',phone:u?u.phone:(x.phone||'+201000000099'),known:!!u,sent:Date.now()});location.href='verify.html'},700);
+});
+id.focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+/* Lewis Jewelry · sign in, register, verify, reset, admin */
+body.au{min-height:100vh;background:var(--ivory)}
+.au-w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
+.au-art{position:relative;overflow:hidden;background:var(--beige)}
+.au-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% center;animation:auZoom 14s ease-out both}
+@keyframes auZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.au-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,0) 45%,rgba(10,9,7,.62))}
+.au-q{position:absolute;left:clamp(28px,4vw,56px);right:clamp(28px,4vw,56px);bottom:clamp(28px,4vw,56px);z-index:1;color:#FAF6EE}
+.au-q p{font:400 clamp(30px,2.8vw,42px)/1.12 'Cormorant Garamond',serif}
+.au-q p em{color:var(--gl)}
+.au-q span{display:block;margin-top:14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#E3D3AE}
+
+.au-p{display:flex;flex-direction:column;min-height:100vh;padding:26px clamp(24px,4.5vw,72px) 28px}
+.au-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.au-top .logo{align-items:flex-start;text-align:left}
+.au-top .logo b{font-size:26px;padding-left:0}.au-top .logo small{padding-left:0}
+.au-back{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.au-back:hover{color:var(--ink)}
+.au-back svg{transform:rotate(180deg)}
+.au-f{width:100%;max-width:430px;margin:auto;padding:40px 0}
+.au-f .eyebrow{margin-bottom:12px}
+.au-f h1{font:500 clamp(40px,3.6vw,52px)/1.04 'Cormorant Garamond',serif}
+.au-f h1 em{font-style:italic;color:var(--bronze)}
+.au-sub{margin-top:12px;font-size:15px;line-height:1.65;color:var(--muted)}
+.au-sub b{color:var(--ink);font-weight:500;white-space:nowrap}
+.au-form{display:grid;gap:18px;margin-top:30px}
+.au-form .fld>span{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.au-form .fld>span i{font-style:normal;letter-spacing:.06em;text-transform:none;font-size:12px;color:#9A907F;font-weight:400}
+.au-form .fld>span a{letter-spacing:.06em;text-transform:none;font-size:12.5px;color:var(--gd);font-weight:500}
+.au-form .fld>span a:hover{text-decoration:underline}
+.fld .msg{line-height:1.45}
+
+/* phone with country code */
+.tel{display:flex;border:1px solid var(--line);border-radius:3px;background:#fff;transition:border-color .2s}
+.tel:focus-within{border-color:#B99A68}
+.fld.err .tel{border-color:#C0705E}
+.tel select{flex:none;width:auto;min-height:50px;border:0!important;border-right:1px solid var(--line)!important;border-radius:0;padding:0 30px 0 14px;font:500 15px Inter,sans-serif;background:#FBF8F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237A5A12' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;color:var(--ink)}
+.tel input{border:0!important;min-height:50px;letter-spacing:.04em}
+
+/* password with reveal */
+.pw{position:relative}
+.pw input{padding-right:52px}
+.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+.pw button:hover{color:var(--ink)}
+.pw button .h{display:none}.pw button[aria-pressed=true] .s{display:none}.pw button[aria-pressed=true] .h{display:block}
+.rules{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.rules li{display:flex;align-items:center;gap:6px;transition:color .2s}
+.rules li::before{content:"";width:14px;height:14px;border-radius:50%;border:1px solid #CFC2A6;transition:.2s;background:#fff}
+.rules li.ok{color:var(--ok)}
+.rules li.ok::before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M1 3l2 2 4-4' fill='none' stroke='white' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center}
+.fld .good{display:none;margin-top:6px;font-size:12.5px;color:var(--ok)}
+.fld.match .good{display:block}
+
+.au-form .btn{width:100%;margin-top:6px}
+.btn .spin{display:none;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:auSpin .7s linear infinite}
+.btn.busy{pointer-events:none}.btn.busy .spin{display:inline-block}
+@keyframes auSpin{to{transform:rotate(360deg)}}
+.au-note{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.au-note a{color:var(--ink);border-bottom:1px solid #C2A46E}
+.au-alt{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.au-alt a{color:var(--ink);font-weight:500;border-bottom:1px solid #C2A46E;padding-bottom:2px;margin-left:4px}
+.au-alt a:hover{color:var(--gd)}
+
+/* alerts */
+.au-msg{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:4px;font-size:13.5px;line-height:1.55;margin-top:24px}
+.au-msg[hidden]{display:none}
+.au-msg svg{flex:none;margin-top:1px}
+.au-msg.bad{background:#F7E9E4;color:#7E2F23;border:1px solid #EBCFC6}
+.au-msg.info{background:var(--beige);color:#3A332B;border:1px solid var(--line)}
+.au-msg.ok{background:#E8F0EA;color:#2E5139;border:1px solid #CFE0D4}
+.au-msg b{font-weight:600}
+
+/* sample hint (no SMS in the mockup) */
+.au-demo{margin-top:22px;padding:12px 14px;border:1px dashed #CDBB93;border-radius:4px;font-size:12.5px;line-height:1.6;color:var(--muted);background:rgba(255,255,255,.5)}
+.au-demo b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+.au-demo em{font-style:normal;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gd);margin-right:6px}
+
+/* OTP boxes */
+.otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:30px}
+.otp input{width:100%;height:64px;border:1px solid var(--line);border-radius:4px;background:#fff;text-align:center;font:500 30px 'Cormorant Garamond',serif;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s;caret-color:var(--bronze)}
+.otp input:focus{border-color:#B99A68;box-shadow:0 0 0 3px rgba(185,154,104,.18)}
+.otp input.fill{border-color:#CDB98A}
+.otp.err input{border-color:#C0705E;background:#FDF6F3}
+.otp.ok input{border-color:var(--ok);background:#F1F6F2}
+.otp.shake{animation:auShake .4s}
+.otp input:disabled{background:#F4EFE5;color:#A39985}
+@keyframes auShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.otp-m{min-height:22px;margin-top:12px;font-size:13px;color:#9A3B2E}
+.otp-r{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--muted)}
+.otp-r button{background:none;border:0;padding:0;min-height:32px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink);border-bottom:1px solid #C2A46E}
+.otp-r button:disabled{color:#A39985;border-bottom-color:transparent;cursor:default;letter-spacing:.06em;text-transform:none;font-size:13.5px;font-weight:400}
+
+/* done */
+.au-done{text-align:center}
+.au-done .ic{width:76px;height:76px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;border:1px solid #CFE0D4;background:#F1F6F2;color:var(--ok);animation:auPop .5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes auPop{from{transform:scale(.6);opacity:0}}
+.au-done .au-sub{max-width:360px;margin-left:auto;margin-right:auto}
+.au-done .btn{width:100%;margin-top:28px}
+.au-done .btn+.btn{margin-top:10px}
+
+.au-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#9A907F}
+.au-foot a:hover{color:var(--ink)}
+.step{animation:auIn .45s ease both}
+@keyframes auIn{from{opacity:0;transform:translateY(10px)}}
+.step[hidden]{display:none}
+
+@media(max-width:900px){
+ .au-w{grid-template-columns:1fr}
+ .au-art{display:none}
+}
+@media(max-width:480px){
+ .au-p{padding:18px 20px 22px}
+ .au-top .logo b{font-size:22px}
+ .au-back span{display:none}
+ .au-f{padding:28px 0}
+ .otp{gap:7px}.otp input{height:56px;font-size:26px}
+}
+
+/* admin */
+body.adm{background:var(--black)}
+.adm-w{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;background:radial-gradient(ellipse at 50% 0%,#2A2318,var(--black) 70%)}
+.adm-c{width:100%;max-width:440px;background:var(--ivory);border-radius:6px;padding:clamp(28px,4vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.adm-c .au-f{padding:0;margin:0}
+.adm-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:22px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.adm-h .logo{align-items:flex-start;text-align:left}.adm-h .logo b{font-size:22px;padding-left:0}.adm-h .logo small{padding-left:0}
+.adm-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--gl);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.adm-c h1{font-size:clamp(34px,3vw,42px)}
+.adm-foot{margin-top:22px;font-size:12px;color:#8C8274;text-align:center}
+.adm-foot a{color:#CDB98A}
+
+/* one screen, no page scroll (desktop) */
+.au-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.au-2+.rules{margin-top:-6px}
+@media(min-width:901px){
+ .au-w,.au-p{height:100vh;height:100dvh;min-height:0}
+ .au-p{padding:22px clamp(32px,4.5vw,72px) 18px;overflow-y:auto}
+ .au-f{padding:18px 0}
+ .au-f h1{font-size:clamp(38px,3.2vw,48px)}
+ .au-sub{margin-top:10px;font-size:14.5px;line-height:1.6}
+ .au-form{gap:14px;margin-top:24px}
+ .au-form .fld>span{margin-bottom:6px}
+ .fld input,.tel select{min-height:48px}
+ .tel input{min-height:46px}
+ .au-alt{margin-top:20px;padding-top:18px}
+ .au-demo{margin-top:16px}
+ .au-msg{margin-top:18px}
+}
+@media(min-width:901px) and (max-height:810px){
+ .au-p{padding-top:16px;padding-bottom:14px}
+ .au-top .logo b{font-size:22px}
+ .au-f{padding:0}
+ .au-f .eyebrow{margin-bottom:8px}
+ .au-f h1{font-size:clamp(34px,2.8vw,42px)}
+ .au-sub{margin-top:6px;font-size:14px}
+ .au-form{gap:11px;margin-top:18px}
+ .fld input,.tel select{min-height:44px}
+ .tel input{min-height:42px}
+ .au-form .btn{min-height:48px;margin-top:2px}
+ .au-alt{margin-top:12px;padding-top:12px}
+ .au-form .au-note{margin-top:-4px}
+ .au-demo{margin-top:12px;padding:9px 12px}
+ .au-msg{margin-top:14px;padding:11px 14px}
+}
+@media(max-width:900px){
+ .au-p{min-height:100vh;min-height:100dvh;padding-top:16px;padding-bottom:14px}
+ .au-f{padding:14px 0 10px}
+ .au-f .eyebrow{margin-bottom:6px}
+ .au-f h1{font-size:34px}
+ .au-sub{margin-top:6px;font-size:14px;line-height:1.55}
+ .au-form{gap:11px;margin-top:18px}
+ .au-form .fld>span{margin-bottom:5px}
+ .fld input,.tel select{min-height:46px}.tel input{min-height:44px}
+ .au-2{gap:10px}
+ .rules{gap:4px 12px;font-size:12px}
+ .au-form .btn{min-height:48px;margin-top:2px}
+ .au-alt{margin-top:14px;padding-top:12px}
+ .au-demo{margin-top:12px;padding:9px 12px}
+}
+
+/* tall desktop screens: give the form room to breathe */
+@media(min-width:901px) and (min-height:860px){
+ .au-f{max-width:460px}
+ .au-f .eyebrow{margin-bottom:14px}
+ .au-f h1{font-size:clamp(44px,3.4vw,58px)}
+ .au-sub{margin-top:14px;font-size:15.5px;line-height:1.7}
+ .au-form{gap:clamp(16px,3.4vh - 10px,26px);margin-top:clamp(26px,5vh - 8px,44px)}
+ .au-form .fld>span{margin-bottom:9px}
+ .fld input,.tel select{min-height:clamp(48px,2vh + 34px,56px)}
+ .tel input{min-height:clamp(46px,2vh + 32px,54px)}
+ .au-form .btn{min-height:56px;margin-top:8px}
+ .au-alt{margin-top:clamp(22px,4vh - 8px,36px);padding-top:clamp(20px,3vh,28px)}
+ .au-demo{margin-top:clamp(16px,2.6vh,24px)}
+ .rules{margin-top:2px}
+}
+/* register has more fields: a little tighter so it still fits */
+@media(min-width:901px) and (min-height:860px){
+ .reg .au-form{gap:clamp(14px,3.4vh - 16px,24px);margin-top:clamp(22px,5vh - 18px,40px)}
+ .reg .au-form .btn{min-height:52px;margin-top:4px}
+ .reg .au-alt{margin-top:clamp(16px,4vh - 18px,32px);padding-top:clamp(16px,3vh - 8px,26px)}
+}
+
+/* the shared site css pads every <main> for the page footer; auth pages have none */
+body.au .au-p{padding-bottom:22px}
+@media(min-width:901px){body.au .au-p{padding-bottom:18px}}
+@media(min-width:901px) and (max-height:810px){body.au .au-p{padding-bottom:14px}}
+@media(max-width:900px){body.au .au-p{padding-bottom:14px}}
+
+/* desktop: spacing grows with the screen height so the form fills the panel */
+@media(min-width:901px){
+ body.au .au-f{padding:0;max-width:460px}
+ body.au .au-f .eyebrow{margin-bottom:1.4vh}
+ body.au .au-f h1{font-size:clamp(36px,5.6vh,62px)}
+ body.au .au-sub{margin-top:1.4vh;font-size:clamp(14px,2vh,16px)}
+ body.au .au-form{gap:2.5vh;margin-top:4.2vh}
+ body.au .au-form .fld>span{margin-bottom:1.1vh}
+ body.au .fld input,body.au .tel select{min-height:clamp(44px,6.6vh,60px)}
+ body.au .tel input{min-height:clamp(42px,6.6vh - 2px,58px)}
+ body.au .au-form .btn{min-height:clamp(48px,7.2vh,62px);margin-top:.8vh}
+ body.au .rules{margin-top:.6vh}
+ body.au .au-2+.rules{margin-top:-.6vh}
+ body.au .au-alt{margin-top:3.6vh;padding-top:3vh}
+ body.au .au-demo{margin-top:2.6vh;padding:1.5vh 14px}
+ body.au .au-msg{margin-top:2.4vh}
+}
+/* sign in has fewer fields: more room between them */
+@media(min-width:901px){
+ body.au:not(.reg) .au-f .eyebrow{margin-bottom:2vh}
+ body.au:not(.reg) .au-sub{margin-top:2vh}
+ body.au:not(.reg) .au-form{gap:4.2vh;margin-top:6.5vh}
+ body.au:not(.reg) .au-form .fld>span{margin-bottom:1.6vh}
+ body.au:not(.reg) .au-form .btn{margin-top:1.6vh}
+ body.au:not(.reg) .au-alt{margin-top:5.5vh;padding-top:4.5vh}
+ body.au:not(.reg) .au-demo{margin-top:3.6vh}
+}
+
+/* ===== v2 layout: sign in + create account share one structure =====
+   bar (back / help) · centered logo · tabs · title · form · legal footer */
+.ax{--s:clamp(10px,2.3vh,24px)}
+.ax-bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ax-help{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ax-help:hover{color:var(--ink)}
+body.au .ax .ax-col{width:100%;max-width:440px;margin:auto;padding:var(--s) 0}
+.ax-logo{display:flex;flex-direction:column;align-items:center;text-align:center;width:max-content;margin:0 auto}
+.ax-logo b{font-size:clamp(24px,3.6vh,32px)}
+.ax-tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:calc(var(--s) * 1.4);border-bottom:1px solid var(--line)}
+.ax-tabs a{position:relative;display:block;padding:calc(var(--s) * .7) 0;text-align:center;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:#9A907F;transition:color .2s}
+.ax-tabs a:hover{color:var(--ink)}
+.ax-tabs a[aria-current]{color:var(--ink)}
+.ax-tabs a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#B8902F,#D4AF37)}
+body.au .ax h1{margin-top:calc(var(--s) * 1.5);text-align:center;font-size:clamp(32px,5vh,50px)}
+body.au .ax .au-sub{margin:calc(var(--s) * .5) auto 0;max-width:360px;text-align:center;font-size:clamp(13.5px,1.9vh,15.5px);line-height:1.6}
+body.au .ax .au-form{gap:var(--s);margin-top:calc(var(--s) * 1.4)}
+body.au .ax .au-form .fld>span{margin-bottom:calc(var(--s) * .4)}
+body.au .ax .fld input,body.au .ax .tel select{min-height:clamp(44px,6.4vh,54px)}
+body.au .ax .tel input{min-height:clamp(42px,6.4vh - 2px,52px)}
+body.au .ax .au-form .btn{min-height:clamp(48px,6.8vh,56px);margin-top:calc(var(--s) * .3)}
+body.au .ax .au-2+.rules{margin-top:calc(var(--s) * -.5)}
+body.au .ax .au-form .au-note{margin-top:calc(var(--s) * -.4);text-align:center}
+.ax-fgt{display:block;width:max-content;margin:8px 0 0 auto;font-size:12.5px;color:var(--gd);font-weight:500}
+.ax-fgt:hover{text-decoration:underline}
+body.au .ax .au-demo{margin-top:calc(var(--s) * 1.2);padding:10px 14px;text-align:center}
+body.au .ax .au-msg{margin-top:var(--s)}
+.ax-foot{display:flex;justify-content:center;gap:18px;font-size:11.5px;color:#9A907F}
+.ax-foot a:hover{color:var(--ink)}
+@media(max-width:900px){
+ .ax{--s:clamp(10px,1.9vh,18px)}
+ body.au .ax .ax-col{padding:calc(var(--s) * 1.2) 0}
+}
+@media(max-width:480px){.ax-help{display:none}}
+.ax-tabs[hidden]{display:none}
+body.au .ax .au-alt{text-align:center;margin-top:calc(var(--s) * 1.2);padding-top:var(--s)}
+/* logo sits at the very top, centered in the bar */
+.ax-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.ax-bar .au-back{justify-self:start}.ax-bar .ax-help{justify-self:end}
+.ax-bar .ax-logo b{font-size:clamp(24px,3.4vh,30px)}
+body.au .ax h1{margin-top:0}
+body.au .ax #fPw+.rules{margin-top:calc(var(--s) * -.6)}
+@media(min-width:901px) and (max-height:700px){body.au.reg .ax{--s:clamp(8px,2vh,24px)}}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States &amp; system screens — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<style>
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.toc a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;font-size:13px}.toc a:hover{border-color:#B99A68}
+.sx{padding-top:clamp(48px,6vw,80px)}
+.sx-h{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,360px);gap:24px;align-items:start;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.sx-h .no{font:500 44px/1 'Cormorant Garamond',serif;color:#C9B892;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.sx-h h2{font-size:34px;line-height:1.1}
+.sx-h p{font-size:13.5px;line-height:1.7;color:var(--muted)}
+.sx-h p b{color:var(--ink);font-weight:600}
+.frame{border:1px solid var(--line);border-radius:6px;background:var(--ivory);padding:clamp(20px,3vw,36px);position:relative}
+.frame::before{content:attr(data-where);position:absolute;top:-10px;left:20px;padding:2px 10px;background:var(--ivory);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.mini div{background:var(--ivory);padding:20px}
+.mini b{display:block;font:500 34px/1 'Cormorant Garamond',serif;color:#B9AE9C}.mini span{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+.pv{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;transition:box-shadow .3s,border-color .3s}
+.pv:hover{border-color:#C9A13F;box-shadow:0 18px 40px rgba(23,19,15,.08)}
+.pv iframe{display:block;width:200%;height:880px;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none}
+.pv .ifw{height:440px;overflow:hidden}
+.pv p{display:flex;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--line);font-size:13px}.pv p span{color:var(--gd);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.price-s{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.price-s strong{font:500 46px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.price-s em{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--warn);border:1px solid #E7CF9E;border-radius:3px;padding:3px 7px}
+.fe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:640px}
+@media(max-width:1023px){.sx-h{grid-template-columns:minmax(0,1fr);gap:8px}.two,.fe{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<section class="ph"><div class="wrap">
+<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">States</span></nav>
+<p class="eyebrow">For the team &middot; design handoff</p><h1 class="h1">States &amp; <em>system screens</em></h1>
+<p class="lead">Every screen has a loading, empty and error version. These are the shared states, with where each one appears.</p>
+<nav class="toc" aria-label="States"><a href="#s1">Loading</a><a href="#s2">No results</a><a href="#s3">Empty wishlist</a><a href="#s4">Price out of date</a><a href="#s5">Price unavailable</a><a href="#s6">Form errors</a><a href="#s7">404 &amp; 503</a></nav>
+</div></section>
+
+<section class="sec sx" id="s1"><div class="wrap">
+<div class="sx-h"><span class="no">01</span><h2>Loading</h2><p>Shown while the catalog, a collection or related pieces load. Skeleton cards keep the grid size so nothing jumps. <b>Used in:</b> catalog, collection, product.</p></div>
+<div class="frame" data-where="Catalog grid"><div class="grid g4" id="sk"></div></div>
+</div></section>
+
+<section class="sec sx" id="s2"><div class="wrap">
+<div class="sx-h"><span class="no">02</span><h2>No results</h2><p>A search or filter with nothing to show. It always offers a way out: clear filters, popular searches, or the store. <b>Used in:</b> catalog, collection, calculator.</p></div>
+<div class="frame" data-where="Catalog &middot; search"><div class="state"><div class="ic" id="i2"></div><h2>No pieces match &ldquo;emerald&rdquo;</h2><p>Try fewer filters or another word. Or send us the SKU or a photo, and we&rsquo;ll check every store.</p><div class="row"><a class="btn solid" href="products.html">Clear filters</a><a class="btn" href="tel:+201117999070">Call the store</a></div><div class="row" style="margin-top:16px;gap:8px"><a class="btn sm" href="products.html?q=ring">Rings</a><a class="btn sm" href="products.html?q=chain">Chains</a><a class="btn sm" href="products.html?k=21K">21K gold</a></div></div></div>
+</div></section>
+
+<section class="sec sx" id="s3"><div class="wrap">
+<div class="sx-h"><span class="no">03</span><h2>Empty wishlist &amp; empty category</h2><p>First visit, nothing saved yet. And a collection count when the budget reaches none of it. <b>Used in:</b> wishlist, calculator.</p></div>
+<div class="two">
+<div class="frame" data-where="Wishlist"><div class="state"><div class="ic" id="i3"></div><h3>Nothing saved yet</h3><p>Tap the heart on any piece to keep it here, and compare later.</p><div class="row"><a class="btn solid" href="products.html">Browse the catalog</a></div></div></div>
+<div class="frame" data-where="Calculator &middot; by category"><div class="mini"><div><b>0 <small style="font:500 11px Inter;letter-spacing:.12em;color:var(--muted)">OF 4</small></b><span>Bracelets &amp; bangles<br>Starts at EGP 18,610</span></div><div><b>&mdash;</b><span>Anklets<br>None in 21K</span></div></div></div>
+</div>
+</div></section>
+
+<section class="sec sx" id="s4"><div class="wrap">
+<div class="sx-h"><span class="no">04</span><h2>Price out of date</h2><p>The rate is older than <b>15 minutes</b>. Prices stay visible but are marked as estimates, with the time they were observed. The store confirms before payment. <b>Used in:</b> rate strip, gold prices, product, calculator.</p></div>
+<div class="frame" data-where="Rate strip + product price" style="padding:0">
+<div class="rs" style="border-bottom:1px solid var(--line);border-radius:6px 6px 0 0"><div class="rs-in"><span>Gold today</span><span>21K <b>EGP 4,000</b></span><span>24K <b>4,570</b></span><span>18K <b>3,430</b></span><span>per gram &middot; observed 20 Dec &middot; 07:34</span><span class="fr stale">Out of date</span></div></div>
+<div style="padding:clamp(20px,3vw,36px);max-width:620px"><div class="price-s"><strong>EGP 18,580</strong><em>Estimate</em></div><p style="margin-top:10px;font-size:13px;color:var(--muted)">At the 21K rate observed 20 Dec &middot; 07:34 &middot; <span class="fr stale">Out of date</span></p>
+<div class="banner" style="margin-top:16px"><span class="bi">!</span><div><b>The gold rate is out of date.</b> This price is an estimate. The store confirms the final price before you pay.</div></div></div>
+</div>
+<p style="margin-top:14px;font-size:13px;color:var(--muted)">Shown automatically when the live rate stops updating for more than 15 minutes. Normally the rate refreshes every minute and the bar shows <span class="fr">Live</span>.</p>
+</div></section>
+
+<section class="sec sx" id="s5"><div class="wrap">
+<div class="sx-h"><span class="no">05</span><h2>Price unavailable</h2><p>The rate feed is not answering. We show no number rather than an old one, and point to the phone. <b>Used in:</b> gold prices, calculator.</p></div>
+<div class="frame" data-where="Gold prices"><div class="banner bad"><span class="bi">!</span><div><b>Prices are unavailable right now.</b> We hide them rather than show old numbers. Call the store for today&rsquo;s price.</div><a class="btn sm" href="tel:+201117999070">Call the store</a></div>
+<div class="mini" style="margin-top:18px"><div><b style="color:var(--ink)">21K</b><span>We sell &middot; &mdash;</span></div><div><b style="color:var(--ink)">18K</b><span>We sell &middot; &mdash;</span></div></div></div>
+</div></section>
+
+<section class="sec sx" id="s6"><div class="wrap">
+<div class="sx-h"><span class="no">06</span><h2>Form errors</h2><p>Errors show under the field, in plain words, after the person leaves the field or presses send. <b>Used in:</b> contact, newsletter.</p></div>
+<div class="frame" data-where="Contact &middot; ask about a piece"><div class="fe">
+<label class="fld err"><span>Mobile number</span><input value="0111 55" aria-invalid="true"><em class="msg">Enter an 11-digit mobile number.</em></label>
+<label class="fld err"><span>SKU</span><input value="LW-R21-9999" aria-invalid="true" style="font-family:ui-monospace,Consolas,monospace"><em class="msg">We couldn&rsquo;t find this SKU. Check it, or leave it empty.</em></label>
+</div></div>
+</div></section>
+
+<section class="sec sx" id="s7"><div class="wrap">
+<div class="sx-h"><span class="no">07</span><h2>Not found &amp; maintenance</h2><p>Full pages. <b>404</b> keeps the header, search and popular pieces. <b>503</b> drops the shop and points to the stores, which stay open.</p></div>
+<div class="two">
+<a class="pv" href="404.html"><div class="ifw"><iframe src="404.html" title="404 page preview" loading="lazy" tabindex="-1"></iframe></div><p>404 &middot; Page not found<span>Open</span></p></a>
+<a class="pv" href="503.html"><div class="ifw"><iframe src="503.html" title="503 page preview" loading="lazy" tabindex="-1"></iframe></div><p>503 &middot; Back shortly<span>Open</span></p></a>
+</div>
+<div class="two" style="margin-top:24px">
+<a class="pv" href="product.html?sku=LW-X00-0000"><p style="border-top:0">Product with an unknown SKU<span>Open</span></p></a>
+<a class="pv" href="collection.html?c=watches"><p style="border-top:0">Collection that doesn&rsquo;t exist<span>Open</span></p></a>
+</div>
+</div></section>
+</main>
+<script src="js/lewis.js"></script>
+<script>$('#sk').innerHTML=LW.skeleton(4);$('#i2').innerHTML=LW.IC.search;$('#i3').innerHTML=LW.IC.heart;</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account — LEWIS Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lewis.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="au reg">
+<div class="au-w">
+<div class="au-art" aria-hidden="true"><img src="img/auth-v3.jpg" alt="" style="object-position:50% 20%"><div class="au-q"><p>Your gold, <em>kept close.</em></p><span>Lewis Fine Jewelry &middot; Egypt &amp; USA</span></div></div>
+<main class="au-p ax">
+<div class="ax-bar"><a class="au-back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Back to store</span></a><a class="logo ax-logo" href="index.html" aria-label="Lewis Jewelry home"><span><b>LEWIS</b><small>Fine Jewelry</small></span></a><a class="ax-help" href="contact.html">Need help?</a></div>
+
+<div class="au-f ax-col">
+<h1>Create your <em>account</em></h1>
+<p class="au-sub">Track orders and save pieces you love. We&rsquo;ll text a code to confirm your phone.</p>
+
+<div class="au-msg bad" id="top" role="alert" hidden></div>
+
+<form class="au-form" id="f" novalidate>
+<div class="fld" id="fPhone"><span><label for="phone">Phone number</label> <i>Required</i></span>
+<div class="tel"><select id="cc" aria-label="Country code"><option value="20">EG +20</option><option value="1">US +1</option></select><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="010 1234 5678" aria-describedby="phoneM" required></div>
+<p class="msg" id="phoneM">Enter a valid mobile number.</p></div>
+
+<label class="fld" id="fEmail"><span>Email <i>Optional</i></span>
+<input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="emailM">
+<p class="msg" id="emailM">Enter a valid email, or leave it empty.</p></label>
+
+<div class="fld" id="fPw"><span><label for="pw">Password</label></span>
+<div class="pw"><input id="pw" type="password" autocomplete="new-password" aria-describedby="rules pwM" required><button type="button" aria-label="Show password" aria-pressed="false"><svg class="s" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="h" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+<p class="msg" id="pwM">Your password needs all three.</p></div>
+<ul class="rules" id="rules"><li data-r="len">8+ characters</li><li data-r="let">A letter</li><li data-r="num">A number</li></ul>
+
+<div class="fld" id="fPw2"><span><label for="pw2">Confirm password</label></span>
+<div class="pw"><input id="pw2" type="password" autocomplete="new-password" aria-describedby="pw2M" required><button type="button" aria-label="Show password" aria-pressed="false"><svg class="s" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="h" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+<p class="msg" id="pw2M">Passwords don&rsquo;t match.</p><p class="good">Passwords match</p></div>
+
+<button class="btn solid" type="submit" id="go"><span class="spin" aria-hidden="true"></span>Create account</button>
+</form>
+<p class="au-alt">Already have an account?<a href="login.html" id="toLogin">Sign in</a></p>
+</div>
+<div class="ax-foot"><span>&copy; 2026 Lewis Jewelry</span><a href="#">Privacy</a><a href="#">Terms</a></div>
+</main>
+</div>
+<script src="js/auth.js"></script>
+<script>
+(function(){
+var f=$('#f'),top=$('#top'),cc=$('#cc'),ph=$('#phone'),em=$('#email'),pw=$('#pw'),pw2=$('#pw2');
+var nx=AU.next();if(nx!=='index.html')$('#toLogin').href='login.html?next='+encodeURIComponent(nx);
+// coming back from "Change number" keeps what was typed
+var pd=AU.pending();if(pd&&pd.purpose==='register'){cc.value=pd.phone.indexOf('+1')===0?'1':'20';ph.value=pd.phone.replace(/^\+(20|1)/,cc.value==='20'?'0':'');em.value=pd.email||''}
+cc.onchange=function(){ph.placeholder=cc.value==='20'?'010 1234 5678':'(212) 555-0123';ph.focus()};
+function rules(){var r=AU.pwRules(pw.value);$$('#rules li').forEach(function(li){li.classList.toggle('ok',r[li.dataset.r])})}
+function match(){var m=pw2.value&&pw2.value===pw.value;$('#fPw2').classList.toggle('match',!!m);if(m)AU.ok($('#fPw2'))}
+pw.addEventListener('input',function(){rules();if(AU.pwOk(pw.value))AU.ok($('#fPw'));if(pw2.value)match()});
+pw2.addEventListener('input',match);
+ph.addEventListener('input',function(){AU.ok($('#fPhone'));top.hidden=true});
+em.addEventListener('input',function(){AU.ok($('#fEmail'))});
+f.addEventListener('submit',function(e){e.preventDefault();top.hidden=true;
+  var p=AU.phone(cc.value,ph.value),mail=em.value.trim().toLowerCase(),bad=[];
+  if(!ph.value.trim()){AU.err($('#fPhone'),'Enter your mobile number.');bad.push(ph)}else if(!p){AU.err($('#fPhone'),cc.value==='20'?'Enter an Egyptian mobile number, like 010 1234 5678.':'Enter a 10-digit US number.');bad.push(ph)}
+  if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){AU.err($('#fEmail'));bad.push(em)}
+  if(!AU.pwOk(pw.value)){AU.err($('#fPw'),pw.value?'Your password needs all three.':'Create a password.');bad.push(pw)}
+  if(!pw2.value){AU.err($('#fPw2'),'Type your password again.');bad.push(pw2)}else if(pw2.value!==pw.value){AU.err($('#fPw2'),'Passwords don\u2019t match.');bad.push(pw2)}
+  if(bad.length){bad[0].focus();return}
+  var have=AU.find({phone:p})||(mail&&AU.find({email:mail}));
+  if(have&&have.verified){top.innerHTML='<span>'+(AU.find({phone:p})?'This phone number':'This email')+' already has an account. <a href="login.html" style="color:inherit;font-weight:600;text-decoration:underline">Sign in instead</a></span>';top.hidden=false;return}
+  var b=$('#go');AU.busy(b,true);
+  setTimeout(function(){AU.pending({purpose:'register',phone:p,email:mail,pw:pw.value,next:nx,sent:Date.now()});location.href='verify.html'},700);
+});
+})();
+</script>
+</body>
+</html>
