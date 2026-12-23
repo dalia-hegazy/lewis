@@ -26,7 +26,7 @@ export class BuyerSessionService {
     @Inject(AUTH_CONFIG) private readonly auth: AuthConfig,
     @Inject(COMMERCE_CONFIG) private readonly cfg: CommerceConfig,
   ) {
-    this.cookieName = auth.insecureDevCookies ? 'buyer' : '__Host-buyer';
+    this.cookieName = auth.buyerCookie;
   }
 
   async authenticate(secret: unknown): Promise<AuthenticatedBuyer | null> {
