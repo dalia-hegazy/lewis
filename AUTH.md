@@ -40,7 +40,7 @@ Generate one: `node -e "console.log(require('crypto').randomBytes(48).toString('
 
 1. `POST /sessions/otp-requests` with `{ "login": "admin", "password": "<your seed password>" }` -> 202.
 2. Read the code from the server log (line starting `[DevSMS]`).
-3. `POST /sessions` with login, password and `otp` -> 200 `{ role, expiresAt }`.
+3. `POST /sessions` with login, password and `otp` -> 200 `{ login, role, expiresAt }`.
 4. `GET /session` -> 200. `DELETE /session` -> 204. `GET /session` -> 401.
 
 The /docs page fetches and sends the CSRF token for you. From Postman/Bruno/your frontend you must do it yourself:
@@ -82,8 +82,23 @@ put the provider's key in `.env`, set `SMS_PROVIDER=<name>`. `console` is refuse
   and have the frontend send cookies; or proxy `/api/v1` through the frontend server.
 - Error bodies follow the design's `Problem` schema (`application/problem+json`).
 
-## 9. Not built yet
+## 9. Design v2.0 alignment (Dec 2026)
 
-- Step-up re-authentication for publishing (needs the publish endpoint first).
+- Six roles: `editor, publisher, dispatch, finance, reviewer, operator` (migration 0004). Roles stay exact.
+- Idle timeout 20 minutes on top of the 8-hour absolute lifetime (`SESSION_IDLE_MINUTES`). An idle session is revoked.
+- Step-up: `POST /session/step-up-otp` sends a fresh SMS code (`otp_challenge.purpose = 'step_up'`), consumed once by
+  refund decisions (X21), coverage decisions (N26) and the reviewer's review release. Publish (B29) will use the same call.
+- `DELETE /session` also ends a buyer session (N04 shares the path). Buyer sessions use a separate `__Host-buyer` cookie
+  and never grant staff access.
+- Dev seed adds `demo-<role>` accounts so maker/checker can be exercised locally (`SEED_DEMO_STAFF=false` to skip).
+
+## 10. Customer accounts (Dec 2026)
+
+Phone and email are both required at registration and both are proven (SMS code + email code, migration 0006)
+before the account exists. Sign-in is phone or email + password; reset sends an SMS code to the number on file.
+N01 `signin` works only for registered accounts and never creates one. Contract and test script: `docs/AUTH_HANDOFF.md`.
+
+## 11. Not built yet
+
 - Creating staff, changing passwords and password recovery (the design routes recovery through a custodian). For now: seed script or SQL.
 - Customer OTP for checkout (belongs to the commerce phase).
