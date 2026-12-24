@@ -41,8 +41,15 @@ export const SECRET_TEMPLATES = {
     subject: 'Your Lewis Jewelry verification code',
     text: `Your code is ${code}. It expires in ${minutes} minutes. If you did not ask for it, ignore this email.`,
   }),
-  password_reset: (code: string, minutes: number): Rendered => ({
-    subject: 'Reset your Lewis Jewelry password',
-    text: `Your password reset code is ${code}. It expires in ${minutes} minutes. If you did not ask to reset your password, ignore this email and your password will stay the same.`,
+  password_changed: (): Rendered => ({
+    subject: 'Your Lewis Jewelry password was changed',
+    text: 'The password on your Lewis Jewelry account was just changed and every device was signed out. If this was not you, contact us right away.',
   }),
+};
+
+export const SECRET_SMS = {
+  register: (code: string, minutes: number) =>
+    `Lewis Jewelry: your phone verification code is ${code}. It expires in ${minutes} minutes. Never share it.`,
+  password_reset: (code: string, minutes: number) =>
+    `Lewis Jewelry: your password reset code is ${code}. It expires in ${minutes} minutes. If you did not ask for it, ignore this message.`,
 };
