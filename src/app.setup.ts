@@ -65,7 +65,7 @@ export function configureApp(app: NestExpressApplication): void {
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
-      forbidNonWhitelisted: true, 
+      forbidNonWhitelisted: true,
       transform: true,
       stopAtFirstError: true,
       exceptionFactory: (errors) => Problems.validation(flatten(errors)),
