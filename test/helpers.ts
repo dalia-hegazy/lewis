@@ -64,8 +64,9 @@ export class FakeSms implements SmsSender {
   async send(to: string, message: string) {
     this.sent.push({ to, message });
   }
-  lastCode(): string {
-    const m = this.sent.at(-1)?.message.match(/\b(\d{6})\b/);
+  lastCode(to?: string): string {
+    const sms = [...this.sent].reverse().find((x) => !to || x.to === to);
+    const m = sms?.message.match(/\b(\d{6})\b/);
     if (!m) throw new Error('No SMS code was sent');
     return m[1];
   }
@@ -208,7 +209,7 @@ export class Client {
   server() {
     return this.t.app.getHttpServer();
   }
-  /** Raw request builders for tests that need to set odd headers. Call `.send()` via run(). */
+  /** Raw request builders for tests that need to set odd headers. Send them through exec(). */
   rawPost(path: string) {
     return this.prep(request(this.server()).post(path));
   }

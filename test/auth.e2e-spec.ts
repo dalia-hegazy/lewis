@@ -321,7 +321,7 @@ describe('Sign-in (step 2) — B07', () => {
     expect(res.status).toBe(200);
     expect(res.headers['cache-control']).toBe('no-store');
     expect(res.body.role).toBe('editor');
-    expect(Object.keys(res.body).sort()).toEqual(['expiresAt', 'role']);
+    expect(Object.keys(res.body).sort()).toEqual(['expiresAt', 'login', 'role']);
     const ms = new Date(res.body.expiresAt).getTime() - Date.now();
     expect(ms).toBeGreaterThan(479 * 60_000);
     expect(ms).toBeLessThanOrEqual(480 * 60_000);
@@ -741,7 +741,7 @@ describe('Session — B08 / B09', () => {
     const res = (await c.get('/api/v1/session')).expect(200);
     expect(res.headers['cache-control']).toBe('no-store');
     expect(res.body.role).toBe('publisher');
-    expect(Object.keys(res.body).sort()).toEqual(['expiresAt', 'role']);
+    expect(Object.keys(res.body).sort()).toEqual(['expiresAt', 'login', 'role']);
   });
 
   it('rejects missing, malformed and unknown cookies with 401', async () => {
