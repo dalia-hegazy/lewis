@@ -57,5 +57,16 @@ if (
     });
     console.log(`Seeded staff: ${l} (${role})`);
   }
+
+  for (const role of ['dispatch', 'finance', 'reviewer']) {
+    const l = `${role}_qa`;
+    const data = { passwordHash: hash, phone, role, enabled: true };
+    await prisma.staff.upsert({
+      where: { login: l },
+      update: data,
+      create: { login: l, ...data },
+    });
+    console.log(`Seeded staff: ${l} (${role})`);
+  }
 }
 await prisma.$disconnect();
